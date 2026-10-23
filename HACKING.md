@@ -11,6 +11,7 @@
     }
     ```
     Để ý rằng dấu ngoặc cuối cùng phải để ở dòng riêng. Nhưng với câu if, else if và else thi:
+    
     ```
     if (role.DGT != "Phó nhóm") {
 
@@ -27,6 +28,7 @@
     }
     ```
     Riêng đối với function:
+    
     ```
     int htoi(char [])
     {
