@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_74dia")
 script = ExtResource("1_lbw7r")
-first_focus_button = NodePath("ContentMain/GameMenu/VBoxContainer/MarginContainer1/Continue")
+first_focus_button = NodePath("")
 credits_packed_scene = ExtResource("3_f6qiv")
 sound_hover = ExtResource("3_cfl52")
 sound_click = ExtResource("4_mhv4c")
@@ -49,14 +49,14 @@ layout_mode = 2
 auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
-text = "COGITO"
+text = "Restàyrant"
 horizontal_alignment = 1
 
 [node name="SubTitleLabel" type="Label" parent="ContentMain/VBoxContainerTitle" unique_id=290098808]
 auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Template Project"
+text = "26CTT5 - HCMUS"
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="ContentMain" unique_id=1838423442]
@@ -80,16 +80,6 @@ layout_mode = 2
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Continue" type="Button" parent="ContentMain/GameMenu/VBoxContainer/MarginContainer1" unique_id=243882435]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 30
-disabled = true
-text = "Continue
-"
-script = ExtResource("4_ufukr")
-
 [node name="MarginContainer2" type="MarginContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=1012893924]
 layout_mode = 2
 theme_override_constants/margin_top = 4
@@ -100,20 +90,13 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
-text = "New Game"
+text = "Play"
 script = ExtResource("4_ufukr")
 
 [node name="MarginContainer3" type="MarginContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=1065005407]
 layout_mode = 2
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_bottom = 4
-
-[node name="Load" type="Button" parent="ContentMain/GameMenu/VBoxContainer/MarginContainer3" unique_id=503732728]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 30
-text = "Load"
-script = ExtResource("4_ufukr")
 
 [node name="MarginContainer4" type="MarginContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=49048906]
 layout_mode = 2
@@ -159,9 +142,7 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer1/Continue" to="." method="_on_main_menu_continue_pressed"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer2/NewGame" to="." method="_on_main_menu_new_game_pressed"]
-[connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer3/Load" to="." method="open_save_load_menu"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer4/OptionsButton" to="." method="open_options_menu"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer5/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer6/QuitButton" to="." method="quit"]

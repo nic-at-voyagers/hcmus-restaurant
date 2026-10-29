@@ -58,10 +58,14 @@ func _ready():
 	if last_saved_slot:
 		%Continue.disabled = false
 		
-	if not first_focus_button.disabled:
+	if first_focus_button != null and not first_focus_button.disabled:
 		first_focus_button.grab_focus()
 	else:
-		%NewGame.grab_focus()
+		%Play.grab_focus()
+
+	# Remove Continue button related code
+	if has_node("%Continue"):
+		%Continue.queue_free()
 
 
 func quit():

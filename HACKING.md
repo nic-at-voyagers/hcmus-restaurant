@@ -5,36 +5,36 @@
 
 - Đặt dấu ngoặc nhọn theo kiểu K&R:
   + Với các câu điều kiện/vòng lặp:
-    ```
-    for (int i = 0; i < n; i++) {
-      scanf("%d", a[i]);
-    }
-    ```
-    Để ý rằng dấu ngoặc cuối cùng phải để ở dòng riêng. Nhưng với câu if, else if và else thi:
-    
-    ```
-    if (role.DGT != "Phó nhóm") {
+	```
+	for (int i = 0; i < n; i++) {
+	  scanf("%d", a[i]);
+	}
+	```
+	Để ý rằng dấu ngoặc cuối cùng phải để ở dòng riêng. Nhưng với câu if, else if và else thi:
+	
+	```
+	if (role.DGT != "Phó nhóm") {
 
-      ...
-    
-    } else if (...) {
-    
-      ...
+	  ...
+	
+	} else if (...) {
+	
+	  ...
 
-    } else {
-    
-      ...
+	} else {
+	
+	  ...
 
-    }
-    ```
-    Riêng đối với function:
-    
-    ```
-    int htoi(char [])
-    {
-    
-      ...
+	}
+	```
+	Riêng đối với function:
+	
+	```
+	int htoi(char [])
+	{
+	
+	  ...
 
-    }
-    ```
-    Thì dấu ngoặc đầu cần để dòng riêng. Điều này giúp phân biệt giữa các câu điều kiện và function.
+	}
+	```
+	Thì dấu ngoặc đầu cần để dòng riêng. Điều này giúp phân biệt giữa các câu điều kiện và function.
