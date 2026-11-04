@@ -85,7 +85,7 @@ layout_mode = 2
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="NewGame" type="Button" parent="ContentMain/GameMenu/VBoxContainer/MarginContainer2" unique_id=678079341]
+[node name="Play" type="Button" parent="ContentMain/GameMenu/VBoxContainer/MarginContainer2" unique_id=678079341]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
@@ -142,7 +142,7 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer2/NewGame" to="." method="_on_main_menu_new_game_pressed"]
+[connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer2/Play" to="." method="_on_main_menu_new_game_pressed"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer4/OptionsButton" to="." method="open_options_menu"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer5/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="ContentMain/GameMenu/VBoxContainer/MarginContainer6/QuitButton" to="." method="quit"]
