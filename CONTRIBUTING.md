@@ -88,7 +88,7 @@ git merge origin/main
 git push -u origin feature/Dashboard_UI
 ```
 Sau đó:
-1. Truy cập repo: `https://github.com/PhanTinhKhang/Group6_LabCS_K26_PersonalFinanceManager`
+1. Truy cập repo: `https://github.com/nic-at-voyagers/hcmus-restaurant`
 2. Nhấn **"Compare & pull request"**
 3. Viết tóm tắt công việc
 4. Yêu cầu review từ Team Leader
