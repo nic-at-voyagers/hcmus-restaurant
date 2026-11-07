@@ -97,7 +97,7 @@ Sau đó:
 
 ---
 ---
-## IV. HƯỚNG DẪN GIẢI QUYẾT XUNG ĐÔT GIT TỪNG BƯỚC
+## IV. HƯỚNG DẪN GIẢI QUYẾT XUNG ĐỘT GIT TỪNG BƯỚC
 Nếu hai thành viên chỉnh sửa cùng một dòng trong cùng một file, git sẽ dừng merge và đánh dấu `CONFLICT (content)`
 ### 1. Nhận diện dấu conflict
 ```text
