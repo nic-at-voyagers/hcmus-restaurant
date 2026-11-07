@@ -8,7 +8,7 @@
    - Nhánh `main` là nhánh sản phẩm. Không bao giờ push trực tiếp. Tất cả code phải được merge thông qua Pull Requests (PR) đã được review.
 
 2. **Nhánh tính năng chuyên dụng:**
-   - Mỗi nhiệm vụ phải được phát triển trên nhánh riêng, bắt đầu bằng `feature/` (vd: `feature/Dashboard_UI`).
+   - Mỗi nhiệm vụ phải được phát triển trên nhánh riêng, bắt đầu bằng `feature/` (vd: `feature/3d-scene`).
 
 3. **Đồng bộ `main` trước khi bắt đầu**:
    - Luôn pull thay đổi mới nhất từ GitHub trước khi viết code.
@@ -28,14 +28,14 @@
 
 | Loại nhánh | Tiền tố | Ví dụ thực tế |
 | :--- | :--- | :--- |
-| Tính năng mới | `feature/` | `feature/Dashboard_UI`<br>`feature/Wallet_Transaction`<br>`feature/RecurringTransaction` |
-| Sửa lỗi | `fix/` | `fix/dynamic_array_leak`<br>`fix/recurring_month_check` |
-| Tài liệu & Kiểm thử | `docs/` hoặc `test/` | `docs/git_workflow`<br>`test/unit_test_wallet` |
+| Tính năng mới | `feature/` | `feature/3d-scene` |
+| Sửa lỗi | `fix/` | `fix/dynamic_array_leak`<br>`fix/clipping_3d_asset` |
+| Tài liệu & Kiểm thử | `docs/` hoặc `test/` | `docs/git_workflow`<br>`test/multiplayer_test` |
 
 ### 2. Tin nhắn commit theo chuẩn
-- `feat: <mô-tả>`: Thêm tính năng mới (vd: `feat: implement ASCII layout for CLI dashboard`)
-- `fix: <mô-tả>`: Sửa lỗi (vd: `fix: validate positive transaction amount`)
-- `test: <mô-tả>`: Thêm unit test (vd: `test: add unit test for recurring transactions`)
+- `feat: <mô-tả>`: Thêm tính năng mới (vd: `feat: thêm quầy phục vụ`)
+- `fix: <mô-tả>`: Sửa lỗi (vd: `fix: lỗi người chơi đi qua tường`)
+- `test: <mô-tả>`: Thêm unit test (vd: `test: kiểm thử AI tìm đường NPC`)
 - `docs: <mô-tả>`: Cập nhật tài liệu (vd: `docs: update git workflow guide`)
 - `refactor: <mô-tả>`: Tối ưu code mà không thay đổi logic
 
@@ -57,7 +57,7 @@ git pull origin main
 Rẽ nhánh nhanh từ `main`:
 ```bash
 # Tạo và chuyển sang branch mới
-git checkout -b feature/Dashboard_UI
+git checkout -b feature/3d-scene
 ```
 
 ### BƯỚC 3: Phát triển & commit nhỏ
@@ -67,10 +67,10 @@ Phát triển theo từng bước và commit thường xuyên một cách rõ r�
 git status
 
 # Chỉ thêm những file liên quan vào stage. Không thêm hết
-git add docs/DASHBOARD_CLI_DESIGN.md
+git add CONTRIBUTING.md
 
 # Commit thay đổi
-git commit -m "feat: complete text-based ASCII wireframe for CLI dashboard"
+git commit -m "feat: thêm quầy phục vụ"
 ```
 
 ### BƯỚC 4: Đồng bộ `main` trước khi push (BƯỚC QUAN TRỌNG)
@@ -85,7 +85,7 @@ git merge origin/main
 
 ### BƯỚC 5: Push nhánh & tạo Pull Request
 ```bash
-git push -u origin feature/Dashboard_UI
+git push -u origin feature/3d-scene
 ```
 Sau đó:
 1. Truy cập repo: `https://github.com/nic-at-voyagers/hcmus-restaurant`
@@ -102,11 +102,10 @@ Nếu hai thành viên chỉnh sửa cùng một dòng trong cùng một file, g
 ### 1. Nhận diện dấu conflict
 ```text
 <<<<<<< HEAD (Thay đổi local)
-std::cout << "=== Personal Finance Manager v1.0 ===" << std::endl;
+printf("%d\n", count_points);
 =======
-std::cout << "========================================" << std::endl;
-std::cout << "    PERSONAL FINANCE MANAGER DASHBOARD  " << std::endl;
-std::cout << "========================================" << std::endl;
+printf("%d\n", timer);
+printf("%d\n", multiplier);
 >>>>>>> origin/main (Thay đổi từ main)
 ```
 
