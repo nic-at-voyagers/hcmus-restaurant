@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c3iwci0iaj57s"]
+
+[ext_resource type="Script" uid="uid://ctw870f4xwjp1" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uj04i"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sh265"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Player" type="Node3D" unique_id=1591699050]
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2101346655]
+mesh = SubResource("CapsuleMesh_uj04i")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1703100523]
+replication_config = SubResource("SceneReplicationConfig_sh265")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=378191928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://jgrril2yw6ut"]
+
+[ext_resource type="Script" uid="uid://bq4sjrnuma508" path="res://network_manager.gd" id="1_v3k62"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_uj04i"]
+size = Vector2(20, 20)
+
+[node name="NetworkManager" type="Control" unique_id=1715999365]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v3k62")
+
+[node name="SpawnArea" type="Node" parent="." unique_id=720802893]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2081887919]
+_spawnable_scenes = PackedStringArray("uid://c3iwci0iaj57s")
+spawn_path = NodePath("../SpawnArea")
+
+[node name="LobbySpawnPoint" type="Marker3D" parent="." unique_id=907557007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=725426950]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
+
+[node name="Sảnh chờ" type="MeshInstance3D" parent="." unique_id=390618861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("PlaneMesh_uj04i")
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=1494222692]
+
+[node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=779314347]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 0.5882353)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=1553127049]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HostButton" type="Button" parent="MainMenu/VBoxContainer" unique_id=141890734]
+layout_mode = 2
+text = "Tạo Phòng"
+
+[node name="IPInput" type="LineEdit" parent="MainMenu/VBoxContainer" unique_id=250437889]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+placeholder_text = "Nhập IP của Host vào đây..."
+
+[node name="JoinButton" type="Button" parent="MainMenu/VBoxContainer" unique_id=673913591]
+layout_mode = 2
+text = "Vào Phòng"
+
+[node name="KitchenSpawnPoint" type="Marker3D" parent="." unique_id=2103263820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 2, 200)
+
+[node name="StartGameButton" type="Button" parent="." unique_id=410403935]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Bắt đầu nấu"
