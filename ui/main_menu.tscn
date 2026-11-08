@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://ddpasp0q4ae4g"]
+
+[ext_resource type="Script" uid="uid://cdxlxdb1tbs5o" path="res://ui/main_menu.gd" id="1_t7e0r"]
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="2_0dkrt"]
+[ext_resource type="Texture2D" uid="uid://bej18su1mrc8o" path="res://ui/assets/main_menu_background.png" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://bqoply2ov61ul" path="res://ui/assets/document.svg" id="4_document"]
+[ext_resource type="StyleBox" path="res://ui/round_normal.tres" id="round"]
+[ext_resource type="StyleBox" path="res://ui/round_hover.tres" id="round_hover"]
+[ext_resource type="PackedScene" path="res://ui/rules_menu.tscn" id="rules"]
+[ext_resource type="Script" uid="uid://bb37mqpjx4836" path="res://ui/responsive_layout.gd" id="scale"]
+[ext_resource type="PackedScene" path="res://ui/settings_menu.tscn" id="settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdfdi"]
+content_margin_left = 28.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 28.0
+bg_color = Color(0.9098039, 0.84705883, 0.74509805, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5411765, 0.33333334, 0.28235295, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[node name="MainMenu" type="Control" unique_id=107830444]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_0dkrt")
+script = ExtResource("1_t7e0r")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1614889410]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundShade" type="ColorRect" parent="." unique_id=265030787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.15)
+
+[node name="Layout" type="Control" parent="." unique_id=665624922]
+anchors_preset = 0
+offset_left = -76.80005
+offset_top = -43.200012
+offset_right = 1203.2
+offset_bottom = 676.8
+scale = Vector2(1.62, 1.62)
+mouse_filter = 2
+script = ExtResource("scale")
+
+[node name="CenterContainer" type="CenterContainer" parent="Layout" unique_id=1485594505]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Layout/CenterContainer" unique_id=1384634372]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdfdi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Layout/CenterContainer/PanelContainer" unique_id=1731165485]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme = ExtResource("2_0dkrt")
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=127448797]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16078432, 0.15294118, 0.16862746, 1)
+theme_override_font_sizes/font_size = 70
+text = "RESTÀYRANT"
+horizontal_alignment = 1
+
+[node name="IPLabel" type="Label" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=1254177608]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16078432, 0.15294118, 0.16862746, 1)
+theme_override_font_sizes/font_size = 20
+text = "Địa chỉ IP"
+
+[node name="IPInput" type="LineEdit" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=903007991]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "127.0.0.1"
+placeholder_text = "Nhập IP..."
+
+[node name="HostButton" type="Button" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=424700898]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Tạo phòng"
+
+[node name="JoinButton" type="Button" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=235806164]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Vào phòng"
+
+[node name="Actions" type="HBoxContainer" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=1524160176]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SettingsButton" type="Button" parent="Layout/CenterContainer/PanelContainer/VBoxContainer/Actions" unique_id=1486913922]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Cài đặt"
+
+[node name="QuitButton" type="Button" parent="Layout/CenterContainer/PanelContainer/VBoxContainer/Actions" unique_id=1830309866]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Thoát"
+
+[node name="StatusLabel" type="Label" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=107346217]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16078432, 0.15294118, 0.16862746, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CreditsLabel" type="Label" parent="Layout/CenterContainer/PanelContainer/VBoxContainer" unique_id=1839145691]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5411765, 0.33333334, 0.28235295, 1)
+theme_override_font_sizes/font_size = 20
+text = "26CTT5 - HCMUS"
+horizontal_alignment = 1
+
+[node name="GuideButton" type="Button" parent="." unique_id=1145930100]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 88.0
+tooltip_text = "Luật chơi / Hướng dẫn"
+theme_override_styles/normal = ExtResource("round")
+theme_override_styles/pressed = ExtResource("round_hover")
+theme_override_styles/hover = ExtResource("round_hover")
+icon = ExtResource("4_document")
+expand_icon = true
+
+[node name="SettingsMenu" parent="." unique_id=771305947 instance=ExtResource("settings")]
+visible = false
+
+[node name="RulesMenu" parent="." unique_id=2064763701 instance=ExtResource("rules")]
+visible = false
+
+[connection signal="pressed" from="Layout/CenterContainer/PanelContainer/VBoxContainer/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="Layout/CenterContainer/PanelContainer/VBoxContainer/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="Layout/CenterContainer/PanelContainer/VBoxContainer/Actions/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Layout/CenterContainer/PanelContainer/VBoxContainer/Actions/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="GuideButton" to="." method="_on_guide_button_pressed"]

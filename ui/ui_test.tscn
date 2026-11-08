@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bx0usycc8gxly"]
+
+[ext_resource type="Script" uid="uid://b8sijbia5gld0" path="res://ui/ui_test.gd" id="1_4wt2c"]
+[ext_resource type="PackedScene" uid="uid://ca3m0gg7f0vu" path="res://ui/hud.tscn" id="1_yiam0"]
+[ext_resource type="PackedScene" uid="uid://dbc813ycthe6j" path="res://ui/pause_menu.tscn" id="2_4wt2c"]
+
+[node name="UITest" type="Control" unique_id=29423902]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4wt2c")
+
+[node name="PauseMenu" parent="." unique_id=478996655 instance=ExtResource("2_4wt2c")]
+layout_mode = 1
+
+[node name="HUD" parent="." unique_id=484292656 instance=ExtResource("1_yiam0")]
+
+[connection signal="pause_state_changed" from="PauseMenu" to="HUD" method="_on_pause_menu_pause_state_changed"]

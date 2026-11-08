@@ -1,0 +1,33 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://ui/new_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/player_row.gd" id="script"]
+[ext_resource type="Texture2D" path="res://ui/assets/player_empty.svg" id="icon"]
+
+[node name="PlayerRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 44)
+theme = ExtResource("theme")
+theme_override_constants/separation = 12
+script = ExtResource("script")
+
+[node name="PlayerIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+texture = ExtResource("icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Đang chờ..."
+text_overrun_behavior = 3
+
+[node name="HostLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Chủ phòng"

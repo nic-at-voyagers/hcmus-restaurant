@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://fj4r4s3u2bcb"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_hgmly"]
+[ext_resource type="Script" uid="uid://c3nri07en24jn" path="res://ui/lobby.gd" id="1_nmq56"]
+[ext_resource type="PackedScene" path="res://ui/player_row.tscn" id="3_row"]
+
+[node name="Lobby" type="Control" unique_id=1491848019]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_hgmly")
+script = ExtResource("1_nmq56")
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=482758295]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 45.0
+offset_top = 35.0
+offset_right = -19.0
+offset_bottom = 135.0
+grow_horizontal = 2
+theme_override_constants/separation = 1534
+
+[node name="RoomInfoPanel" type="PanelContainer" parent="TopBar" unique_id=2016608201]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("1_hgmly")
+
+[node name="RoomInfo" type="VBoxContainer" parent="TopBar/RoomInfoPanel" unique_id=1175582056]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="TopBar/RoomInfoPanel/RoomInfo" unique_id=1014597243]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "PHÒNG CHỜ"
+
+[node name="PlayersLabel" type="Label" parent="TopBar/RoomInfoPanel/RoomInfo" unique_id=2137778854]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Người chơi: 1/4"
+
+[node name="RoomIPPanel" type="PanelContainer" parent="TopBar" unique_id=638782399]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="RoomIPLabel" type="Label" parent="TopBar/RoomIPPanel" unique_id=1871491579]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "IP: 127.0.0.1"
+
+[node name="BottomBar" type="HBoxContainer" parent="." unique_id=107337856]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 153.0
+offset_top = -145.0
+offset_right = 89.0
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 1000
+
+[node name="StartButton" type="Button" parent="BottomBar" unique_id=592607141]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme = ExtResource("1_hgmly")
+theme_override_font_sizes/font_size = 28
+text = "Bắt đầu"
+
+[node name="LeaveButton" type="Button" parent="BottomBar" unique_id=153185370]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Rời phòng"
+
+[node name="MembersPanel" type="PanelContainer" parent="." unique_id=1707886722]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 160.0
+offset_right = 391.0
+offset_bottom = 426.0
+
+[node name="Members" type="VBoxContainer" parent="MembersPanel" unique_id=1251083475]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MembersTitle" type="Label" parent="MembersPanel/Members" unique_id=922650453]
+layout_mode = 2
+theme = ExtResource("1_hgmly")
+theme_override_font_sizes/font_size = 30
+text = "THÀNH VIÊN"
+
+[node name="PlayerList" type="VBoxContainer" parent="MembersPanel/Members" unique_id=1216774091]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Player1" parent="MembersPanel/Members/PlayerList" unique_id=1292806904 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Player2" parent="MembersPanel/Members/PlayerList" unique_id=1500351080 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Player3" parent="MembersPanel/Members/PlayerList" unique_id=1568081132 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Player4" parent="MembersPanel/Members/PlayerList" unique_id=853297727 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[connection signal="pressed" from="BottomBar/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="BottomBar/LeaveButton" to="." method="_on_leave_button_pressed"]

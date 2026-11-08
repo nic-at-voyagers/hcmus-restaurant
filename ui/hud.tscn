@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://ca3m0gg7f0vu"]
+
+[ext_resource type="Texture2D" uid="uid://dpigv3ra3mn34" path="res://ui/assets/hud_clock.svg" id="clock"]
+[ext_resource type="Texture2D" uid="uid://boxx4mbu1ygv6" path="res://ui/assets/hud_score.svg" id="score"]
+[ext_resource type="Script" uid="uid://csi8pn7o7annj" path="res://ui/hud.gd" id="script"]
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="theme"]
+
+[node name="HUD" type="CanvasLayer" unique_id=39515289]
+script = ExtResource("script")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1336057355]
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 300.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Padding" type="MarginContainer" parent="PanelContainer" unique_id=1489860970]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Row" type="HBoxContainer" parent="PanelContainer/Padding" unique_id=1560525113]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/Padding/Row" unique_id=1960267284]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("score")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="PanelContainer/Padding/Row" unique_id=1188128808]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Điểm: 0"
+vertical_alignment = 1
+
+[node name="TimePanel" type="PanelContainer" parent="." unique_id=1859680165]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 45.0
+offset_right = -50.0
+offset_bottom = 132.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Padding" type="MarginContainer" parent="TimePanel" unique_id=356655150]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Row" type="HBoxContainer" parent="TimePanel/Padding" unique_id=46516882]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TimePanel/Padding/Row" unique_id=1888645440]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("clock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeLabel" type="Label" parent="TimePanel/Padding/Row" unique_id=1035263369]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "10:00"
+vertical_alignment = 1
+
+[node name="Crosshair" type="ColorRect" parent="." unique_id=1999239492]
+custom_minimum_size = Vector2(30, 30)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.945098, 0.847059, 1)

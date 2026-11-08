@@ -1,0 +1,77 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://ui/interface_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/popup_menu.gd" id="script"]
+[ext_resource type="Script" path="res://ui/responsive_layout.gd" id="scale"]
+
+[node name="RulesMenu" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Layout" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("scale")
+
+[node name="CenterContainer" type="CenterContainer" parent="Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Layout/CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"CreamPanel"
+
+[node name="Content" type="VBoxContainer" parent="Layout/CenterContainer/Panel"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 0)
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Luật chơi / Hướng dẫn"
+
+[node name="RulesScroll" type="ScrollContainer" parent="Layout/CenterContainer/Panel/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 330)
+horizontal_scroll_mode = 0
+
+[node name="RulesText" type="Label" parent="Layout/CenterContainer/Panel/Content/RulesScroll"]
+layout_mode = 2
+custom_minimum_size = Vector2(500, 0)
+size_flags_horizontal = 3
+autowrap_mode = 2
+text = "Mục tiêu: Phối hợp phục vụ khách trong một ván 10 phút.
+
+1. Vai trò: Hai người phục vụ và hai đầu bếp.
+2. Quy trình: Nhận đơn → chuẩn bị nguyên liệu → chế biến qua minigame → giao món.
+3. Tính điểm: Hoàn thành đơn được cộng điểm; nhanh/chậm ảnh hưởng điểm, các tình huống đặc biệt có thể thưởng hoặc phạt."
+
+[node name="CloseButton" type="Button" parent="Layout/CenterContainer/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 54)
+text = "Đóng"
+
+[connection signal="pressed" from="Layout/CenterContainer/Panel/Content/CloseButton" to="." method="close_menu"]
