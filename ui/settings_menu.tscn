@@ -1,0 +1,121 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://ui/interface_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/settings_menu.gd" id="script"]
+[ext_resource type="Script" path="res://ui/responsive_layout.gd" id="scale"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Layout" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("scale")
+
+[node name="CenterContainer" type="CenterContainer" parent="Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Layout/CenterContainer"]
+layout_mode = 2
+theme_type_variation = &"CreamPanel"
+
+[node name="Content" type="VBoxContainer" parent="Layout/CenterContainer/Panel"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 0)
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Cài đặt"
+
+[node name="MusicLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Nhạc"
+
+[node name="MusicSlider" type="HSlider" parent="Layout/CenterContainer/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Hiệu ứng"
+
+[node name="SFXSlider" type="HSlider" parent="Layout/CenterContainer/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MuteButton" type="CheckButton" parent="Layout/CenterContainer/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 54)
+text = "Tắt âm thanh"
+tooltip_text = "Bật công tắc để tắt toàn bộ âm thanh"
+
+[node name="ScreenLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Màn hình"
+
+[node name="ScreenMode" type="OptionButton" parent="Layout/CenterContainer/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 54)
+item_count = 2
+selected = 0
+popup/item_0/text = "Cửa sổ"
+popup/item_0/id = 0
+popup/item_1/text = "Toàn màn hình"
+popup/item_1/id = 1
+
+[node name="SaveStatus" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+visible = false
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="Layout/CenterContainer/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 54)
+text = "Đóng"
+
+[connection signal="pressed" from="Layout/CenterContainer/Panel/Content/CloseButton" to="." method="close_menu"]
+
+[connection signal="toggled" from="Layout/CenterContainer/Panel/Content/MuteButton" to="." method="_on_mute_toggled"]
+
+[connection signal="item_selected" from="Layout/CenterContainer/Panel/Content/ScreenMode" to="." method="_on_screen_selected"]

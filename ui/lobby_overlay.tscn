@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://ui/lobby.tscn" id="lobby"]
+
+[node name="LobbyOverlay" type="CanvasLayer"]
+layer = 1
+
+[node name="Lobby" parent="." instance=ExtResource("lobby")]

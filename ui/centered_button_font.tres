@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://ui/Young-Display-Typeface-V1.2.otf" id="font"]
+
+[resource]
+base_font = ExtResource("font")
+baseline_offset = 0.15
