@@ -1,21 +1,22 @@
 [gd_scene format=4 uid="uid://bd0dgx5fxbmoy"]
 
-[ext_resource type="Texture2D" uid="uid://cq2yvsi8m16dt" path="res://restaurant/restaurant_0.png" id="1_womg2"]
-[ext_resource type="Texture2D" uid="uid://b0skiub2lctn2" path="res://restaurant/restaurant_1.png" id="2_mv1iw"]
-[ext_resource type="Texture2D" uid="uid://b8qa1gbm278ky" path="res://restaurant/restaurant_2.png" id="3_obl2x"]
-[ext_resource type="Texture2D" uid="uid://cr0h7qjc3rk1t" path="res://restaurant/restaurant_3.png" id="4_p5odq"]
-[ext_resource type="Texture2D" uid="uid://cp0ub42n4jccu" path="res://restaurant/restaurant_4.png" id="5_6wfd3"]
-[ext_resource type="Texture2D" uid="uid://04q2m4weofeh" path="res://restaurant/restaurant_5.png" id="6_c81dn"]
-[ext_resource type="Texture2D" uid="uid://c2uo1wdlnahfv" path="res://restaurant/restaurant_6.png" id="7_pghrv"]
-[ext_resource type="Texture2D" uid="uid://bim8yf34g18yt" path="res://restaurant/restaurant_7.png" id="8_i5sm6"]
-[ext_resource type="Texture2D" uid="uid://d3lpr41oqq1ud" path="res://restaurant/restaurant_8.png" id="9_lqurk"]
-[ext_resource type="Texture2D" uid="uid://fmvfmuvb7qr7" path="res://restaurant/restaurant_9.png" id="10_s2jmb"]
-[ext_resource type="Texture2D" uid="uid://rit1kqrkfl7a" path="res://restaurant/restaurant_10.png" id="11_qavj4"]
-[ext_resource type="Material" uid="uid://dggdqssqr30tf" path="res://hcmus-restaurant-asset/Tiles139_1K-JPG/Tiles139_1K-JPG.tres" id="12_o1kau"]
-[ext_resource type="Texture2D" uid="uid://b0oqge4q5f68o" path="res://hcmus-restaurant-asset/plastic_table_chair/plastic_set_-_pluta_table_set_0.jpg" id="13_d60k0"]
-[ext_resource type="Texture2D" uid="uid://bu6yjy0aev1xg" path="res://hcmus-restaurant-asset/plastic_table_chair/plastic_set_-_pluta_table_set_5.png" id="14_hadsv"]
-[ext_resource type="Texture2D" uid="uid://bbpbv3tw1rp3h" path="res://hcmus-restaurant-asset/plastic_table_chair/plastic_set_-_pluta_table_set_6.png" id="15_rqoqo"]
-[ext_resource type="Texture2D" uid="uid://cxrab0i5fcv0m" path="res://hcmus-restaurant-asset/steve/steve.jpg" id="16_c10g3"]
+[ext_resource type="Texture2D" uid="uid://cq2yvsi8m16dt" path="res://sketchfab_restaurant/restaurant_0.png" id="1_womg2"]
+[ext_resource type="Texture2D" uid="uid://b0skiub2lctn2" path="res://sketchfab_restaurant/restaurant_1.png" id="2_mv1iw"]
+[ext_resource type="Texture2D" uid="uid://b8qa1gbm278ky" path="res://sketchfab_restaurant/restaurant_2.png" id="3_obl2x"]
+[ext_resource type="Texture2D" uid="uid://cr0h7qjc3rk1t" path="res://sketchfab_restaurant/restaurant_3.png" id="4_p5odq"]
+[ext_resource type="Texture2D" uid="uid://cp0ub42n4jccu" path="res://sketchfab_restaurant/restaurant_4.png" id="5_6wfd3"]
+[ext_resource type="Texture2D" uid="uid://04q2m4weofeh" path="res://sketchfab_restaurant/restaurant_5.png" id="6_c81dn"]
+[ext_resource type="Texture2D" uid="uid://c2uo1wdlnahfv" path="res://sketchfab_restaurant/restaurant_6.png" id="7_pghrv"]
+[ext_resource type="Texture2D" uid="uid://bim8yf34g18yt" path="res://sketchfab_restaurant/restaurant_7.png" id="8_i5sm6"]
+[ext_resource type="Texture2D" uid="uid://d3lpr41oqq1ud" path="res://sketchfab_restaurant/restaurant_8.png" id="9_lqurk"]
+[ext_resource type="Texture2D" uid="uid://fmvfmuvb7qr7" path="res://sketchfab_restaurant/restaurant_9.png" id="10_s2jmb"]
+[ext_resource type="Texture2D" uid="uid://rit1kqrkfl7a" path="res://sketchfab_restaurant/restaurant_10.png" id="11_qavj4"]
+[ext_resource type="Material" uid="uid://dggdqssqr30tf" path="res://assets/Tiles139_1K-JPG/Tiles139_1K-JPG.tres" id="12_o1kau"]
+[ext_resource type="Texture2D" uid="uid://b0oqge4q5f68o" path="res://assets/plastic_table_chair/plastic_set_-_pluta_table_set_0.jpg" id="13_d60k0"]
+[ext_resource type="Texture2D" uid="uid://bu6yjy0aev1xg" path="res://assets/plastic_table_chair/plastic_set_-_pluta_table_set_5.png" id="14_hadsv"]
+[ext_resource type="Texture2D" uid="uid://bbpbv3tw1rp3h" path="res://assets/plastic_table_chair/plastic_set_-_pluta_table_set_6.png" id="15_rqoqo"]
+[ext_resource type="Texture2D" uid="uid://cxrab0i5fcv0m" path="res://assets/steve/steve.jpg" id="16_c10g3"]
+[ext_resource type="PackedScene" uid="uid://dr1qgt75qg3c1" path="res://player.tscn" id="17_fgdlf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1p8fe"]
 resource_name = "Material_28"
@@ -9669,3 +9670,5 @@ mesh = SubResource("ArrayMesh_nbu1l")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.269004, 0.96848917, 5.523677)
 material_override = SubResource("StandardMaterial3D_gjyt6")
 size = Vector3(0.7, 1.71, 0.4)
+
+[node name="Player" parent="." unique_id=877443620 instance=ExtResource("17_fgdlf")]
