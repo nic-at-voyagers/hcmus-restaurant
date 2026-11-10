@@ -1,1 +1,7 @@
+Node3D
+MeshInstance3D
+Label3D
+DirectionalLight3D
+CSGBox3D
+CSGMesh3D
 Camera3D

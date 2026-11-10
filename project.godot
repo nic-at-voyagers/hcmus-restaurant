@@ -62,6 +62,10 @@ folder_colors={
 "res://addons/cogito/Scripts/": "gray"
 }
 
+[filesystem]
+
+import/blender/enabled=false
+
 [gui]
 
 theme/default_theme_scale=2.0

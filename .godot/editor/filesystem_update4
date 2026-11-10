@@ -1,0 +1,12 @@
+res://hcmus_restaurant.tscn
+res://addons/cogito/Theme/Cogito_Theme_A.tres
+res://addons/cogito/Assets/Animations/player_eyes.tres
+res://addons/cogito/DynamicFootstepSystem/FootstepMaterialLibrary/sample_footstep_material_library.tres
+res://addons/cogito/Assets/Shader/BlurShader.tres
+res://addons/cogito/InventoryPD/Items/Cogito_EmergencyInjector.tres
+res://addons/cogito/InventoryPD/Items/Cogito_EnergyDrink.tres
+res://addons/cogito/InventoryPD/Items/Cogito_HealthPotion.tres
+res://addons/cogito/Assets/Models/just_a_screw/just_a_screw_meshonly.tres
+res://addons/cogito/InventoryPD/Items/Cogito_RippedPage_A.tres
+res://addons/cogito/InventoryPD/Items/Cogito_RippedPage_B.tres
+res://addons/cogito/Assets/VFX/Explosion_01/explosion01_particle.tres
