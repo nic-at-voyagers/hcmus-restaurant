@@ -67,7 +67,6 @@
 [ext_resource type="Texture2D" uid="uid://3hfyq5teyxnw" path="res://assets/Road007_1K-JPG/Road007_1K-JPG_Displacement.jpg" id="65_ambcs"]
 [ext_resource type="Texture2D" uid="uid://bknf74jvvyrc0" path="res://assets/Road007_1K-JPG/Road007_1K-JPG_NormalGL.jpg" id="66_p7ir4"]
 [ext_resource type="Texture2D" uid="uid://c5h4rg7jnj8st" path="res://assets/Road007_1K-JPG/Road007_1K-JPG_Roughness.jpg" id="67_irkla"]
-[ext_resource type="Texture2D" path="res://assets/hcmus_operator/hcmus_operator.jpg" id="71_37xu7"]
 [ext_resource type="PackedScene" uid="uid://bynocnb87wt32" path="res://assets/Gas_stove/Gas_stove.glb" id="71_g7lnn"]
 [ext_resource type="Texture2D" uid="uid://dkurnx6fo7p4w" path="res://assets/hcmus_school/hcmus_stone_sign.png" id="72_1fd6u"]
 [ext_resource type="Material" uid="uid://br6km3mu7cglg" path="res://assets/Plaster001_1K-JPG/Plaster001_1K-JPG.tres" id="73_y8sov"]
@@ -81,6 +80,9 @@
 [ext_resource type="Texture2D" uid="uid://cnya1fsqme4df" path="res://assets/Soup_boiler/okroshka___in_a_pot_5.png" id="79_qxpg3"]
 [ext_resource type="Texture2D" uid="uid://dectfal0hriue" path="res://assets/Kitchen_utencils/004_kitchen_tools_utensils_2.png" id="79_u4m4m"]
 [ext_resource type="PackedScene" uid="uid://og8v3wr4lc6g" path="res://assets/bamboo_basket/bamboo_basket.glb" id="81_cdmyk"]
+[ext_resource type="PackedScene" uid="uid://otv80grtivvc" path="res://addons/cogito/PackedScenes/cogito_player_advanced.tscn" id="81_kqx8y"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://addons/cogito/InventoryPD/CustomResources/InventorySlotPD.gd" id="82_qxpg3"]
+[ext_resource type="Script" uid="uid://btnha2whsheir" path="res://addons/cogito/InventoryPD/cogito_inventory.gd" id="83_72dsn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_825l8"]
 resource_name = "Pluta_Table"
@@ -4349,7 +4351,6 @@ size = Vector3(0.109313965, 1, 17.67466)
 points = PackedVector3Array(-0.054656982, -0.5, -8.83733, 0.054656982, -0.5, -8.83733, -0.054656982, -0.5, 8.83733, -0.054656982, 0.5, -8.83733, 0.054656982, 0.5, -8.83733, 0.054656982, -0.5, 8.83733, -0.054656982, 0.5, 8.83733, 0.054656982, 0.5, 8.83733)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fniw"]
-albedo_texture = ExtResource("71_37xu7")
 uv1_scale = Vector3(3, 2.01, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u4q8a"]
@@ -4549,13 +4550,19 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n4i3t")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u4m4m"]
-load_path = "res://.godot/imported/raw_beef.jpg-531d4096cf284e861ad617fc4f4b7fbc.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qxpg3"]
 albedo_texture = SubResource("CompressedTexture2D_u4m4m")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_etcra"]
 radial_segments = 8
+
+[sub_resource type="Resource" id="Resource_qxpg3"]
+resource_local_to_scene = true
+script = ExtResource("83_72dsn")
+grid = true
+inventory_size = Vector2i(6, 3)
+inventory_slots = Array[ExtResource("82_qxpg3")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
 [node name="Node3D" type="Node3D" unique_id=182186079]
 
@@ -7211,3 +7218,8 @@ transform = Transform3D(0.007452158, 0.079545364, 0, -0.06960221, 0.008516753, 0
 material_override = SubResource("StandardMaterial3D_qxpg3")
 mesh = SubResource("CylinderMesh_etcra")
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1207323726]
+transform = Transform3D(1, 0, 0, 0, 0.24797574, 0.9687663, 0, -0.9687663, 0.24797574, 0, 10.990513, 0)
+
+[node name="CogitoPlayer" parent="." unique_id=1413948432 instance=ExtResource("81_kqx8y")]
+inventory_data = SubResource("Resource_qxpg3")
