@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpycfgaj1uuft"
+uid="uid://bv3sf2rk4dobf"
 path.s3tc="res://.godot/imported/sci-fi_japanese_tea_canister_1.png-7df42dc0677e20ce878b45962cd26bec.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "42b78c1cb8b56aad615a1fff123bc0ae"
 }
 
 [deps]
