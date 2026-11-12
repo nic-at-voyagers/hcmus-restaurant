@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d2rwounxb60c1"]
+
+[ext_resource type="Material" uid="uid://dggdqssqr30tf" path="res://assets/Tiles139_1K-JPG/Tiles139_1K-JPG.tres" id="1_m6j7u"]
+[ext_resource type="Material" uid="uid://cy0yh1m4iqthp" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG.tres" id="2_ngur2"]
+[ext_resource type="PackedScene" uid="uid://bk4w8jyxwlx07" path="res://assets/red_clock/low_poly_clock.glb" id="3_yckg0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
+
+[node name="Node3D" type="Node3D" unique_id=444266491]
+
+[node name="ground" type="CSGMesh3D" parent="." unique_id=1698960158]
+transform = Transform3D(100, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 0, 0)
+material_override = ExtResource("1_m6j7u")
+mesh = SubResource("BoxMesh_etcra")
+
+[node name="wall" type="CSGBox3D" parent="." unique_id=1460934335]
+transform = Transform3D(100, 0, 0, 0, 15, 0, 0, 0, 1, 0, 6.9792767, 45.53533)
+material_override = ExtResource("2_ngur2")
+
+[node name="wall2" type="CSGBox3D" parent="." unique_id=727789644]
+transform = Transform3D(100, 0, 0, 0, 15, 0, 0, 0, 1, 0, 6.9792767, -48.84892)
+material_override = ExtResource("2_ngur2")
+
+[node name="wall3" type="CSGBox3D" parent="." unique_id=1236428472]
+transform = Transform3D(1, 0, 0, 0, 15, 0, 0, 0, 100, -48.669357, 6.9792767, -0.8390875)
+material_override = ExtResource("2_ngur2")
+
+[node name="wall4" type="CSGBox3D" parent="." unique_id=1412186820]
+transform = Transform3D(1, 0, 0, 0, 15, 0, 0, 0, 100, 45.24035, 6.9792767, -0.8390875)
+material_override = ExtResource("2_ngur2")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1049906283]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 17.134066, 0)
+billboard = 1
+text = "PHÒNG CHỜ"
+
+[node name="Sketchfab_Scene" parent="." unique_id=486112792 instance=ExtResource("3_yckg0")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
