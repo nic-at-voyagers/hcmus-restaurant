@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://btug4cejmimh" path="res://assets/Charcoal_grill/grill_set_0.jpg" id="30_sj1x0"]
 [ext_resource type="Texture2D" uid="uid://b24yotfs8x2c6" path="res://assets/Charcoal_grill/grill_set_1.png" id="31_4vtrq"]
 [ext_resource type="Texture2D" uid="uid://b12ing032v0c6" path="res://assets/Charcoal_grill/grill_set_2.png" id="32_o2k14"]
+[ext_resource type="AudioStream" uid="uid://b22g41235ey7" path="res://assets/audio/Glorious Morning.mp3" id="35_ae23u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_825l8"]
 resource_name = "Pluta_Table"
@@ -5889,3 +5890,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0,
 transform = Transform3D(0.25, 0, 0, 0, 1.71, 0, 0, 0, 0.7, 5.659281, 0.897679, -7.7648144)
 material_override = SubResource("StandardMaterial3D_ae23u")
 mesh = SubResource("BoxMesh_8h83m")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=388238453]
+stream = ExtResource("35_ae23u")
+autoplay = true
