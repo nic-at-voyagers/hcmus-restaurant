@@ -67,7 +67,7 @@
 [ext_resource type="Texture2D" uid="uid://3hfyq5teyxnw" path="res://assets/Road007_1K-JPG/Road007_1K-JPG_Displacement.jpg" id="65_ambcs"]
 [ext_resource type="Texture2D" uid="uid://bknf74jvvyrc0" path="res://assets/Road007_1K-JPG/Road007_1K-JPG_NormalGL.jpg" id="66_p7ir4"]
 [ext_resource type="Texture2D" uid="uid://c5h4rg7jnj8st" path="res://assets/Road007_1K-JPG/Road007_1K-JPG_Roughness.jpg" id="67_irkla"]
-[ext_resource type="Texture2D" path="res://assets/hcmus_operator/hcmus_operator.jpg" id="71_37xu7"]
+[ext_resource type="Texture2D" uid="uid://dvlggmr2epq7n" path="res://assets/hcmus_school/hcmus_operator.jpg" id="71_37xu7"]
 [ext_resource type="PackedScene" uid="uid://bynocnb87wt32" path="res://assets/Gas_stove/Gas_stove.glb" id="71_g7lnn"]
 [ext_resource type="Texture2D" uid="uid://dkurnx6fo7p4w" path="res://assets/hcmus_school/hcmus_stone_sign.png" id="72_1fd6u"]
 [ext_resource type="Material" uid="uid://br6km3mu7cglg" path="res://assets/Plaster001_1K-JPG/Plaster001_1K-JPG.tres" id="73_y8sov"]
