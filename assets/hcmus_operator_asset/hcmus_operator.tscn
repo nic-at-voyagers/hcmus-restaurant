@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://dsjhtqdvvd0xd"]
+
+[ext_resource type="Material" uid="uid://banss71um684m" path="res://assets/hcmus_operator_asset/mat_wall_white.tres" id="1_725lb"]
+[ext_resource type="Texture2D" uid="uid://c4hvd4icdv2s7" path="res://assets/hcmus_operator_asset/windows/windows.png" id="1_ww5m4"]
+[ext_resource type="Material" uid="uid://ifyd6ngfxvj4" path="res://assets/hcmus_operator_asset/mat_tower_grey.tres" id="2_bs7a6"]
+[ext_resource type="Material" uid="uid://m7oswd3o85nm" path="res://assets/hcmus_operator_asset/mat_roof_dark.tres" id="3_ww5m4"]
+[ext_resource type="Material" uid="uid://wqpjiii50hnr" path="res://assets/hcmus_operator_asset/mat_canopy_grey.tres" id="4_bs7a6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysjqm"]
+albedo_color = Color(0.9490196, 0.95686275, 0.96862745, 1)
+albedo_texture = ExtResource("1_ww5m4")
+roughness = 0.8
+uv1_scale = Vector3(5.785, 5.85, 1)
+uv1_offset = Vector3(0, 0.235, 0)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_hyi6l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_os8v2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8h83m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7djo"]
+albedo_color = Color(0.9490196, 0.95686275, 0.96862745, 1)
+albedo_texture = ExtResource("1_ww5m4")
+roughness = 0.8
+uv1_scale = Vector3(0.795, 5.89, 0.7)
+uv1_offset = Vector3(0.495, 0, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_8b3oo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1uxny"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u4q8a"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_etcra"]
+top_radius = 0.1
+bottom_radius = 7.2
+height = 2.2
+radial_segments = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2t1ob"]
+top_radius = 5.5
+bottom_radius = 5.5
+height = 10.5
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hyi6l"]
+top_radius = 5.9
+bottom_radius = 5.9
+height = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_os8v2"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 11.8
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_2t1ob"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_udt2u"]
+
+[node name="Node3D" type="Node3D" unique_id=310449502]
+
+[node name="Main_body" type="MeshInstance3D" parent="." unique_id=1710391420]
+transform = Transform3D(44, 0, 0, 0, 28, 0, 0, 0, 16, 0, 14, 0)
+material_override = SubResource("StandardMaterial3D_ysjqm")
+mesh = SubResource("BoxMesh_hyi6l")
+
+[node name="Center_penthouse" type="MeshInstance3D" parent="." unique_id=1791171884]
+transform = Transform3D(22, 0, 0, 0, 3.5, 0, 0, 0, 12, 0, 29.75, 0)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("BoxMesh_os8v2")
+
+[node name="Center_roof_slabs" type="MeshInstance3D" parent="." unique_id=556287607]
+transform = Transform3D(24, 0, 0, 0, 0.6, 0, 0, 0, 14, 0, 31.8, 0)
+mesh = SubResource("BoxMesh_8h83m")
+
+[node name="Tower_FL" type="Node3D" parent="." unique_id=45997803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 6)
+metadata/_edit_group_ = true
+
+[node name="Tower_base" type="MeshInstance3D" parent="Tower_FL" unique_id=1179989147]
+transform = Transform3D(9, 0, 0, 0, 25, 0, 0, 0, 9, 0, 12.5, 0)
+material_override = SubResource("StandardMaterial3D_y7djo")
+mesh = SubResource("BoxMesh_8b3oo")
+
+[node name="Tower_top" type="MeshInstance3D" parent="Tower_FL" unique_id=1816045550]
+transform = Transform3D(9.2, 0, 0, 0, 7, 0, 0, 0, 9.2, 0, 28.5, 0)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("BoxMesh_1uxny")
+
+[node name="Tower_eave" type="MeshInstance3D" parent="Tower_FL" unique_id=780447171]
+transform = Transform3D(10.6, 0, 0, 0, 0.6, 0, 0, 0, 10.6, 0, 32.3, 0)
+material_override = ExtResource("1_725lb")
+mesh = SubResource("BoxMesh_u4q8a")
+
+[node name="Tower_Roof" type="MeshInstance3D" parent="Tower_FL" unique_id=1993698845]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 33.7, 0)
+material_override = ExtResource("3_ww5m4")
+mesh = SubResource("CylinderMesh_etcra")
+
+[node name="Tower_FB" type="Node3D" parent="." unique_id=729812928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 6)
+metadata/_edit_group_ = true
+
+[node name="Tower_base" type="MeshInstance3D" parent="Tower_FB" unique_id=2024532045]
+transform = Transform3D(9, 0, 0, 0, 25, 0, 0, 0, 9, 0, 12.5, 0)
+material_override = SubResource("StandardMaterial3D_y7djo")
+mesh = SubResource("BoxMesh_8b3oo")
+
+[node name="Tower_top" type="MeshInstance3D" parent="Tower_FB" unique_id=1269104143]
+transform = Transform3D(9.2, 0, 0, 0, 7, 0, 0, 0, 9.2, 0, 28.5, 0)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("BoxMesh_1uxny")
+
+[node name="Tower_eave" type="MeshInstance3D" parent="Tower_FB" unique_id=947459208]
+transform = Transform3D(10.6, 0, 0, 0, 0.6, 0, 0, 0, 10.6, 0, 32.3, 0)
+material_override = ExtResource("1_725lb")
+mesh = SubResource("BoxMesh_u4q8a")
+
+[node name="Tower_Roof" type="MeshInstance3D" parent="Tower_FB" unique_id=411987246]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 33.7, 0)
+material_override = ExtResource("3_ww5m4")
+mesh = SubResource("CylinderMesh_etcra")
+
+[node name="Tower_BL" type="Node3D" parent="." unique_id=640675974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -6)
+metadata/_edit_group_ = true
+
+[node name="Tower_base" type="MeshInstance3D" parent="Tower_BL" unique_id=1840008678]
+transform = Transform3D(9, 0, 0, 0, 25, 0, 0, 0, 9, 0, 12.5, 0)
+material_override = SubResource("StandardMaterial3D_y7djo")
+mesh = SubResource("BoxMesh_8b3oo")
+
+[node name="Tower_top" type="MeshInstance3D" parent="Tower_BL" unique_id=523328124]
+transform = Transform3D(9.2, 0, 0, 0, 7, 0, 0, 0, 9.2, 0, 28.5, 0)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("BoxMesh_1uxny")
+
+[node name="Tower_eave" type="MeshInstance3D" parent="Tower_BL" unique_id=64549227]
+transform = Transform3D(10.6, 0, 0, 0, 0.6, 0, 0, 0, 10.6, 0, 32.3, 0)
+material_override = ExtResource("1_725lb")
+mesh = SubResource("BoxMesh_u4q8a")
+
+[node name="Tower_Roof" type="MeshInstance3D" parent="Tower_BL" unique_id=717445176]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 33.7, 0)
+material_override = ExtResource("3_ww5m4")
+mesh = SubResource("CylinderMesh_etcra")
+
+[node name="Tower_BR" type="Node3D" parent="." unique_id=441211797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
+metadata/_edit_group_ = true
+
+[node name="Tower_base" type="MeshInstance3D" parent="Tower_BR" unique_id=499869658]
+transform = Transform3D(9, 0, 0, 0, 25, 0, 0, 0, 9, 0, 12.5, 0)
+material_override = SubResource("StandardMaterial3D_y7djo")
+mesh = SubResource("BoxMesh_8b3oo")
+
+[node name="Tower_top" type="MeshInstance3D" parent="Tower_BR" unique_id=1411328103]
+transform = Transform3D(9.2, 0, 0, 0, 7, 0, 0, 0, 9.2, 0, 28.5, 0)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("BoxMesh_1uxny")
+
+[node name="Tower_eave" type="MeshInstance3D" parent="Tower_BR" unique_id=153846448]
+transform = Transform3D(10.6, 0, 0, 0, 0.6, 0, 0, 0, 10.6, 0, 32.3, 0)
+material_override = ExtResource("1_725lb")
+mesh = SubResource("BoxMesh_u4q8a")
+
+[node name="Tower_Roof" type="MeshInstance3D" parent="Tower_BR" unique_id=232735623]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 33.7, 0)
+material_override = ExtResource("3_ww5m4")
+mesh = SubResource("CylinderMesh_etcra")
+
+[node name="Rotunda_L" type="Node3D" parent="." unique_id=2117429912]
+metadata/_edit_group_ = true
+
+[node name="Side_Rotunda_L" type="MeshInstance3D" parent="Rotunda_L" unique_id=1531448400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 5.25, 6)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("CylinderMesh_2t1ob")
+
+[node name="Rotunda_Balcony_L" type="MeshInstance3D" parent="Rotunda_L" unique_id=889483975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 10.75, 6)
+mesh = SubResource("CylinderMesh_hyi6l")
+
+[node name="Rotunda_L2" type="Node3D" parent="." unique_id=1357317739]
+metadata/_edit_group_ = true
+
+[node name="Side_Rotunda_R" type="MeshInstance3D" parent="Rotunda_L2" unique_id=490767969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 5.25, 6)
+material_override = ExtResource("2_bs7a6")
+mesh = SubResource("CylinderMesh_2t1ob")
+
+[node name="Rotunda_Balcony_R" type="MeshInstance3D" parent="Rotunda_L2" unique_id=1544689807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 10.75, 6)
+mesh = SubResource("CylinderMesh_hyi6l")
+
+[node name="Main_Canopy" type="MeshInstance3D" parent="." unique_id=907365343]
+transform = Transform3D(28, 0, 0, 0, 1.4, 0, 0, 0, 12, 0, 12.5, 14)
+material_override = ExtResource("4_bs7a6")
+mesh = SubResource("BoxMesh_etcra")
+
+[node name="Second_Canopy" type="MeshInstance3D" parent="." unique_id=489770008]
+transform = Transform3D(28, 0, 0, 0, 0.8, 0, 0, 0, 8, 0, 4, 12.5)
+material_override = ExtResource("4_bs7a6")
+mesh = SubResource("BoxMesh_etcra")
+
+[node name="Collums" type="Node3D" parent="." unique_id=7966508]
+
+[node name="Collum_1" type="MeshInstance3D" parent="Collums" unique_id=2134863909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 6, 13.8)
+mesh = SubResource("CylinderMesh_os8v2")
+
+[node name="Collum_2" type="MeshInstance3D" parent="Collums" unique_id=1700174981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 6, 13.8)
+mesh = SubResource("CylinderMesh_os8v2")
+
+[node name="Collum_3" type="MeshInstance3D" parent="Collums" unique_id=1756440516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 6, 13.8)
+mesh = SubResource("CylinderMesh_os8v2")
+
+[node name="Collum_4" type="MeshInstance3D" parent="Collums" unique_id=176767734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 6, 13.8)
+mesh = SubResource("CylinderMesh_os8v2")
+
+[node name="Collum_5" type="MeshInstance3D" parent="Collums" unique_id=1660294838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 6, 13.8)
+mesh = SubResource("CylinderMesh_os8v2")
+
+[node name="Collum_6" type="MeshInstance3D" parent="Collums" unique_id=1242701900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 6, 13.8)
+mesh = SubResource("CylinderMesh_os8v2")
+
+[node name="Stair_block" type="MeshInstance3D" parent="." unique_id=196170248]
+transform = Transform3D(28, 0, 0, 0, 0.5, 0, 0, 0, 10, 0, 0.22157466, 12.402061)
+material_override = ExtResource("4_bs7a6")
+mesh = SubResource("BoxMesh_2t1ob")
+
+[node name="TruongKHTN" type="Label3D" parent="." unique_id=548905072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7, 20.080145)
+pixel_size = 0.013
+modulate = Color(0.8980392, 0.72156864, 0.29411766, 1)
+text = "TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN"
+font_size = 100
+
+[node name="UoS" type="Label3D" parent="." unique_id=1541257414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16.584438)
+pixel_size = 0.02
+modulate = Color(0.8980392, 0.72156864, 0.29411766, 1)
+text = "UNIVERSITY OF SCIENCE"
+font_size = 80
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=1844921613]
+transform = Transform3D(28, 0, 0, 0, 3.2, 0, 0, 0, 0.3, 0, 2.0688767, 8.005834)
+material_override = ExtResource("3_ww5m4")
+mesh = SubResource("BoxMesh_udt2u")

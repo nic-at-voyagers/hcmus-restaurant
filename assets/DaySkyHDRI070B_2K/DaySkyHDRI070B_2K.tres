@@ -1,0 +1,9 @@
+[gd_resource type="Sky" format=3 uid="uid://btifeg6s88md1"]
+
+[ext_resource type="Texture2D" uid="uid://bjg60ve22fnty" path="res://assets/DaySkyHDRI070B_2K/DaySkyHDRI070B_2K_HDR.exr" id="acg_53kfljr1"]
+
+[sub_resource type="PanoramaSkyMaterial" id="acg_61o9fzms"]
+panorama = ExtResource("acg_53kfljr1")
+
+[resource]
+sky_material = SubResource("acg_61o9fzms")

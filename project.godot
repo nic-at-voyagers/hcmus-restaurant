@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Restàyrant"
 config/tags=PackedStringArray("cogito", "official")
-run/main_scene="uid://d2rwounxb60c1"
+run/main_scene="uid://dh5j3pjr1ujw5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=1000
 boot_splash/stretch_mode=0
