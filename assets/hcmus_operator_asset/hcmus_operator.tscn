@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dsjhtqdvvd0xd"]
 
-[ext_resource type="Material" uid="uid://banss71um684m" path="res://asset/mat_wall_white.tres" id="1_725lb"]
-[ext_resource type="Texture2D" uid="uid://c4hvd4icdv2s7" path="res://asset/windows/windows.png" id="1_ww5m4"]
-[ext_resource type="Material" uid="uid://ifyd6ngfxvj4" path="res://asset/mat_tower_grey.tres" id="2_bs7a6"]
-[ext_resource type="Material" uid="uid://m7oswd3o85nm" path="res://asset/mat_roof_dark.tres" id="3_ww5m4"]
-[ext_resource type="Material" uid="uid://wqpjiii50hnr" path="res://asset/mat_canopy_grey.tres" id="4_bs7a6"]
+[ext_resource type="Material" uid="uid://banss71um684m" path="res://assets/hcmus_operator_asset/mat_wall_white.tres" id="1_725lb"]
+[ext_resource type="Texture2D" uid="uid://c4hvd4icdv2s7" path="res://assets/hcmus_operator_asset/windows/windows.png" id="1_ww5m4"]
+[ext_resource type="Material" uid="uid://ifyd6ngfxvj4" path="res://assets/hcmus_operator_asset/mat_tower_grey.tres" id="2_bs7a6"]
+[ext_resource type="Material" uid="uid://m7oswd3o85nm" path="res://assets/hcmus_operator_asset/mat_roof_dark.tres" id="3_ww5m4"]
+[ext_resource type="Material" uid="uid://wqpjiii50hnr" path="res://assets/hcmus_operator_asset/mat_canopy_grey.tres" id="4_bs7a6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysjqm"]
 albedo_color = Color(0.9490196, 0.95686275, 0.96862745, 1)
