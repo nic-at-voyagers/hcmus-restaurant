@@ -80,6 +80,10 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2t0kn")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etcra"]
+transparency = 4
+albedo_color = Color(0.4, 0.4, 0.4, 0.78431374)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pe4u"]
 resource_name = "Aluminium_-_satiniert"
 cull_mode = 2
@@ -120,7 +124,6 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_o7jea")
 
 [node name="Measuring_cup" type="Node3D" unique_id=1016577579]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.049999993, 0, 0.54318595, 0)
 metadata/_edit_group_ = true
 
 [node name="Object_3" type="MeshInstance3D" parent="." unique_id=1168774290]
@@ -132,4 +135,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-13, 0, -1.4210855e-13, 1, 0.18
 mesh = SubResource("ArrayMesh_f7f7y")
 
 [node name="Object_2" type="MeshInstance3D" parent="." unique_id=965468468]
+material_override = SubResource("StandardMaterial3D_etcra")
 mesh = SubResource("ArrayMesh_6ks7f")
