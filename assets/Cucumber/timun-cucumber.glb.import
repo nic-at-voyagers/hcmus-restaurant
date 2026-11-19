@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cwcyp0p8ho0oj"
-path="res://.godot/imported/grill_set.glb-8794fce9c562405887a212af3b5ea493.scn"
+uid="uid://ckvyee04n07nw"
+path="res://.godot/imported/timun-cucumber.glb-31e3a690121487a051e4045a14e909b6.scn"
 
 [deps]
 
-source_file="res://assets/Charcoal_grill/grill_set.glb"
-dest_files=["res://.godot/imported/grill_set.glb-8794fce9c562405887a212af3b5ea493.scn"]
+source_file="res://assets/Cucumber/timun-cucumber.glb"
+dest_files=["res://.godot/imported/timun-cucumber.glb-31e3a690121487a051e4045a14e909b6.scn"]
 
 [params]
 

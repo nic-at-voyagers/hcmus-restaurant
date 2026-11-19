@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://54td0w8mupy8"]
+
+[ext_resource type="Texture2D" uid="uid://bdgtaamropb4p" path="res://assets/steamed egg loaf/steamed_egg_loaf_1.png" id="1_oa7ub"]
+[ext_resource type="Texture2D" uid="uid://ccym0edbxbw0o" path="res://assets/steamed egg loaf/steamed_egg_loaf_2.png" id="2_u2hvq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_psgy1"]
+albedo_texture = ExtResource("1_oa7ub")
+uv1_scale = Vector3(0.455, 0.305, 1)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0v7bw"]
+albedo_texture = ExtResource("2_u2hvq")
+uv1_scale = Vector3(2.965, 1.975, 2.965)
+
+[node name="Steamed_egg_loaf" type="Node3D" unique_id=1325872096]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1322776160]
+transform = Transform3D(0.1, 0, 0, 0, 0.05, 0, 0, 0, 0.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_psgy1")
+mesh = SubResource("BoxMesh_etcra")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=50122357]
+transform = Transform3D(0.1, 0, 0, 0, 0.007, 0, 0, 0, 0.2, 0, 0.02726205, 0)
+material_override = SubResource("StandardMaterial3D_0v7bw")
+mesh = SubResource("BoxMesh_etcra")

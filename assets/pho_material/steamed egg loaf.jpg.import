@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btug4cejmimh"
-path.s3tc="res://.godot/imported/grill_set_0.jpg-85ba9619d7db943ae4e68277967c6003.s3tc.ctex"
+uid="uid://bieqp5diyp6fb"
+path.s3tc="res://.godot/imported/steamed egg loaf.jpg-4089bb85eb116a7eee2eabdef583079a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "5df975c2ef83c2f50db26f2f9cc370d6"
-}
 
 [deps]
 
-source_file="res://assets/Charcoal_grill/grill_set_0.jpg"
-dest_files=["res://.godot/imported/grill_set_0.jpg-85ba9619d7db943ae4e68277967c6003.s3tc.ctex"]
+source_file="res://assets/pho_material/steamed egg loaf.jpg"
+dest_files=["res://.godot/imported/steamed egg loaf.jpg-4089bb85eb116a7eee2eabdef583079a.s3tc.ctex"]
 
 [params]
 

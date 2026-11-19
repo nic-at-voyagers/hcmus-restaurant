@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b24yotfs8x2c6"
-path.s3tc="res://.godot/imported/grill_set_1.png-a3db425409ffecc31ae71c6b3ac5f69a.s3tc.ctex"
+uid="uid://c5oqbrwq3ckvk"
+path.s3tc="res://.godot/imported/bi_heo_tron_thinh.png-1315a863637402d0abb1bf14369a6372.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "2e5b252666c79d24b6d948e2e8af29fd"
-}
 
 [deps]
 
-source_file="res://assets/Charcoal_grill/grill_set_1.png"
-dest_files=["res://.godot/imported/grill_set_1.png-a3db425409ffecc31ae71c6b3ac5f69a.s3tc.ctex"]
+source_file="res://assets/spoon/bi_heo_tron_thinh.png"
+dest_files=["res://.godot/imported/bi_heo_tron_thinh.png-1315a863637402d0abb1bf14369a6372.s3tc.ctex"]
 
 [params]
 

@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv7kyg8suidth"
-path.s3tc="res://.godot/imported/hoisin.jpg-112d68c1f882f68806e0386ea7a32010.s3tc.ctex"
+uid="uid://cm42pisrdoq8n"
+path.s3tc="res://.godot/imported/pork_chop_0.jpg-8e378acdfcb343dbd94498c7c1108502.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "2522289fb61711db4a01775d1debbf0b"
+}
 
 [deps]
 
-source_file="res://assets/sauce_bottle/hoisin.jpg"
-dest_files=["res://.godot/imported/hoisin.jpg-112d68c1f882f68806e0386ea7a32010.s3tc.ctex"]
+source_file="res://assets/pork_chop/pork_chop_0.jpg"
+dest_files=["res://.godot/imported/pork_chop_0.jpg-8e378acdfcb343dbd94498c7c1108502.s3tc.ctex"]
 
 [params]
 
