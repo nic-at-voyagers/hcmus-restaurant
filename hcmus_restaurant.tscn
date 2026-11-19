@@ -2095,7 +2095,7 @@ background_mode = 2
 sky = ExtResource("68_g7lnn")
 sky_rotation = Vector3(0, 0.5235988, 0)
 
-[node name="Node3D" type="Node3D" unique_id=182186079]
+[node name="Hcmus_restaurant" type="Node3D" unique_id=182186079]
 
 [node name="Plastic_table_chair_area" type="Node3D" parent="." unique_id=293553842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51653624, 0, -4.352771)
