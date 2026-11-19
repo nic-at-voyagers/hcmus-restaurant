@@ -1,0 +1,123 @@
+[gd_scene format=4 uid="uid://di2vt0ka7s3xi"]
+
+[ext_resource type="Material" path="res://assets/Metal009_1K-JPG/Metal009_1K-JPG.tres" id="1_1af2p"]
+[ext_resource type="Material" path="res://assets/Plastic006_1K-JPG/Plastic006_1K-JPG.tres" id="2_maqun"]
+[ext_resource type="Texture2D" uid="uid://pu18vind4dgr" path="res://assets/broth_surface/broth_surface.jpg" id="3_x1svn"]
+[ext_resource type="Texture2D" uid="uid://d0yu2bm01duto" path="res://assets/Soup_boiler/okroshka___in_a_pot_3.png" id="4_pths8"]
+[ext_resource type="Texture2D" uid="uid://c44dloo7o382h" path="res://assets/Soup_boiler/okroshka___in_a_pot_4.png" id="5_bgx8l"]
+[ext_resource type="Texture2D" uid="uid://cnya1fsqme4df" path="res://assets/Soup_boiler/okroshka___in_a_pot_5.png" id="6_gltsg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58mmk"]
+transparency = 4
+albedo_color = Color(1, 1, 1, 0.78431374)
+albedo_texture = ExtResource("3_x1svn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v7oew"]
+resource_name = "Okroshka"
+cull_mode = 2
+albedo_texture = ExtResource("4_pths8")
+metallic = 1.0
+metallic_texture = ExtResource("5_bgx8l")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("5_bgx8l")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("6_gltsg")
+ao_enabled = true
+ao_texture = ExtResource("5_bgx8l")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vonux"]
+_surfaces = [{
+"aabb": AABB(-0.10171232, -0.07396657, 0.0002232194, 0.19786853, 0.19786853, 1e-05),
+"format": 34896654337,
+"index_count": 90,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAgAEAAMABAAFAAMABAAGAAUABgAHAAUABgAIAAcACAAJAAcACAAKAAkACgALAAkACgAMAAsADAANAAsADAAOAA0ADgAPAA0ADgAQAA8AEAARAA8AEQASAA8AEQATABIAEQAUABMAFAAVABMAFAAWABUAFgAXABUAFgAYABcAGAAZABcAGAAaABkAGgAbABkAGgAcABsAHAAdABsAHAAeAB0AHgAfAB0A"),
+"name": "Okroshka",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("dQIGZwAAAAAAAP9/AAAAAHUC+JgAAAAAvgkDTwAAAAC+CfuwAAAAAJIV4jgAAAAAkhUcxwAAAAB9JX0lAAAAAH0lgdoAAAAA4jiSFQAAAADiOGzqAAAAAANPvgkAAAAAA09A9gAAAAAGZ3UCAAAAAAZnif0AAAAA/38AAAAAAAD/f///AAAAAPiYif0AAAAA+Jh1AgAAAAD7sL4JAAAAAPuwQPYAAAAAHMeSFQAAAAAcx2zqAAAAAIHafSUAAAAAgdqB2gAAAABs6uI4AAAAAGzqHMcAAAAAQPYDTwAAAABA9vuwAAAAAIn9BmcAAAAAif34mAAAAAD///9/AAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nvosp"]
+resource_name = "Sketchfab_Scene_Pot_001_Okroshka_0"
+_surfaces = [{
+"aabb": AABB(-0.10171232, -0.07396657, 0.0002232194, 0.19786853, 0.19786853, 1e-05),
+"attribute_data": PackedByteArray("nRxvLp0cby7w7OQ90L85Pm8unRxvLp0c6L85Psfs5D1kQ5wOZEOcDn/Jhj6bz2k9nA5kQ5wOZEOwz2k9dcmGPq1a9wStWvcEg1u1PjP7njz3BK1a9wStWlT7njx5W7U+ZXMNAGVzDQDhy+Y+zZtROQ0AZXMNAGVzD7RROdDL5j6ZjA0AmYwNABeaDD9EnlE5DQCZjA0AmYwTulE5DJoMP1Gl9wRRpfcERFIlP5f7njz3BFGl9wRRpef6njw9UiU/mrycDpq8nA5Hmzw/2c9pPZwOmrycDpq8jM9pPT2bPD+P0Z0cj9GdHAyQUT/07OQ9nRyP0Z0cj9HB7OQ9BJBRP2Hjby5h428uZmJjP+i/OT5i8WRDYvFkQwVjcT+ByYY+by5h428uYePTvzk+X2JjP2RDYvFkQ2Lxb8mGPgNjcT8H+61aB/utWiYIez+FW7U+rVoH+61aB/t5W7U+Iwh7P/H/ZXPx/2Vz5fJ/P+TL5j5lc/H/ZXPx/9fL5j7l8n8/8f+ZjPH/mYzl8n8/F5oMP5mM8f+ZjPH/D5oMP+Xyfz8H+1GlB/tRpSIIez9FUiU/UaUH+1GlB/s7UiU/Jwh7P2Lxmrxi8Zq8AWNxP0ibPD+avGLxmrxi8TybPD8GY3E/YeOP0WHjj9FgYmM/C5BRP4/RYeOP0WHjApBRP2diYz8="),
+"format": 34896654455,
+"index_count": 90,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAgAEAAMABAAFAAMABAAGAAUABgAHAAUABgAIAAcACAAJAAcACAAKAAkACgALAAkACgAMAAsADAANAAsADAAOAA0ADgAPAA0ADgAQAA8AEAARAA8AEQASAA8AEQATABIAEQAUABMAFAAVABMAFAAWABUAFgAXABUAFgAYABcAGAAZABcAGAAaABkAGgAbABkAGgAcABsAHAAdABsAHAAeAB0AHgAfAB0A"),
+"material": SubResource("StandardMaterial3D_v7oew"),
+"name": "Okroshka",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("dQIGZwAA/1sAAP9/AAD/W3UC+JgAAP9bvgkDTwAA/1u+CfuwAAD/W5IV4jgAAP9bkhUcxwAA/1t9JX0lAAD/W30lgdoAAP9b4jiSFQAA/1viOGzqAAD/WwNPvgkAAP9bA09A9gAA/1sGZ3UCAAD/WwZnif0AAP9b/38AAAAA/1v/f///AAD/W/iYif0AAP9b+Jh1AgAA/1v7sL4JAAD/W/uwQPYAAP9bHMeSFQAA/1scx2zqAAD/W4HafSUAAP9bgdqB2gAA/1ts6uI4AAD/W2zqHMcAAP9bQPYDTwAA/1tA9vuwAAD/W4n9BmcAAP9bif34mAAA/1v///9/AAD/W///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vonux")
+
+[node name="Pho_pot" type="Node3D" unique_id=234352421]
+
+[node name="Pot_mesh" type="CSGCombiner3D" parent="." unique_id=422809185]
+material_override = ExtResource("1_1af2p")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Pot_mesh" unique_id=1453018072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+radius = 0.22
+height = 0.48
+sides = 32
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="Pot_mesh" unique_id=232576041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+inner_radius = 0.215
+outer_radius = 0.23
+sides = 16
+ring_sides = 16
+
+[node name="CSGTorus3D2" type="CSGTorus3D" parent="Pot_mesh" unique_id=460606063]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0.36, 0)
+inner_radius = 0.045
+outer_radius = 0.06
+
+[node name="CSGTorus3D3" type="CSGTorus3D" parent="Pot_mesh" unique_id=2147308269]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0.36, 0)
+inner_radius = 0.045
+outer_radius = 0.06
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Pot_mesh" unique_id=1269682471]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.06, 0.24)
+radius = 0.015
+height = 0.08
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Pot_mesh" unique_id=1703543576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 0.21
+height = 0.48
+sides = 32
+
+[node name="Half_lid" type="CSGCombiner3D" parent="." unique_id=1190432177]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Half_lid" unique_id=1077012641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+radius = 0.225
+height = 0.015
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Half_lid" unique_id=1218924859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.125)
+operation = 2
+size = Vector3(0.5, 0.05, 0.25)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1266152158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -0.11)
+material_override = ExtResource("2_maqun")
+size = Vector3(0.08, 0.025, 0.025)
+
+[node name="Soup_surface" type="MeshInstance3D" parent="." unique_id=774684557]
+transform = Transform3D(2.15, 7.638335e-15, 3.338822e-22, 0, -9.397949e-08, 2.15, 7.638335e-15, -2.15, -9.397949e-08, 0.0027780533, 0.40327123, 0.048988894)
+material_override = SubResource("StandardMaterial3D_58mmk")
+mesh = SubResource("ArrayMesh_nvosp")
