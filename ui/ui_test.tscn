@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b8sijbia5gld0" path="res://ui/ui_test.gd" id="1_4wt2c"]
 [ext_resource type="PackedScene" uid="uid://ca3m0gg7f0vu" path="res://ui/hud.tscn" id="1_yiam0"]
 [ext_resource type="PackedScene" uid="uid://dbc813ycthe6j" path="res://ui/pause_menu.tscn" id="2_4wt2c"]
+[ext_resource type="PackedScene" uid="uid://dsxlykr7xpcs3" path="res://ui/order_board.tscn" id="4_t2wjo"]
+[ext_resource type="PackedScene" uid="uid://bo2aa1y6d4p2o" path="res://ui/finish_game.tscn" id="5_0igws"]
 
 [node name="UITest" type="Control" unique_id=29423902]
 layout_mode = 3
@@ -13,9 +15,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4wt2c")
 
+[node name="HUD" parent="." unique_id=484292656 instance=ExtResource("1_yiam0")]
+
 [node name="PauseMenu" parent="." unique_id=478996655 instance=ExtResource("2_4wt2c")]
 layout_mode = 1
 
-[node name="HUD" parent="." unique_id=484292656 instance=ExtResource("1_yiam0")]
+[node name="OrderBoard" parent="." unique_id=1246802865 instance=ExtResource("4_t2wjo")]
+layout_mode = 1
+
+[node name="FinishGame" parent="." unique_id=1388568121 instance=ExtResource("5_0igws")]
+visible = false
+layout_mode = 1
 
 [connection signal="pause_state_changed" from="PauseMenu" to="HUD" method="_on_pause_menu_pause_state_changed"]
