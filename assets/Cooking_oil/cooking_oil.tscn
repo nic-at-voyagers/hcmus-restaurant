@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bp3t5hg0t58ge"]
+
+[ext_resource type="Texture2D" uid="uid://dumb620njx015" path="res://assets/Cooking_oil/cooking_oil.png" id="1_k2asw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8kf4h"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.78431374)
+albedo_texture = ExtResource("1_k2asw")
+uv1_scale = Vector3(2.945, 1.975, 1.975)
+
+[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_os8v2"]
+transparency = 4
+albedo_color = Color(0.79, 0.6451667, 0, 0.78431374)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_etcra"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8h83m"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qbxv6"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.03
+
+[node name="Node3D" type="Node3D" unique_id=480142011]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1422818465]
+transform = Transform3D(0.12, 0, 0, 0, 0.24, 0, 0, 0, 0.12, 0, 0.1231413, 0)
+material_override = SubResource("StandardMaterial3D_8kf4h")
+mesh = SubResource("BoxMesh_etcra")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1391237158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28984594, 0)
+material_override = SubResource("StandardMaterial3D_os8v2")
+mesh = SubResource("CylinderMesh_etcra")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2008869444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3559768, 0)
+material_override = SubResource("StandardMaterial3D_8h83m")
+mesh = SubResource("CylinderMesh_qbxv6")
