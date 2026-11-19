@@ -9,10 +9,21 @@ extends CharacterBody3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+func _enter_tree():
+	# Gán quyền điều khiển nhân vật cho đúng người chơi có ID trùng với tên node
+	set_multiplayer_authority(name.to_int())
+
 func _ready():
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if is_multiplayer_authority():
+		$Head/Camera3D.current = true
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		$Head/Camera3D.current = false
 
 func _unhandled_input(event):
+	if not is_multiplayer_authority():
+		return
+
 	# Xoay camera theo chuột
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
@@ -22,8 +33,15 @@ func _unhandled_input(event):
 	# Nhấn Esc để thả chuột
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# Click chuột trái vào màn hình để khóa lại chuột
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta):
+	if not is_multiplayer_authority():
+		return
+
 	# Trọng lực
 	if not is_on_floor():
 		velocity.y -= gravity * delta

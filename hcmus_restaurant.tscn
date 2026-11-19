@@ -117,7 +117,6 @@
 [ext_resource type="PackedScene" uid="uid://ct8auac5rmqkl" path="res://assets/kitchen_knife/kitchen_knife.glb" id="106_sm7ai"]
 [ext_resource type="PackedScene" uid="uid://c8mthdbndcpk6" path="res://charcoal_grill.tscn" id="107_gonvt"]
 [ext_resource type="PackedScene" uid="uid://dyy0afn0qx60c" path="res://assets/Tomato/handpainted_lowpoly_tomatoes.glb" id="107_nstmp"]
-[ext_resource type="PackedScene" uid="uid://dr1qgt75qg3c1" path="res://player.tscn" id="107_ycol7"]
 [ext_resource type="PackedScene" uid="uid://dpmx1ej5ol5wn" path="res://rice_ladle.tscn" id="109_j7sxj"]
 [ext_resource type="Texture2D" uid="uid://bc0xy3jjnkmim" path="res://assets/bowl/cooked_rice_bowl_0.png" id="110_fgno3"]
 [ext_resource type="Texture2D" uid="uid://qgvvsr5p5oxa" path="res://assets/bowl/cooked_rice_bowl_1.png" id="111_aqplf"]
@@ -4357,11 +4356,11 @@ environment = SubResource("Environment_etcra")
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.7071068, 0.7071068, -0.50000006, -0.6123725, 0.6123725, -1.9073486e-06, 27.59288, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=877443620 instance=ExtResource("107_ycol7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3224335, 0.0800004, -1.7604046)
-
 [node name="Frying_pan" parent="." unique_id=986995336 instance=ExtResource("136_fgno3")]
 transform = Transform3D(-0.005, 7.5497897e-10, 3.300118e-17, 0, -2.1855694e-10, 0.005, 7.5497897e-10, 0.005, 2.1855694e-10, 9.766028, 1.0029979, -7.5680184)
 
 [node name="Node3D" parent="." unique_id=480142011 instance=ExtResource("137_aqplf")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 9.540379, 0.61580926, -8.646019)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479032694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
