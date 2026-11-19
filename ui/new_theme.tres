@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bbrg3pv8castj"]
 
 [ext_resource type="FontVariation" path="res://ui/centered_button_font.tres" id="1_d1fqf"]
-[ext_resource type="FontFile" uid="uid://8oujof3uubgw" path="res://ui/PolymathDisp-Black.ttf" id="2_2tm8u"]
+[ext_resource type="FontFile" uid="uid://lewngwmjt4y8" path="res://ui/PolymathDisp-Black.ttf" id="2_2tm8u"]
 
 [sub_resource type="CameraTexture" id="CameraTexture_0dkrt"]
 

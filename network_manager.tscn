@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cf0li083l60at"]
+
+[ext_resource type="Script" uid="uid://biinu4peuc18j" path="res://network_manager.gd" id="1_v3k62"]
+[ext_resource type="PackedScene" uid="uid://ddpasp0q4ae4g" path="res://ui/main_menu.tscn" id="2_1cifj"]
+[ext_resource type="PackedScene" uid="uid://fj4r4s3u2bcb" path="res://ui/lobby.tscn" id="3_bbjke"]
+[ext_resource type="PackedScene" uid="uid://d2rwounxb60c1" path="res://waiting_room.tscn" id="4_c84si"]
+[ext_resource type="PackedScene" uid="uid://dh5j3pjr1ujw5" path="res://hcmus_restaurant.tscn" id="5_ur7lh"]
+
+[node name="NetworkManager" type="Node" unique_id=1179915413]
+script = ExtResource("1_v3k62")
+
+[node name="SpawnArea" type="Node3D" parent="." unique_id=1722480497]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=541519003]
+_spawnable_scenes = PackedStringArray("uid://dr1qgt75qg3c1")
+spawn_path = NodePath("../SpawnArea")
+
+[node name="MainMenu" parent="." unique_id=107830444 instance=ExtResource("2_1cifj")]
+
+[node name="LobbyUI" parent="." unique_id=1491848019 instance=ExtResource("3_bbjke")]
+
+[node name="Lobby" parent="." unique_id=444266491 instance=ExtResource("4_c84si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="Kitchen" parent="." unique_id=182186079 instance=ExtResource("5_ur7lh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 0)

@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://dr1qgt75qg3c1"]
 
-[ext_resource type="Script" uid="uid://bs83kag3dnc7s" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dfxj2o7nweahu" path="res://player.gd" id="1_4flbx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_htemk"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4flbx"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=877443620]
 script = ExtResource("1_4flbx")
@@ -18,3 +26,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1318799259]
 target_position = Vector3(0, 0, -3)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1613634683]
+replication_config = SubResource("SceneReplicationConfig_4flbx")
