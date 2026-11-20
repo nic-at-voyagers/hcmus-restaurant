@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b22g41235ey7"
+path="res://.godot/imported/Glorious Morning.mp3-944701b1ebddd5b704b6b64a721a986e.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Glorious Morning.mp3"
+dest_files=["res://.godot/imported/Glorious Morning.mp3-944701b1ebddd5b704b6b64a721a986e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
