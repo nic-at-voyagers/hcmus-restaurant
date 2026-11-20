@@ -1,16 +1,15 @@
 [gd_scene format=4 uid="uid://csas3j12ofvty"]
 
-[ext_resource type="Texture2D" uid="uid://cq2yvsi8m16dt" path="res://restaurant/restaurant_0.png" id="1_4fik2"]
-[ext_resource type="Texture2D" uid="uid://b0skiub2lctn2" path="res://restaurant/restaurant_1.png" id="2_gctme"]
-[ext_resource type="Texture2D" uid="uid://b8qa1gbm278ky" path="res://restaurant/restaurant_2.png" id="3_v60fo"]
-[ext_resource type="Texture2D" uid="uid://cr0h7qjc3rk1t" path="res://restaurant/restaurant_3.png" id="4_lkaeo"]
-[ext_resource type="Texture2D" uid="uid://cp0ub42n4jccu" path="res://restaurant/restaurant_4.png" id="5_5m0ub"]
-[ext_resource type="Texture2D" uid="uid://04q2m4weofeh" path="res://restaurant/restaurant_5.png" id="6_kriw0"]
-[ext_resource type="Texture2D" uid="uid://c2uo1wdlnahfv" path="res://restaurant/restaurant_6.png" id="7_2k8ky"]
-[ext_resource type="Texture2D" uid="uid://bim8yf34g18yt" path="res://restaurant/restaurant_7.png" id="8_oyc65"]
-[ext_resource type="Texture2D" uid="uid://d3lpr41oqq1ud" path="res://restaurant/restaurant_8.png" id="9_4is16"]
-[ext_resource type="Texture2D" uid="uid://fmvfmuvb7qr7" path="res://restaurant/restaurant_9.png" id="10_ix5e7"]
-[ext_resource type="Texture2D" uid="uid://rit1kqrkfl7a" path="res://restaurant/restaurant_10.png" id="11_csb35"]
+[ext_resource type="Texture2D" uid="uid://cq2yvsi8m16dt" path="res://assets/sketchfab_restaurant/restaurant_0.png" id="1_4fik2"]
+[ext_resource type="Texture2D" uid="uid://b0skiub2lctn2" path="res://assets/sketchfab_restaurant/restaurant_1.png" id="2_gctme"]
+[ext_resource type="Texture2D" uid="uid://b8qa1gbm278ky" path="res://assets/sketchfab_restaurant/restaurant_2.png" id="3_v60fo"]
+[ext_resource type="Texture2D" uid="uid://cr0h7qjc3rk1t" path="res://assets/sketchfab_restaurant/restaurant_3.png" id="4_lkaeo"]
+[ext_resource type="Texture2D" uid="uid://cp0ub42n4jccu" path="res://assets/sketchfab_restaurant/restaurant_4.png" id="5_5m0ub"]
+[ext_resource type="Texture2D" uid="uid://04q2m4weofeh" path="res://assets/sketchfab_restaurant/restaurant_5.png" id="6_kriw0"]
+[ext_resource type="Texture2D" uid="uid://c2uo1wdlnahfv" path="res://assets/sketchfab_restaurant/restaurant_6.png" id="7_2k8ky"]
+[ext_resource type="Texture2D" uid="uid://bim8yf34g18yt" path="res://assets/sketchfab_restaurant/restaurant_7.png" id="8_oyc65"]
+[ext_resource type="Texture2D" uid="uid://d3lpr41oqq1ud" path="res://assets/sketchfab_restaurant/restaurant_8.png" id="9_4is16"]
+[ext_resource type="Texture2D" uid="uid://fmvfmuvb7qr7" path="res://assets/sketchfab_restaurant/restaurant_9.png" id="10_ix5e7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1p8fe"]
 resource_name = "Material_28"
@@ -8581,7 +8580,6 @@ shadow_mesh = SubResource("ArrayMesh_e52oo")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v40l5"]
 resource_name = "Material_40"
 cull_mode = 2
-albedo_texture = ExtResource("11_csb35")
 roughness = 0.89297134
 metadata/_gltf_primary_texture_coord = 0
 
