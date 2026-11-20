@@ -6,6 +6,8 @@ extends CharacterBody3D
 
 @onready var head: Node3D = $Head
 @onready var ray: RayCast3D = $Head/Camera3D/RayCast3D
+@onready var model: Node3D = $Model
+@onready var anim: AnimationPlayer = $Model/AnimationPlayer
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -14,11 +16,17 @@ func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 
 func _ready():
+<<<<<<< Updated upstream
 	if is_multiplayer_authority():
 		$Head/Camera3D.current = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		$Head/Camera3D.current = false
+=======
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	anim.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
+	anim.get_animation("run").loop_mode = Animation.LOOP_LINEAR
+>>>>>>> Stashed changes
 
 func _unhandled_input(event):
 	if not is_multiplayer_authority():
@@ -59,6 +67,12 @@ func _physics_process(delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
+	
+	if is_on_floor():
+		if velocity.length() > 0.1:
+			anim.play("run")
+		else:
+			anim.play("idle")
 
 	move_and_slide()
 	if ray.is_colliding():

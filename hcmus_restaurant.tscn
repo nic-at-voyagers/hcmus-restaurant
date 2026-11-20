@@ -4362,5 +4362,9 @@ transform = Transform3D(-0.005, 7.5497897e-10, 3.300118e-17, 0, -2.1855694e-10, 
 [node name="Node3D" parent="." unique_id=480142011 instance=ExtResource("137_aqplf")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 9.540379, 0.61580926, -8.646019)
 
+<<<<<<< Updated upstream
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479032694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+=======
+[node name="Player" parent="." unique_id=877443620 instance=ExtResource("107_ycol7")]
+>>>>>>> Stashed changes

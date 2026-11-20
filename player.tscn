@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://dr1qgt75qg3c1"]
 
 [ext_resource type="Script" uid="uid://dfxj2o7nweahu" path="res://player.gd" id="1_4flbx"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="PackedScene" uid="uid://dxm3v7hwt1jke" path="res://simple_low_poly_character_anim.glb" id="2_onrkg"]
+>>>>>>> Stashed changes
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_htemk"]
 
@@ -27,5 +31,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1318799259]
 target_position = Vector3(0, 0, -3)
 
+<<<<<<< Updated upstream
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1613634683]
 replication_config = SubResource("SceneReplicationConfig_4flbx")
+=======
+[node name="Model" parent="." unique_id=947789450 instance=ExtResource("2_onrkg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+>>>>>>> Stashed changes
