@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://i3brs2qds7vt"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_5itdv"]
+[ext_resource type="Script" uid="uid://0cc538naxgon" path="res://ui/ice_tea_minigame.gd" id="2_5itdv"]
+[ext_resource type="Theme" uid="uid://3uhxq2jecnb2" path="res://ui/interface_theme.tres" id="3_focsc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nb8cc"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.9098039, 0.84705883, 0.74509805, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5411765, 0.33333334, 0.28235295, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.3019608)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="SystemFont" id="SystemFont_xv3gf"]
+font_names = PackedStringArray("Georgia")
+
+[sub_resource type="SystemFont" id="SystemFont_1uuj2"]
+font_names = PackedStringArray("Georgia")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdfdi"]
+bg_color = Color(1, 0.9647059, 0.8901961, 1)
+border_width_left = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5921569, 0.45490196, 0.36862746, 1)
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v82oi"]
+bg_color = Color(0.7372549, 0.46666667, 0.21960784, 1)
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="IceTeaMinigame" type="Control" unique_id=1337586883]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5itdv")
+script = ExtResource("2_5itdv")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=450905746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecipePanel" type="PanelContainer" parent="CenterContainer" unique_id=1929088083]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme = ExtResource("3_focsc")
+theme_override_styles/panel = SubResource("StyleBoxFlat_nb8cc")
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/RecipePanel" unique_id=422900097]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StationLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1004470455]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_font_sizes/font_size = 18
+text = "QUẦY NƯỚC"
+
+[node name="DishLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=654177898]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Trà đá"
+
+[node name="RecipeDivider" type="HSeparator" parent="CenterContainer/RecipePanel/Content" unique_id=1977077430]
+layout_mode = 2
+
+[node name="IngredientsTitle" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=450617292]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Nguyên liệu"
+
+[node name="IngredientsLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1227007042]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_xv3gf")
+theme_override_font_sizes/font_size = 22
+text = "Lá trà  - Đá viên - Nước sôi"
+autowrap_mode = 3
+
+[node name="ToolLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1546305375]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_1uuj2")
+theme_override_font_sizes/font_size = 22
+text = "Dụng cụ :  Ly, ấm nước"
+autowrap_mode = 3
+
+[node name="Glass" type="Panel" parent="CenterContainer/RecipePanel/Content" unique_id=1694762192]
+custom_minimum_size = Vector2(120, 180)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_sdfdi")
+
+[node name="Liquid" type="Panel" parent="CenterContainer/RecipePanel/Content/Glass" unique_id=251591375]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_v82oi")
+
+[node name="TargetBand" type="ColorRect" parent="CenterContainer/RecipePanel/Content/Glass" unique_id=61719191]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.21176471, 0.5176471, 0.34117648, 0.4)
+
+[node name="CookButton" type="Button" parent="CenterContainer/RecipePanel/Content" unique_id=2129645643]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Bắt đầu rót"
+
+[node name="ResultLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1225940241]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=716560174]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
