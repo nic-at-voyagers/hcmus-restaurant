@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+var _score := 0
+
 @onready var time_label: Label = %TimeLabel
 @onready var score_label: Label = %ScoreLabel
 @onready var crosshair: ColorRect = $Crosshair
@@ -9,7 +11,11 @@ func _ready() -> void:
 	set_time(600)
 
 func set_score(value: int) -> void:
-	score_label.text = "Điểm: %d" % value
+	_score = value
+	score_label.text = "Điểm: %d" % _score
+
+func add_score(change: int) -> void:
+	set_score(_score + change)
 
 func set_time(seconds: int) -> void:
 	var minutes: int = seconds / 60

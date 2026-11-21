@@ -2,13 +2,18 @@ extends Control
 
 signal cooking_finished(success: bool)
 
+const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
+
+const ROUND_TIME := 4.0
 const FILL_TIME := 3.0
 const TARGET_MIN := 0.70
 const TARGET_MAX := 0.85
 
+var cooking_sound: AudioStreamPlayer
 var active := false
 var pouring := false
 var level := 0.0
+var elapsed := 0.0
 
 @onready var content: VBoxContainer = $CenterContainer/RecipePanel/Content
 @onready var glass: Panel = content.get_node("Glass")
@@ -16,11 +21,11 @@ var level := 0.0
 @onready var target_band: ColorRect = glass.get_node("TargetBand")
 @onready var cook_button: Button = content.get_node("CookButton")
 @onready var hint_label: Label = content.get_node("HintLabel")
+@onready var timer_label: Label = %TimerLabel
 @onready var result_label: Label = content.get_node("ResultLabel")
 
 
 func _ready() -> void:
-	hint_label.hide()
 	result_label.hide()
 	glass.resized.connect(_update_glass)
 	cook_button.pressed.connect(_start_round)
@@ -28,10 +33,12 @@ func _ready() -> void:
 
 
 func _start_round() -> void:
+	elapsed = 0.0
 	active = true
+	cooking_sound = GameplaySfx.play(self, GameplaySfx.COOKING)
 	cook_button.hide()
-	hint_label.text = "Giữ Space để rót. Thả trong vùng xanh."
-	hint_label.show()
+	_update_timer()
+	timer_label.show()
 
 
 func _input(event: InputEvent) -> void:
@@ -48,6 +55,15 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if not active:
+		return
+
+	elapsed += delta
+	_update_timer()
+	if elapsed >= ROUND_TIME:
+		_finish_round(true)
+		return
+
 	if not pouring:
 		return
 
@@ -70,18 +86,35 @@ func _update_glass() -> void:
 	target_band.size = Vector2(width, height * (TARGET_MAX - TARGET_MIN))
 
 
-func _finish_round() -> void:
+func _finish_round(timed_out: bool = false) -> void:
 	active = false
 	pouring = false
-	var success := level >= TARGET_MIN and level <= TARGET_MAX
+	var success := not timed_out and level >= TARGET_MIN and level <= TARGET_MAX
 
 	hint_label.hide()
-	if success:
-		result_label.text = "Trà vừa vạch!"
+	var title := "Thành công!" if success else "Thất bại!"
+	var reason: String
+
+	if timed_out:
+		reason = "Hết giờ"
+	elif success:
+		reason = "Rót đúng vạch"
 	elif level < TARGET_MIN:
-		result_label.text = "Chưa đủ trà."
+		reason = "Rót chưa tới vạch"
 	else:
-		result_label.text = "Rót quá vạch."
+		reason = "Rót quá vạch"
+
+	result_label.text = "%s - %s" % [title, reason]
 
 	result_label.show()
+	if is_instance_valid(cooking_sound):
+		cooking_sound.stop()
+		cooking_sound.queue_free()
+		cooking_sound = null
+	GameplaySfx.play_round_result(self, success)
 	cooking_finished.emit(success)
+
+
+func _update_timer() -> void:
+	var remaining := maxf(0.0, ROUND_TIME - elapsed)
+	timer_label.text = ("%.1f / %.0f giây" % [ceilf(remaining * 10.0) / 10.0, ROUND_TIME]).replace(".", ",")

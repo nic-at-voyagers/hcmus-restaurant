@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://c6br7ki2c6bib"]
+[gd_scene format=3 uid="uid://cov7hycts71ms"]
 
 [ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_sx8m3"]
-[ext_resource type="Script" uid="uid://dlf03qlhhb680" path="res://ui/pho_minigame.gd" id="2_k7r7o"]
+[ext_resource type="Script" uid="uid://c3qjeeai04x77" path="res://ui/pho_minigame.gd" id="2_k7r7o"]
 [ext_resource type="Theme" uid="uid://3uhxq2jecnb2" path="res://ui/interface_theme.tres" id="3_f8ei6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nb8cc"]
@@ -23,11 +23,17 @@ shadow_color = Color(0, 0, 0, 0.3019608)
 shadow_size = 6
 shadow_offset = Vector2(0, 4)
 
+[sub_resource type="SystemFont" id="TimerFont"]
+font_names = PackedStringArray("Georgia")
+font_weight = 700
+
 [sub_resource type="SystemFont" id="SystemFont_xv3gf"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_1uuj2"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [node name="PhoMinigame" type="Control" unique_id=1337586883]
 layout_mode = 3
@@ -63,10 +69,25 @@ theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
 theme_override_font_sizes/font_size = 18
 text = "BẾP NƯỚC"
 
-[node name="DishLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=654177898]
+[node name="TitleRow" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=614400310]
 layout_mode = 2
+
+[node name="DishLabel" type="Label" parent="CenterContainer/RecipePanel/Content/TitleRow" unique_id=654177898]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 46
 text = "Phở bò"
+
+[node name="TimerLabel" type="Label" parent="CenterContainer/RecipePanel/Content/TitleRow" unique_id=1397383715]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_fonts/font = SubResource("TimerFont")
+theme_override_font_sizes/font_size = 23
+text = "5,0 / 5 giây"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="RecipeDivider" type="HSeparator" parent="CenterContainer/RecipePanel/Content" unique_id=1977077430]
 layout_mode = 2
@@ -122,4 +143,6 @@ autowrap_mode = 3
 [node name="HintLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=716560174]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+text = "Nhấn Space khi vạch nằm trong vùng xanh"
+horizontal_alignment = 1
 autowrap_mode = 3

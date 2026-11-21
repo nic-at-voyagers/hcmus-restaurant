@@ -2,11 +2,15 @@ extends Control
 
 signal cooking_finished(success: bool)
 
+const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
+
 const TARGET_START := 0.45
 const TARGET_END := 0.65
+const ROUND_TIME := 3.0
 const TRAVEL_TIME := 1.0
 const MARKER_WIDTH := 6.0
 
+var cooking_sound: AudioStreamPlayer
 var playing := false
 var elapsed := 0.0
 var marker_ratio := 0.0
@@ -17,15 +21,14 @@ var marker_ratio := 0.0
 @onready var target: ColorRect = track.get_node("TargetZone")
 @onready var marker: ColorRect = track.get_node("Marker")
 @onready var hint_label: Label = content.get_node("HintLabel")
+@onready var timer_label: Label = %TimerLabel
 @onready var result_label: Label = content.get_node("ResultLabel")
 
 
 func _ready() -> void:
 	cook_button.pressed.connect(start_cooking)
 	track.hide()
-	hint_label.hide()
 	result_label.hide()
-	hint_label.text = ""
 	result_label.text = ""
 	track.resized.connect(_update_track)
 
@@ -37,20 +40,22 @@ func start_cooking() -> void:
 	elapsed = 0.0
 	marker_ratio = 0.0
 	playing = true
+	cooking_sound = GameplaySfx.play(self, GameplaySfx.COOKING)
 	result_label.text = ""
-	hint_label.text = "Nhấn Space khi vạch nằm trong vùng xanh"
-	hint_label.show()
-	content.get_node("IngredientsTitle").hide()
-	content.get_node("IngredientsLabel").hide()
-	content.get_node("ToolLabel").hide()
 	cook_button.hide()
 	track.show()
+	_update_timer()
+	timer_label.show()
 	_update_track()
 
 
 func _process(delta: float) -> void:
 	if playing:
 		elapsed += delta
+		_update_timer()
+		if elapsed >= ROUND_TIME:
+			_finish_cooking(true)
+			return
 		marker_ratio = pingpong(elapsed / TRAVEL_TIME, 1.0)
 		_update_track()
 
@@ -72,10 +77,22 @@ func _update_track() -> void:
 	marker.size = Vector2(MARKER_WIDTH, track.size.y)
 
 
-func _finish_cooking() -> void:
+func _finish_cooking(timed_out: bool = false) -> void:
 	playing = false
-	var success := marker_ratio >= TARGET_START and marker_ratio <= TARGET_END
-	result_label.text = "Món ăn thành công!" if success else "Món ăn bị lỗi"
-	hint_label.hide()
+	var success := not timed_out and marker_ratio >= TARGET_START and marker_ratio <= TARGET_END
+	result_label.text = "Thành công! - Canh lửa chuẩn" if success else "Thất bại! - Canh lửa sai"
+	if timed_out:
+		result_label.text = "Thất bại! - Hết giờ"
 	result_label.show()
+	hint_label.hide()
+	if is_instance_valid(cooking_sound):
+		cooking_sound.stop()
+		cooking_sound.queue_free()
+		cooking_sound = null
+	GameplaySfx.play_round_result(self, success)
 	cooking_finished.emit(success)
+
+
+func _update_timer() -> void:
+	var remaining := maxf(0.0, ROUND_TIME - elapsed)
+	timer_label.text = ("%.1f / %.0f giây" % [ceilf(remaining * 10.0) / 10.0, ROUND_TIME]).replace(".", ",")
