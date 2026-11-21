@@ -1,10 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://3uhxq2jecnb2"]
 
 [ext_resource type="FontVariation" path="res://ui/centered_button_font.tres" id="1_d1fqf"]
-[ext_resource type="FontFile" uid="uid://8oujof3uubgw" path="res://ui/PolymathDisp-Black.ttf" id="2_2tm8u"]
+[ext_resource type="FontFile" uid="uid://lewngwmjt4y8" path="res://ui/PolymathDisp-Black.ttf" id="2_2tm8u"]
 [ext_resource type="StyleBox" path="res://ui/cream_panel.tres" id="3_cream"]
-[ext_resource type="Texture2D" uid="uid://bcyydtgfkwa2r" path="res://ui/assets/mute_on.svg" id="4_on"]
-[ext_resource type="Texture2D" uid="uid://cta78b245825m" path="res://ui/assets/mute_off.svg" id="5_off"]
+[ext_resource type="Texture2D" uid="uid://ci6tnrlxqowag" path="res://ui/assets/mute_on.svg" id="4_on"]
+[ext_resource type="Texture2D" uid="uid://c85xu5eanl30p" path="res://ui/assets/mute_off.svg" id="5_off"]
 [ext_resource type="StyleBox" path="res://ui/player_row_style.tres" id="6_row"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wk0pr"]
