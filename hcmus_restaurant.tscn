@@ -136,6 +136,7 @@
 [ext_resource type="Texture2D" uid="uid://cg5hf8dkyd5p7" path="res://assets/Gas_stove/Gas_stove_10.png" id="126_hlhsy"]
 [ext_resource type="PackedScene" uid="uid://dkm7qjxsfw5py" path="res://frying_pan.tscn" id="136_fgno3"]
 [ext_resource type="PackedScene" uid="uid://bp3t5hg0t58ge" path="res://assets/Cooking_oil/cooking_oil.tscn" id="137_aqplf"]
+[ext_resource type="PackedScene" uid="uid://dr1qgt75qg3c1" path="res://player.tscn" id="137_hpbo5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_825l8"]
 resource_name = "Pluta_Table"
@@ -4362,9 +4363,7 @@ transform = Transform3D(-0.005, 7.5497897e-10, 3.300118e-17, 0, -2.1855694e-10, 
 [node name="Node3D" parent="." unique_id=480142011 instance=ExtResource("137_aqplf")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 9.540379, 0.61580926, -8.646019)
 
-<<<<<<< Updated upstream
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479032694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-=======
-[node name="Player" parent="." unique_id=877443620 instance=ExtResource("107_ycol7")]
->>>>>>> Stashed changes
+
+[node name="Player" parent="." unique_id=877443620 instance=ExtResource("137_hpbo5")]
