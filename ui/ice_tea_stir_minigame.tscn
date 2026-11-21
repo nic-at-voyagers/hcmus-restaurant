@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://26ksfml3rtne"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://5x0n2y5d27vg" path="res://ui/ice_tea_stir_minigame.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://3uhxq2jecnb2" path="res://ui/interface_theme.tres" id="3_interface"]
+
+[sub_resource type="StyleBoxFlat" id="RecipeFrame"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.9098039, 0.84705883, 0.74509805, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.63529414, 0.4, 0.3254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.3019608)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="SystemFont" id="BoldFont"]
+font_names = PackedStringArray("Georgia")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_gpcpk"]
+font_names = PackedStringArray("Georgia")
+
+[sub_resource type="SystemFont" id="SystemFont_7j2i7"]
+font_names = PackedStringArray("Georgia")
+
+[sub_resource type="StyleBoxFlat" id="Playfield"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.96862745, 0.91764706, 0.8235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75686276, 0.63529414, 0.5098039, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="ArrowIdle"]
+bg_color = Color(0.90588236, 0.84313726, 0.72156864, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="ArrowActive"]
+bg_color = Color(0.21176471, 0.5176471, 0.34117648, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="IceTeaStirMinigame" type="Control" unique_id=1463909883]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=850145863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecipePanel" type="PanelContainer" parent="CenterContainer" unique_id=844126329]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme = ExtResource("3_interface")
+theme_type_variation = &"CreamPanel"
+theme_override_styles/panel = SubResource("RecipeFrame")
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/RecipePanel" unique_id=140181372]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="VBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=1468751345]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="StationLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header" unique_id=473582430]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_font_sizes/font_size = 18
+text = "QUẦY NƯỚC"
+vertical_alignment = 1
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Header" unique_id=96774323]
+layout_mode = 2
+
+[node name="DishLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header/TitleRow" unique_id=1056625695]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+text = "Trà đá"
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header/TitleRow" unique_id=833989946]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RecipeDivider" type="ColorRect" parent="CenterContainer/RecipePanel/Content" unique_id=1166731231]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.68235296, 0.5411765, 0.45490196, 1)
+
+[node name="IngredientsTitle" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1152939179]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Nguyên liệu"
+vertical_alignment = 1
+
+[node name="IngredientsLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1141340995]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_gpcpk")
+theme_override_font_sizes/font_size = 22
+text = "Lá trà  - Đá viên - Nước sôi"
+
+[node name="ToolLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=30765794]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_7j2i7")
+theme_override_font_sizes/font_size = 22
+text = "Dụng cụ :  Ly, ấm nước"
+
+[node name="Board" type="PanelContainer" parent="CenterContainer/RecipePanel/Content" unique_id=875428383]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Playfield")
+
+[node name="Stir" type="VBoxContainer" parent="CenterContainer/RecipePanel/Content/Board" unique_id=1081846231]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Arrows" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Board/Stir" unique_id=608343674]
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="LeftArrow" type="Label" parent="CenterContainer/RecipePanel/Content/Board/Stir/Arrows" unique_id=261305744]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(103, 47)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18823528, 0.14901961, 0.14117648, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("ArrowIdle")
+text = "←"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/idle_style = SubResource("ArrowIdle")
+metadata/active_style = SubResource("ArrowActive")
+
+[node name="RightArrow" type="Label" parent="CenterContainer/RecipePanel/Content/Board/Stir/Arrows" unique_id=221388955]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(103, 47)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18823528, 0.14901961, 0.14117648, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("ArrowIdle")
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/idle_style = SubResource("ArrowIdle")
+metadata/active_style = SubResource("ArrowActive")
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Board/Stir" unique_id=1501200068]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18823528, 0.14901961, 0.14117648, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 17
+text = "Đúng 0/6 nhịp"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Actions" type="VBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=827867010]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TopSpace" type="Control" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=494319040]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=1844879611]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Bắt đầu khuấy"
+
+[node name="ActionButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=1597615309]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Left" type="Button" parent="CenterContainer/RecipePanel/Content/Actions/ActionButtons" unique_id=1343335609]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "←"
+
+[node name="Right" type="Button" parent="CenterContainer/RecipePanel/Content/Actions/ActionButtons" unique_id=1536760343]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "→"
+
+[node name="ResultLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=1578838642]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1121189650]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Bấm trái và phải luân phiên"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
