@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://54td0w8mupy8"]
 
-[ext_resource type="Texture2D" uid="uid://bdgtaamropb4p" path="res://assets/steamed egg loaf/steamed_egg_loaf_1.png" id="1_oa7ub"]
-[ext_resource type="Texture2D" uid="uid://ccym0edbxbw0o" path="res://assets/steamed egg loaf/steamed_egg_loaf_2.png" id="2_u2hvq"]
+[ext_resource type="Texture2D" uid="uid://bdgtaamropb4p" path="res://assets/3Dscene/flat_images/steamed_egg_loaf_1.png" id="1_oa7ub"]
+[ext_resource type="Texture2D" uid="uid://ccym0edbxbw0o" path="res://assets/3Dscene/flat_images/steamed_egg_loaf_2.png" id="2_u2hvq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_psgy1"]
 albedo_texture = ExtResource("1_oa7ub")

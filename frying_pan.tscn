@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://dkm7qjxsfw5py"]
 
-[ext_resource type="Texture2D" uid="uid://cdsxh12b6itkg" path="res://assets/Frying_pan/frying_pan_0.png" id="1_rwr0t"]
-[ext_resource type="Texture2D" uid="uid://bj74l7vprjomm" path="res://assets/Frying_pan/frying_pan_1.png" id="2_mw0tf"]
-[ext_resource type="Texture2D" uid="uid://df2x6mjuv6amw" path="res://assets/Frying_pan/frying_pan_2.png" id="3_hq0h7"]
-[ext_resource type="Texture2D" uid="uid://cbv0ce2mt64ea" path="res://assets/Frying_pan/frying_pan_3.png" id="4_2gipl"]
-[ext_resource type="Texture2D" uid="uid://crdsqffqqcrm8" path="res://assets/Frying_pan/frying_pan_4.png" id="5_octa6"]
-[ext_resource type="Texture2D" uid="uid://bfj886nhxro3a" path="res://assets/Frying_pan/frying_pan_5.png" id="6_grmqo"]
-[ext_resource type="Texture2D" uid="uid://ncwkgr68uddp" path="res://assets/Frying_pan/frying_pan_6.png" id="7_0exhk"]
-[ext_resource type="Texture2D" uid="uid://dl1hox5wcboj6" path="res://assets/Frying_pan/frying_pan_7.png" id="8_h34ur"]
-[ext_resource type="Texture2D" uid="uid://d10gsr882rbfu" path="res://assets/Frying_pan/frying_pan_8.png" id="9_tks6i"]
+[ext_resource type="Texture2D" uid="uid://cdsxh12b6itkg" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_0.png" id="1_rwr0t"]
+[ext_resource type="Texture2D" uid="uid://bj74l7vprjomm" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_1.png" id="2_mw0tf"]
+[ext_resource type="Texture2D" uid="uid://df2x6mjuv6amw" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_2.png" id="3_hq0h7"]
+[ext_resource type="Texture2D" uid="uid://cbv0ce2mt64ea" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_3.png" id="4_2gipl"]
+[ext_resource type="Texture2D" uid="uid://crdsqffqqcrm8" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_4.png" id="5_octa6"]
+[ext_resource type="Texture2D" uid="uid://bfj886nhxro3a" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_5.png" id="6_grmqo"]
+[ext_resource type="Texture2D" uid="uid://ncwkgr68uddp" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_6.png" id="7_0exhk"]
+[ext_resource type="Texture2D" uid="uid://dl1hox5wcboj6" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_7.png" id="8_h34ur"]
+[ext_resource type="Texture2D" uid="uid://d10gsr882rbfu" path="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_8.png" id="9_tks6i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0r1le"]
 resource_name = "Material.001"
