@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://s3venjt0y7me"]
 
-[ext_resource type="Texture2D" uid="uid://kow8o1v170or" path="res://assets/utensil_holder/pens_with_pencil_holder_-_desk_props_0.png" id="1_u6wpx"]
-[ext_resource type="Texture2D" uid="uid://chxgmnhmqrras" path="res://assets/utensil_holder/pens_with_pencil_holder_-_desk_props_1.png" id="2_l2rvc"]
-[ext_resource type="Texture2D" uid="uid://3yxayltrb2jn" path="res://assets/utensil_holder/pens_with_pencil_holder_-_desk_props_2.png" id="3_8s81f"]
-[ext_resource type="Texture2D" uid="uid://d3wjvv58hfe3p" path="res://assets/Kitchen_utencils/004_kitchen_tools_utensils_0.png" id="4_qxyjg"]
-[ext_resource type="Texture2D" uid="uid://dl6gievfq8brl" path="res://assets/Kitchen_utencils/004_kitchen_tools_utensils_1.png" id="5_cqu7n"]
-[ext_resource type="Texture2D" uid="uid://dectfal0hriue" path="res://assets/Kitchen_utencils/004_kitchen_tools_utensils_2.png" id="6_j15gq"]
+[ext_resource type="Texture2D" uid="uid://kow8o1v170or" path="res://assets/3Dscene/3D_objects/utensil_holder/pens_with_pencil_holder_-_desk_props_0.png" id="1_u6wpx"]
+[ext_resource type="Texture2D" uid="uid://chxgmnhmqrras" path="res://assets/3Dscene/3D_objects/utensil_holder/pens_with_pencil_holder_-_desk_props_1.png" id="2_l2rvc"]
+[ext_resource type="Texture2D" uid="uid://3yxayltrb2jn" path="res://assets/3Dscene/3D_objects/utensil_holder/pens_with_pencil_holder_-_desk_props_2.png" id="3_8s81f"]
+[ext_resource type="Texture2D" uid="uid://d3wjvv58hfe3p" path="res://assets/3Dscene/3D_objects/kitchen_utencils/004_kitchen_tools_utensils_0.png" id="4_qxyjg"]
+[ext_resource type="Texture2D" uid="uid://dl6gievfq8brl" path="res://assets/3Dscene/3D_objects/kitchen_utencils/004_kitchen_tools_utensils_1.png" id="5_cqu7n"]
+[ext_resource type="Texture2D" uid="uid://dectfal0hriue" path="res://assets/3Dscene/3D_objects/kitchen_utencils/004_kitchen_tools_utensils_2.png" id="6_j15gq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1up8f"]
 resource_name = "Penholder"

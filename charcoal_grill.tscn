@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://c8mthdbndcpk6"]
 
-[ext_resource type="Material" path="res://assets/Metal009_1K-JPG/Metal009_1K-JPG.tres" id="1_1a80n"]
-[ext_resource type="Texture2D" uid="uid://18aicr1sqbld" path="res://assets/Coal/coal_texture.jpg" id="2_4mmtt"]
-[ext_resource type="Material" path="res://assets/Metal063_1K-JPG/Metal063_1K-JPG.tres" id="3_xu1f2"]
+[ext_resource type="Material" path="res://assets/3Dscene/ambientCG/Metal009_1K-JPG/Metal009_1K-JPG.tres" id="1_1a80n"]
+[ext_resource type="Texture2D" uid="uid://18aicr1sqbld" path="res://assets/3Dscene/flat_images/coal.jpg" id="2_4mmtt"]
+[ext_resource type="Material" path="res://assets/3Dscene/ambientCG/Metal063_1K-JPG/Metal063_1K-JPG.tres" id="3_xu1f2"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_pen8u"]
 _surfaces = [{

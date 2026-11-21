@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://dpmx1ej5ol5wn"]
 
-[ext_resource type="Material" path="res://assets/Plastic010_1K-JPG/Plastic010_1K-JPG.tres" id="1_gk20v"]
-[ext_resource type="Texture2D" uid="uid://bats5urwe88bv" path="res://assets/Rice_ladle/rice_ladle_a_0.png" id="1_hkt7n"]
-[ext_resource type="Texture2D" uid="uid://bjpcqeqa1cc44" path="res://assets/Rice_ladle/rice_ladle_a_1.png" id="2_gk20v"]
+[ext_resource type="Material" path="res://assets/3Dscene/ambientCG/Plastic010_1K-JPG/Plastic010_1K-JPG.tres" id="1_gk20v"]
+[ext_resource type="Texture2D" uid="uid://bats5urwe88bv" path="res://assets/3Dscene/3D_objects/rice_ladle/rice_ladle_a_0.png" id="1_hkt7n"]
+[ext_resource type="Texture2D" uid="uid://bjpcqeqa1cc44" path="res://assets/3Dscene/3D_objects/rice_ladle/rice_ladle_a_1.png" id="2_gk20v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gd2fw"]
 resource_name = "lambert8"
