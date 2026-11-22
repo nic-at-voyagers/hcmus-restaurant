@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://c4p2wbv34bsh4"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://d0wowsae2kfko" path="res://ui/pho_topping_minigame.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://3uhxq2jecnb2" path="res://ui/interface_theme.tres" id="3_interface"]
+
+[sub_resource type="StyleBoxFlat" id="RecipeFrame"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.9098039, 0.84705883, 0.74509805, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.63529414, 0.4, 0.3254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.3019608)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="SystemFont" id="BoldFont"]
+font_names = PackedStringArray("Georgia")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_v82oi"]
+font_names = PackedStringArray("Georgia")
+
+[sub_resource type="SystemFont" id="SystemFont_sdfdi"]
+font_names = PackedStringArray("Georgia")
+
+[sub_resource type="StyleBoxFlat" id="Playfield"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.96862745, 0.91764706, 0.8235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75686276, 0.63529414, 0.5098039, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="TicketChip"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 0.0
+bg_color = Color(0.90588236, 0.84313726, 0.72156864, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75686276, 0.63529414, 0.5098039, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="CheckedChip"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 0.0
+bg_color = Color(0.80784315, 0.8862745, 0.78431374, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4745098, 0.65882355, 0.4745098, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="PhoToppingMinigame" type="Control" unique_id=519429097]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1487794854]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecipePanel" type="PanelContainer" parent="CenterContainer" unique_id=1276685942]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme = ExtResource("3_interface")
+theme_type_variation = &"CreamPanel"
+theme_override_styles/panel = SubResource("RecipeFrame")
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/RecipePanel" unique_id=2034676761]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="VBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=307246418]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="StationLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header" unique_id=1049650136]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_font_sizes/font_size = 18
+text = "BẾP NƯỚC"
+vertical_alignment = 1
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Header" unique_id=1789277160]
+layout_mode = 2
+
+[node name="DishLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header/TitleRow" unique_id=2094562632]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+text = "Phở bò"
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header/TitleRow" unique_id=947485267]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RecipeDivider" type="ColorRect" parent="CenterContainer/RecipePanel/Content" unique_id=784567900]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.68235296, 0.5411765, 0.45490196, 1)
+
+[node name="IngredientsTitle" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1042510607]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Nguyên liệu"
+vertical_alignment = 1
+
+[node name="IngredientsLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=2117303221]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_v82oi")
+theme_override_font_sizes/font_size = 22
+text = "Bánh phở  - Thịt bò - Nước dùng"
+
+[node name="ToolLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1198540466]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_sdfdi")
+theme_override_font_sizes/font_size = 22
+text = "Dụng cụ :  Nồi, vợt trụng, tô"
+
+[node name="Board" type="PanelContainer" parent="CenterContainer/RecipePanel/Content" unique_id=1794347302]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 73)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Playfield")
+
+[node name="Ticket" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Board" unique_id=1685734686]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TicketLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Board/Ticket" unique_id=636857059]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 16
+text = "PHIẾU GỌI"
+vertical_alignment = 1
+
+[node name="Center" type="CenterContainer" parent="CenterContainer/RecipePanel/Content/Board/Ticket" unique_id=685677529]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Items" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Board/Ticket/Center" unique_id=428278798]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="TicketItem1" type="Label" parent="CenterContainer/RecipePanel/Content/Board/Ticket/Center/Items" unique_id=1970259811]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(129, 43)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18823528, 0.14901961, 0.14117648, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("TicketChip")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/checked_style = SubResource("CheckedChip")
+
+[node name="TicketItem2" type="Label" parent="CenterContainer/RecipePanel/Content/Board/Ticket/Center/Items" unique_id=1252375942]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(129, 43)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18823528, 0.14901961, 0.14117648, 1)
+theme_override_fonts/font = SubResource("BoldFont")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("TicketChip")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/checked_style = SubResource("CheckedChip")
+
+[node name="Actions" type="VBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=1551945477]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TopSpace" type="Control" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=554430833]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=1358812051]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Bắt đầu"
+
+[node name="ActionButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=218545905]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="BeanSprouts" type="Button" parent="CenterContainer/RecipePanel/Content/Actions/ActionButtons" unique_id=1536823130]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Giá"
+
+[node name="Herbs" type="Button" parent="CenterContainer/RecipePanel/Content/Actions/ActionButtons" unique_id=1866666892]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Rau thơm"
+
+[node name="Scallions" type="Button" parent="CenterContainer/RecipePanel/Content/Actions/ActionButtons" unique_id=923098004]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Hành lá"
+
+[node name="Chili" type="Button" parent="CenterContainer/RecipePanel/Content/Actions/ActionButtons" unique_id=1386741366]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Ớt"
+
+[node name="ResultLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=1333841798]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomSpace" type="Control" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=996489277]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=2033475290]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Chọn đúng hai topping theo phiếu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

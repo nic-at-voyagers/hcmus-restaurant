@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bgjyk73vdp7oc"]
 
-[ext_resource type="Texture2D" uid="uid://bgbswfnkw2iic" path="res://assets/rice_cooker/old_rusty_rice_cooker__crafted_by_jerovdl_0.jpg" id="1_pi0xb"]
-[ext_resource type="Texture2D" uid="uid://niy36xorbgy0" path="res://assets/rice_cooker/old_rusty_rice_cooker__crafted_by_jerovdl_1.png" id="2_2ktrn"]
+[ext_resource type="Texture2D" uid="uid://bgbswfnkw2iic" path="res://assets/3Dscene/3D_objects/rice_cooker/old_rusty_rice_cooker__crafted_by_jerovdl_0.jpg" id="1_pi0xb"]
+[ext_resource type="Texture2D" uid="uid://niy36xorbgy0" path="res://assets/3Dscene/3D_objects/rice_cooker/old_rusty_rice_cooker__crafted_by_jerovdl_1.png" id="2_2ktrn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_etcra"]
 
@@ -402,7 +402,6 @@ transform = Transform3D(31.410995, 4.4668457e-07, 5.828091e-14, -2.0628191e-14, 
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=47183372]
 transform = Transform3D(0.015, 4.5138988e-38, -6.3527478e-24, 0, 0.015, 1.0658141e-16, 6.3527478e-24, -1.0658141e-16, 0.015, 0, 0, 0)
-visible = false
 shape = SubResource("BoxShape3D_etcra")
 
 [node name="Object_4" type="MeshInstance3D" parent="StaticBody3D" unique_id=1550242305]
