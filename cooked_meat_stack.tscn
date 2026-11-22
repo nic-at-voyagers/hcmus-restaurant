@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcddnsj6hfp08"]
 
-[ext_resource type="Texture2D" uid="uid://coi4hunw6foew" path="res://assets/Meat/cooked_beef.png" id="1_ucfm7"]
+[ext_resource type="Texture2D" uid="uid://coi4hunw6foew" path="res://assets/3Dscene/flat_images/cooked_beef.png" id="1_ucfm7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ga6e1"]
 albedo_texture = ExtResource("1_ucfm7")

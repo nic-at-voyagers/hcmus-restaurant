@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bqlp3rwyvpsb4"]
 
-[ext_resource type="Texture2D" uid="uid://b13kl7ebidx4n" path="res://assets/Cucumber/timun-cucumber_0.png" id="1_08q2t"]
-[ext_resource type="Texture2D" uid="uid://cepnke8aw3ex8" path="res://assets/Cucumber/timun-cucumber_1.png" id="2_55epc"]
-[ext_resource type="Texture2D" uid="uid://dqb7cfsxm257d" path="res://assets/Cucumber/timun-cucumber_2.png" id="3_q47di"]
+[ext_resource type="Texture2D" uid="uid://b13kl7ebidx4n" path="res://assets/3Dscene/3D_objects/cucumber/timun-cucumber_0.png" id="1_08q2t"]
+[ext_resource type="Texture2D" uid="uid://cepnke8aw3ex8" path="res://assets/3Dscene/3D_objects/cucumber/timun-cucumber_1.png" id="2_55epc"]
+[ext_resource type="Texture2D" uid="uid://dqb7cfsxm257d" path="res://assets/3Dscene/3D_objects/cucumber/timun-cucumber_2.png" id="3_q47di"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moqfr"]
 resource_name = "Material"
