@@ -76,7 +76,7 @@ func _choose(option: String) -> void:
 	_center.hide()
 	add_child(_result_screen)
 	var change: int = _result_screen.score_change
-	hud.add_score(change)
+	GameScore.add_score(change)
 	GameplaySfx.play_score_change(self, change)
 
 func _show_result_button(button: Button) -> void:
