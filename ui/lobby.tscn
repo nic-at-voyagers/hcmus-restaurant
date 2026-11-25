@@ -4,6 +4,20 @@
 [ext_resource type="Script" uid="uid://c3nri07en24jn" path="res://ui/lobby.gd" id="1_nmq56"]
 [ext_resource type="PackedScene" path="res://ui/player_row.tscn" id="3_row"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_4sfkc"]
+device = -1
+keycode = 69
+
+[sub_resource type="Shortcut" id="Shortcut_g2jmx"]
+events = [SubResource("InputEventKey_4sfkc")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_lyjxk"]
+device = -1
+keycode = 88
+
+[sub_resource type="Shortcut" id="Shortcut_lvwbq"]
+events = [SubResource("InputEventKey_lyjxk")]
+
 [node name="Lobby" type="Control" unique_id=1491848019]
 layout_mode = 3
 anchors_preset = 15
@@ -79,6 +93,7 @@ custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme = ExtResource("1_hgmly")
 theme_override_font_sizes/font_size = 28
+shortcut = SubResource("Shortcut_g2jmx")
 text = "Bắt đầu"
 
 [node name="LeaveButton" type="Button" parent="BottomBar" unique_id=153185370]
@@ -86,6 +101,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
+shortcut = SubResource("Shortcut_lvwbq")
 text = "Rời phòng"
 
 [node name="MembersPanel" type="PanelContainer" parent="." unique_id=1707886722]

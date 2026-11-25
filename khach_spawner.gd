@@ -100,6 +100,7 @@ func _spawn_khach() -> void:
 
 	npc.da_goi_mon.connect(_on_khach_goi_mon)
 	npc.da_nhan_mon.connect(_on_khach_nhan_mon)
+	npc.het_han_order.connect(_on_khach_het_han_order)
 
 
 # Khách gọi món -> thêm thẻ lên order board ở mọi máy
@@ -112,3 +113,7 @@ func _on_khach_goi_mon(_npc: Node, order: Dictionary) -> void:
 func _on_khach_nhan_mon(npc: Node, _dung_mon: bool) -> void:
 	if is_instance_valid(order_board):
 		order_board.server_xoa_order(npc.order_id)
+		
+func _on_khach_het_han_order(id: int) -> void:
+	if is_instance_valid(order_board):
+		order_board.server_xoa_order(id)
