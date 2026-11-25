@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxm3v7hwt1jke"
-path="res://.godot/imported/simple_low_poly_character_anim.glb-1a0fbb17d2549e8bd4cc07b5d3b40d14.scn"
+uid="uid://ca3x63anjcl02"
+path="res://.godot/imported/khach_npc_model.glb-258448b09c4bf657bc548d8534dc1a72.scn"
 
 [deps]
 
-source_file="res://simple_low_poly_character_anim.glb"
-dest_files=["res://.godot/imported/simple_low_poly_character_anim.glb-1a0fbb17d2549e8bd4cc07b5d3b40d14.scn"]
+source_file="res://khach_npc_model.glb"
+dest_files=["res://.godot/imported/khach_npc_model.glb-258448b09c4bf657bc548d8534dc1a72.scn"]
 
 [params]
 

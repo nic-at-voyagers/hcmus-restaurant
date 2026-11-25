@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dy4tai3ndlihv"]
+
+[ext_resource type="Script" uid="uid://c8qbsevoopcgc" path="res://khach_npc.gd" id="1_yaiv2"]
+[ext_resource type="PackedScene" uid="uid://ca3x63anjcl02" path="res://khach_npc_model.glb" id="2_hejyb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_14cdr"]
+radius = 0.3
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_36qlw"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="KhachNPC" type="CharacterBody3D" unique_id=1227386393]
+script = ExtResource("1_yaiv2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=474343779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_14cdr")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=829639942]
+path_desired_distance = 0.3
+target_desired_distance = 0.3
+
+[node name="BongBong" type="Label3D" parent="." unique_id=1853040609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+no_depth_test = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=601523962]
+replication_config = SubResource("SceneReplicationConfig_36qlw")
+
+[node name="Character" parent="." unique_id=770266435 instance=ExtResource("2_hejyb")]
+
+[node name="Skeleton3D" parent="Character" index="0" unique_id=923282830]
+bones/5/rotation = Quaternion(0, 0, -0.13052619, 0.9914449)
+bones/6/rotation = Quaternion(0.06975647, 0, 0, 0.9975641)
+bones/8/rotation = Quaternion(0, 0, 0.13052619, 0.9914449)
+bones/9/rotation = Quaternion(0.06975647, 0, 0, 0.9975641)
+
+[editable path="Character"]

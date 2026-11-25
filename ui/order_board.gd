@@ -2,41 +2,103 @@ extends Control
 
 const ORDER_CARD_SCENE := preload("res://ui/order_card.tscn")
 
-var orders: Array[Dictionary] = [
-	{"dish": "Phở bò", "seconds": 10, "accepted": false, "countdown": true},
-	{"dish": "Trà đá", "seconds": 70, "accepted": true, "countdown": false},
-	{"dish": "Cơm tấm", "seconds": 60, "accepted": false, "countdown": true},
-]
+# Bật để xem dữ liệu mẫu (ui_test). NHỚ TẮT trong scene game thật.
+@export var dung_du_lieu_mau: bool = true
+
+# Mỗi order: {"id","dish","seconds","accepted","countdown"}
+var orders: Dictionary = {}  # id -> order
+var cards: Dictionary = {}   # id -> card node
 
 @onready var order_list: HBoxContainer = $OrderList
 @onready var preview_timer: Timer = $PreviewTimer
 
 
 func _ready() -> void:
-	for index in range(orders.size()):
-		var card := ORDER_CARD_SCENE.instantiate()
-		order_list.add_child(card)
-
-		var accept_button: Button = card.get_node("Content/AcceptButton")
-		accept_button.pressed.connect(_on_accept_order.bind(index))
-		_update_card(index)
-
 	preview_timer.timeout.connect(_on_preview_timer_timeout)
 
+	if dung_du_lieu_mau:
+		_them_the({"id": -1, "dish": "Phở bò", "seconds": 10, "accepted": false, "countdown": true})
+		_them_the({"id": -2, "dish": "Trà đá", "seconds": 70, "accepted": true, "countdown": false})
+		_them_the({"id": -3, "dish": "Cơm tấm", "seconds": 60, "accepted": false, "countdown": true})
 
-func _on_accept_order(index: int) -> void:
-	orders[index]["accepted"] = true
-	_update_card(index)
+
+# ---------------- API cho SERVER gọi (tự đồng bộ tới mọi máy) ----------------
+func server_them_order(order: Dictionary) -> void:
+	if multiplayer.is_server():
+		dong_bo_them_order.rpc(order)
+
+
+func server_xoa_order(id: int) -> void:
+	if multiplayer.is_server():
+		dong_bo_xoa_order.rpc(id)
+
+
+# ---------------- RPC ----------------
+@rpc("authority", "call_local", "reliable")
+func dong_bo_them_order(order: Dictionary) -> void:
+	_them_the(order)
+
+
+@rpc("authority", "call_local", "reliable")
+func dong_bo_xoa_order(id: int) -> void:
+	_xoa_the(id)
+
+
+@rpc("authority", "call_local", "reliable")
+func dong_bo_nhan_order(id: int) -> void:
+	if orders.has(id):
+		orders[id]["accepted"] = true
+		_update_card(id)
+
+
+# Client bấm nhận -> gửi lên server, server phát lại cho mọi máy
+@rpc("any_peer", "reliable")
+func yeu_cau_nhan_order(id: int) -> void:
+	if multiplayer.is_server():
+		dong_bo_nhan_order.rpc(id)
+
+
+# ---------------- Xử lý thẻ (local) ----------------
+func _them_the(order: Dictionary) -> void:
+	var id: int = order["id"]
+	if cards.has(id):
+		return
+
+	orders[id] = order.duplicate()
+	var card := ORDER_CARD_SCENE.instantiate()
+	order_list.add_child(card)
+	cards[id] = card
+
+	var accept_button: Button = card.get_node("Content/AcceptButton")
+	accept_button.pressed.connect(_on_accept_order.bind(id))
+	_update_card(id)
+
+	if preview_timer.is_stopped():
+		preview_timer.start()
+
+
+func _xoa_the(id: int) -> void:
+	if cards.has(id):
+		cards[id].queue_free()
+		cards.erase(id)
+	orders.erase(id)
+
+
+func _on_accept_order(id: int) -> void:
+	if multiplayer.is_server():
+		dong_bo_nhan_order.rpc(id)
+	else:
+		yeu_cau_nhan_order.rpc_id(1, id)
 
 
 func _on_preview_timer_timeout() -> void:
 	var has_running_order := false
 
-	for index in range(orders.size()):
-		var order := orders[index]
+	for id in orders:
+		var order: Dictionary = orders[id]
 		if order["countdown"] and order["seconds"] > 0:
 			order["seconds"] -= 1
-			_update_card(index)
+			_update_card(id)
 			if order["seconds"] > 0:
 				has_running_order = true
 
@@ -44,9 +106,11 @@ func _on_preview_timer_timeout() -> void:
 		preview_timer.stop()
 
 
-func _update_card(index: int) -> void:
-	var order := orders[index]
-	var card := order_list.get_child(index)
+func _update_card(id: int) -> void:
+	if not orders.has(id) or not cards.has(id):
+		return
+	var order: Dictionary = orders[id]
+	var card: Node = cards[id]
 	var dish_label: Label = card.get_node("Content/DishLabel")
 	var wait_label: Label = card.get_node("Content/WaitLabel")
 	var status_label: Label = card.get_node("Content/StatusLabel")
