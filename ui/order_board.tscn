@@ -12,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_q4h3i")
 script = ExtResource("2_8pqtk")
+dung_du_lieu_mau = true
 
 [node name="OrderList" type="HBoxContainer" parent="." unique_id=832501775]
 layout_mode = 1
