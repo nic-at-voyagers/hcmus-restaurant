@@ -7,6 +7,7 @@ const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
 
 signal da_goi_mon(npc: Node, order: Dictionary)   # order cùng định dạng với order_board.gd
 signal da_nhan_mon(npc: Node, dung_mon: bool)      # phát cho cả giao đúng và giao sai
+signal het_han_order(id: int)
 signal da_roi_di(npc: Node)
 # Phát trên máy của người giao món (không phải server) khi có kết quả giao.
 # ket_qua: "dung" (đủ món), "con_thieu" (nhận 1 món, còn chờ món khác), "sai", "chua_goi" (khách chưa gọi món)
@@ -163,8 +164,13 @@ func _physics_process(delta: float) -> void:
 					or (_so_lan_ket >= 2 and cach_ghe < KHOANG_CACH_NGOI_KHI_KET):
 				_ngoi_xuong()
 		TrangThai.DOI_MON:
-			# Chỉ đếm thời gian để tính điểm, khách không bỏ đi khi hết giờ
 			thoi_gian_con_lai = maxf(0.0, thoi_gian_con_lai - delta)
+			if thoi_gian_con_lai <= 0.0:
+				_dong_bo_mon_cho.rpc([])
+				_ghi_diem.rpc(order_id, 0, false)
+				_hien_bong_bong.rpc("Tôi đợi lâu quá!", false)
+				_roi_di()
+				het_han_order.emit(order_id)
 		TrangThai.ROI_DI:
 			_di_chuyen(delta)
 			# Kẹt quá nhiều lần trên đường về thì cho khách biến mất luôn, tránh đứng mãi một chỗ
