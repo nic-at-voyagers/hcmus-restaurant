@@ -23,4 +23,6 @@ text = "Chờ nhận"
 
 [node name="AcceptButton" type="Button" parent="Content" unique_id=1318544583]
 layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
 text = "Nhận đơn"

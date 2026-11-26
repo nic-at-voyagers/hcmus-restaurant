@@ -1,6 +1,6 @@
 extends AudioStreamPlayer
 
-const TRACK := preload("res://ui/sound_effect/nhacNen.mp3")
+const TRACK := preload("res://ui/sound_effect/nhacNen1.mp3")
 const SETTINGS_PATH := "user://restayrant_ui.cfg"
 
 

@@ -3,7 +3,7 @@ extends Control
 const ORDER_CARD_SCENE := preload("res://ui/order_card.tscn")
 
 # Bật để xem dữ liệu mẫu (ui_test). NHỚ TẮT trong scene game thật.
-@export var dung_du_lieu_mau: bool = true
+@export var dung_du_lieu_mau: bool = false
 
 # Mỗi order: {"id","dish","seconds","accepted","countdown"}
 var orders: Dictionary = {}  # id -> order
@@ -17,9 +17,9 @@ func _ready() -> void:
 	preview_timer.timeout.connect(_on_preview_timer_timeout)
 
 	if dung_du_lieu_mau:
-		_them_the({"id": -1, "dish": "Phở bò", "seconds": 10, "accepted": false, "countdown": true})
-		_them_the({"id": -2, "dish": "Trà đá", "seconds": 70, "accepted": true, "countdown": false})
-		_them_the({"id": -3, "dish": "Cơm tấm", "seconds": 60, "accepted": false, "countdown": true})
+		_them_the({"id": -1, "dish": "Phở bò", "seconds": 30, "accepted": false, "countdown": true})
+		_them_the({"id": -2, "dish": "Trà đá", "seconds": 30, "accepted": false, "countdown": true})
+		_them_the({"id": -3, "dish": "Cơm tấm", "seconds": 30, "accepted": false, "countdown": true})
 
 
 # ---------------- API cho SERVER gọi (tự đồng bộ tới mọi máy) ----------------
@@ -72,9 +72,12 @@ func _them_the(order: Dictionary) -> void:
 	var accept_button: Button = card.get_node("Content/AcceptButton")
 	accept_button.pressed.connect(_on_accept_order.bind(id))
 	_update_card(id)
+	
+	_cap_nhat_shortcut()
 
 	if preview_timer.is_stopped():
 		preview_timer.start()
+
 
 
 func _xoa_the(id: int) -> void:
@@ -82,6 +85,10 @@ func _xoa_the(id: int) -> void:
 		cards[id].queue_free()
 		cards.erase(id)
 	orders.erase(id)
+
+	# Cập nhật lại phím sau khi xóa đơn
+	_cap_nhat_shortcut()
+
 
 
 func _on_accept_order(id: int) -> void:
@@ -131,3 +138,37 @@ func _update_card(id: int) -> void:
 		status_label.text = "Chờ nhận"
 
 	accept_button.disabled = order["accepted"] or seconds_left == 0
+
+func _cap_nhat_shortcut() -> void:
+	var keys = [
+		KEY_1, KEY_2, KEY_3,
+		KEY_4, KEY_5, KEY_6,
+		KEY_7, KEY_8, KEY_9
+	]
+
+	var index: int = 0
+
+	for id in cards:
+		var card: Node = cards[id]
+		var accept_button: Button = card.get_node("Content/AcceptButton")
+
+		# Không cho tương tác bằng chuột
+		accept_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		accept_button.focus_mode = Control.FOCUS_NONE
+
+		# Xóa shortcut cũ
+		accept_button.shortcut = null
+
+		if index < keys.size():
+			var key_event := InputEventKey.new()
+			key_event.keycode = keys[index]
+
+			var shortcut := Shortcut.new()
+			shortcut.events = [key_event]
+
+			accept_button.shortcut = shortcut
+			accept_button.text = "Nhận đơn [%d]" % (index + 1)
+		else:
+			accept_button.text = "Nhận đơn"
+
+		index += 1
