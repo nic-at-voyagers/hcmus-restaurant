@@ -1,10 +1,11 @@
-[gd_scene format=3]
-[ext_resource type="Theme" path="res://ui/interface_theme.tres" id="theme"]
-[ext_resource type="Script" path="res://ui/settings_menu.gd" id="script"]
-[ext_resource type="Script" path="res://ui/responsive_layout.gd" id="scale"]
+[gd_scene format=3 uid="uid://b4th3wc8cxmxh"]
 
-[node name="SettingsMenu" type="Control"]
-layout_mode = 1
+[ext_resource type="Script" uid="uid://djfarakdno2rk" path="res://ui/responsive_layout.gd" id="scale"]
+[ext_resource type="Script" uid="uid://dn7tyw61lp6l" path="res://ui/settings_menu.gd" id="script"]
+[ext_resource type="Theme" uid="uid://3uhxq2jecnb2" path="res://ui/interface_theme.tres" id="theme"]
+
+[node name="SettingsMenu" type="Control" unique_id=330744379]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,7 +14,7 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 
-[node name="Shade" type="ColorRect" parent="."]
+[node name="Shade" type="ColorRect" parent="." unique_id=937434162]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,14 +23,17 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="Layout" type="Control" parent="."]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+[node name="Layout" type="Control" parent="." unique_id=79937486]
+anchors_preset = 0
+offset_left = -76.80005
+offset_top = -43.200012
+offset_right = 1203.2
+offset_bottom = 676.8
+scale = Vector2(1.62, 1.62)
 mouse_filter = 2
 script = ExtResource("scale")
 
-[node name="CenterContainer" type="CenterContainer" parent="Layout"]
+[node name="CenterContainer" type="CenterContainer" parent="Layout" unique_id=1502392306]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,84 +42,82 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Layout/CenterContainer"]
+[node name="Panel" type="PanelContainer" parent="Layout/CenterContainer" unique_id=1897868083]
 layout_mode = 2
 theme_type_variation = &"CreamPanel"
 
-[node name="Content" type="VBoxContainer" parent="Layout/CenterContainer/Panel"]
-layout_mode = 2
+[node name="Content" type="VBoxContainer" parent="Layout/CenterContainer/Panel" unique_id=711787409]
 custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TitleLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+[node name="TitleLabel" type="Label" parent="Layout/CenterContainer/Panel/Content" unique_id=1884449743]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Cài đặt"
 
-[node name="MusicLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+[node name="MusicLabel" type="Label" parent="Layout/CenterContainer/Panel/Content" unique_id=60092383]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Nhạc"
 
-[node name="MusicSlider" type="HSlider" parent="Layout/CenterContainer/Panel/Content"]
+[node name="MusicSlider" type="HSlider" parent="Layout/CenterContainer/Panel/Content" unique_id=1625857102]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
 max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="SFXLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+[node name="SFXLabel" type="Label" parent="Layout/CenterContainer/Panel/Content" unique_id=1307153252]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Hiệu ứng"
 
-[node name="SFXSlider" type="HSlider" parent="Layout/CenterContainer/Panel/Content"]
+[node name="SFXSlider" type="HSlider" parent="Layout/CenterContainer/Panel/Content" unique_id=1629594186]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
 max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="MuteButton" type="CheckButton" parent="Layout/CenterContainer/Panel/Content"]
+[node name="MuteButton" type="CheckButton" parent="Layout/CenterContainer/Panel/Content" unique_id=1925566141]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(0, 54)
-text = "Tắt âm thanh"
+layout_mode = 2
 tooltip_text = "Bật công tắc để tắt toàn bộ âm thanh"
+text = "Tắt âm thanh"
 
-[node name="ScreenLabel" type="Label" parent="Layout/CenterContainer/Panel/Content"]
+[node name="ScreenLabel" type="Label" parent="Layout/CenterContainer/Panel/Content" unique_id=1757006070]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Màn hình"
 
-[node name="ScreenMode" type="OptionButton" parent="Layout/CenterContainer/Panel/Content"]
+[node name="ScreenMode" type="OptionButton" parent="Layout/CenterContainer/Panel/Content" unique_id=332436096]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(0, 54)
-item_count = 2
+layout_mode = 2
 selected = 0
+item_count = 2
 popup/item_0/text = "Cửa sổ"
 popup/item_0/id = 0
 popup/item_1/text = "Toàn màn hình"
 popup/item_1/id = 1
 
-[node name="SaveStatus" type="Label" parent="Layout/CenterContainer/Panel/Content"]
-visible = false
+[node name="SaveStatus" type="Label" parent="Layout/CenterContainer/Panel/Content" unique_id=1903322513]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 2
 
-[node name="CloseButton" type="Button" parent="Layout/CenterContainer/Panel/Content"]
+[node name="CloseButton" type="Button" parent="Layout/CenterContainer/Panel/Content" unique_id=378717087]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
 text = "Đóng"
 
-[connection signal="pressed" from="Layout/CenterContainer/Panel/Content/CloseButton" to="." method="close_menu"]
-
 [connection signal="toggled" from="Layout/CenterContainer/Panel/Content/MuteButton" to="." method="_on_mute_toggled"]
-
 [connection signal="item_selected" from="Layout/CenterContainer/Panel/Content/ScreenMode" to="." method="_on_screen_selected"]
+[connection signal="pressed" from="Layout/CenterContainer/Panel/Content/CloseButton" to="." method="close_menu"]
