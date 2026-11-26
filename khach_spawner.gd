@@ -16,8 +16,8 @@ const META_DANG_DUNG := "dang_dung"  # phải trùng với khach_npc.gd
 @export var npc_container: Node3D                    # node chứa khách, là Spawn Path của MultiplayerSpawner
 @export var order_board: Node                        # node OrderBoard (có server_them_order / server_xoa_order)
 
-@export var khoang_dau: float = 45.0                 # giây giữa 2 khách lúc mới vào game
-@export var khoang_cuoi: float = 20.0                # giây giữa 2 khách sau khi đã giảm hết
+@export var khoang_dau: float = 30               # giây giữa 2 khách lúc mới vào game
+@export var khoang_cuoi: float = 10.0                # giây giữa 2 khách sau khi đã giảm hết
 # Bật để tự spawn ngay khi chạy scene (dùng khi test bằng Run Current Scene). TẮT khi chơi thật,
 # lúc đó start_game() của script network sẽ gọi bat_dau()
 @export var tu_bat_dau: bool = false

@@ -58,7 +58,7 @@ func goi_y_cho_tram(tram: Node, nguoi_choi: Node) -> String:
 			buoc_hien_tai + 1, cac_tram[buoc_hien_tai].ten_buoc]
 	if _la_buoc_cuoi(i) and nguoi_choi.get("mon_dang_cam") != "":
 		return "Bước cuối: cần tay trống, bấm [Q] để bỏ món"
-	return "[E] %s - Bước %d/%d: %s" % [mon, i + 1, cac_tram.size(), tram.ten_buoc]
+	return "[E] %s - %s" % [mon, tram.ten_buoc]
 
 
 func xin_nau(tram: Node, nguoi_choi: Node) -> void:
