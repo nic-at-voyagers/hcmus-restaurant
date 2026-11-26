@@ -145,7 +145,6 @@
 [ext_resource type="Script" uid="uid://td8or64124e" path="res://khach_spawner.gd" id="135_n3hs8"]
 [ext_resource type="PackedScene" uid="uid://dkm7qjxsfw5py" path="res://assets/3Dscene/3D_objects/frying_pan.tscn" id="136_fgno3"]
 [ext_resource type="PackedScene" uid="uid://bp3t5hg0t58ge" path="res://assets/3Dscene/3D_objects/cooking_oil.tscn" id="137_aqplf"]
-[ext_resource type="PackedScene" uid="uid://dr1qgt75qg3c1" path="res://player.tscn" id="140_6ydg3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_au03d"]
 resource_name = "Material_33"
@@ -3753,5 +3752,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.405242, 0, 8.1560135)
 
 [node name="DiemSpawn2" type="Marker3D" parent="." unique_id=2123299176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.465585, 0, 8.399808)
-
-[node name="Player" parent="." unique_id=877443620 instance=ExtResource("140_6ydg3")]
