@@ -8,7 +8,7 @@ extends Node
 const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
 const NHOM_NGUOI_CHOI_LOCAL := "nguoi_choi_local"  # player.gd tự vào group này trên máy của mình
 
-@export var thoi_gian_van: int = 900  # giây (15 phút)
+@export var thoi_gian_van: int = 600  # giây (15 phút)
 
 @onready var network: Node = get_parent()
 @onready var hud: CanvasLayer = $"../HUD"

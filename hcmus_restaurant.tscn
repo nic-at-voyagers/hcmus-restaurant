@@ -145,7 +145,6 @@
 [ext_resource type="Script" uid="uid://td8or64124e" path="res://khach_spawner.gd" id="135_n3hs8"]
 [ext_resource type="PackedScene" uid="uid://dkm7qjxsfw5py" path="res://assets/3Dscene/3D_objects/frying_pan.tscn" id="136_fgno3"]
 [ext_resource type="PackedScene" uid="uid://bp3t5hg0t58ge" path="res://assets/3Dscene/3D_objects/cooking_oil.tscn" id="137_aqplf"]
-[ext_resource type="PackedScene" uid="uid://dr1qgt75qg3c1" path="res://player.tscn" id="140_6ydg3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_au03d"]
 resource_name = "Material_33"
@@ -3480,7 +3479,7 @@ shape = SubResource("BoxShape3D_ugcl7")
 [node name="BuocNuocMam" type="Area3D" parent="Com_tam_area/BepComTam" unique_id=1218083714]
 script = ExtResource("81_fgno3")
 thu_tu = 3
-ten_buoc = "Lấy nước mắm"
+ten_buoc = "Lấy đồ ăn"
 minigame = ExtResource("123_wr3x3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Com_tam_area/BepComTam/BuocNuocMam" unique_id=1223653100]
@@ -3694,6 +3693,18 @@ shape = SubResource("BoxShape3D_8h83m")
 [node name="Ghe" parent="CacGhe" unique_id=868185547 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 1.0898466, 0, 4.4652)
 
+[node name="Ghe13" parent="CacGhe" unique_id=1840575501 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.6276913, 0, 4.0685077)
+
+[node name="Ghe14" parent="CacGhe" unique_id=1632260007 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.6276913, 0, 5.269513)
+
+[node name="Ghe15" parent="CacGhe" unique_id=1927747122 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.687201, 0, 5.269513)
+
+[node name="Ghe16" parent="CacGhe" unique_id=979583156 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.687201, 0, 4.0630727)
+
 [node name="Ghe2" parent="CacGhe" unique_id=153341667 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 1.0996904, 0, 2.2142127)
 
@@ -3711,6 +3722,18 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 4.76
 
 [node name="Ghe5" parent="CacGhe" unique_id=1795224236 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.055606, 0, 4.44813)
+
+[node name="Ghe17" parent="CacGhe" unique_id=1743012774 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6601624, 0, 4.061469)
+
+[node name="Ghe18" parent="CacGhe" unique_id=1880456553 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6601624, 0, 5.2721615)
+
+[node name="Ghe19" parent="CacGhe" unique_id=28137515 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.710594, 0, 5.2721615)
+
+[node name="Ghe20" parent="CacGhe" unique_id=276267886 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.710594, 0, 4.0487914)
 
 [node name="Ghe6" parent="CacGhe" unique_id=29900718 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.050684, 0, 2.1788473)
@@ -3741,6 +3764,8 @@ script = ExtResource("135_n3hs8")
 khach_scene = ExtResource("132_ubpos")
 cac_diem_spawn = [NodePath("../DiemSpawn"), NodePath("../DiemSpawn2")]
 npc_container = NodePath("../NPCContainer")
+khoang_cuoi = 15.0
+thoi_gian_giam = 540.0
 
 [node name="NPCContainer" type="Node3D" parent="." unique_id=1340801002]
 
@@ -3753,5 +3778,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.405242, 0, 8.1560135)
 
 [node name="DiemSpawn2" type="Marker3D" parent="." unique_id=2123299176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.465585, 0, 8.399808)
-
-[node name="Player" parent="." unique_id=877443620 instance=ExtResource("140_6ydg3")]
