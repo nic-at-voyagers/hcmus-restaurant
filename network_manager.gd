@@ -1,10 +1,10 @@
 extends Node
 
-const PORT = 7777
+const PORT = 10500
 const MAX_PLAYERS = 4
 var player_scene = preload("res://player.tscn")
 var peer = ENetMultiplayerPeer.new()
-var ip_hien_tai: String = "127.0.0.1"
+var ip_hien_tai := "127.0.0.1"
 var dang_trong_van := false  # [MỚI] server: đã bấm Bắt đầu chưa (để từ chối người vào giữa ván)
 
 func _ready():
@@ -86,6 +86,11 @@ func _add_player(id):
 # [MỚI] Phòng chờ là $Lobby (waiting_room.tscn, đặt ở y = -20).
 # Nếu trong waiting_room có Marker3D tên "SpawnPoint" thì thả người chơi ở đó,
 # nếu không thì thả cao hơn gốc phòng chờ 1.5 m. (SpawnArea nằm ở gốc toạ độ nên local = global)
+
+##
+# Vague AF name. It drops the player off at
+# spawn point.
+#
 func _diem_tha_lobby() -> Vector3:
 	if has_node("Lobby/SpawnPoint"):
 		return $Lobby/SpawnPoint.global_position
