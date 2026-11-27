@@ -41,13 +41,13 @@ func host_game():
 	$LobbyUI.set_room_ip("127.0.0.1")
 	_cap_nhat_danh_sach_phong()
 
-func join_game(ip: String):
-	ip_hien_tai = ip
-	var error = peer.create_client(ip, PORT)
-	if error != OK:
-		print("Lỗi kết nối: ", error)
-		return
-
+func join_game(address := ""):
+	if address.is_empty():
+		address = "127.0.0.1"
+	var peer = ENetMultiplayerPeer.new()
+	var error = peer.create_client(address, PORT)
+	if error:
+		return error
 	multiplayer.multiplayer_peer = peer
 
 func _on_connected_to_server():
