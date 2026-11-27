@@ -4,18 +4,18 @@ signal cooking_finished(success: bool)
 
 const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
 
-const ROUND_TIME := 5.0
-const CLUMP_COUNT := 4
-const REQUIRED_CATCHES := 3
+const ROUND_TIME := 5.5
+const CLUMP_COUNT := 6
+const REQUIRED_CATCHES := 6
 const COLUMN_COUNT := 3
-const DROP_INTERVAL := ROUND_TIME / CLUMP_COUNT
-const PREVIEW_TIME := 0.40
-const FALL_TIME := 0.75
-const CONTACT_TIME := PREVIEW_TIME + FALL_TIME
+const PREVIEW_TIME := 0.0
+const CONTACT_TIME := PREVIEW_TIME + fall_time
 const ONION_COLOR := Color("#368457")
 const DIVIDER_COLOR := Color("#c1a282")
 
 var cooking_sound: AudioStreamPlayer
+var fall_time := randf_range(0.65, 1)
+var drop_interval := randf_range(0.5, 1.5)
 var playing := false
 var elapsed := 0.0
 var bowl_column := 1
@@ -96,7 +96,7 @@ func _process(delta: float) -> void:
 
 	elapsed = minf(elapsed + delta, ROUND_TIME)
 	while resolved_clumps < CLUMP_COUNT:
-		var contact_time := resolved_clumps * DROP_INTERVAL + CONTACT_TIME
+		var contact_time := resolved_clumps * drop_interval + CONTACT_TIME
 		if elapsed < contact_time:
 			break
 		if bowl_column == drop_columns[resolved_clumps]:
@@ -104,7 +104,7 @@ func _process(delta: float) -> void:
 		resolved_clumps += 1
 
 	_update_board()
-	if elapsed >= ROUND_TIME:
+	if elapsed >= ROUND_TIME || resolved_clumps >= REQUIRED_CATCHES:
 		_finish_round()
 
 
@@ -120,7 +120,7 @@ func _fit_panel() -> void:
 
 func _update_board() -> void:
 	var seconds := "%.1f" % (ROUND_TIME - elapsed)
-	timer_label.text = "%s / 5 giây" % seconds.replace(".", ",")
+	timer_label.text = "%s / 5.5 giây" % seconds.replace(".", ",")
 	score_label.text = "Đã hứng %d/%d" % [caught, CLUMP_COUNT]
 	board.queue_redraw()
 
@@ -139,7 +139,7 @@ func _draw_board() -> void:
 	if not playing or resolved_clumps >= CLUMP_COUNT:
 		return
 
-	var drop_time := elapsed - resolved_clumps * DROP_INTERVAL
+	var drop_time := elapsed - resolved_clumps * drop_interval
 	if drop_time < 0.0:
 		return
 
@@ -150,7 +150,7 @@ func _draw_board() -> void:
 		board.draw_line(arrow_tip, arrow_tip + Vector2(7, -7), ONION_COLOR, 3, true)
 		return
 
-	var progress := (drop_time - PREVIEW_TIME) / FALL_TIME
+	var progress := (drop_time - PREVIEW_TIME) / fall_time
 	var drop_y := lerpf(12.0, bowl_y - 20.0, progress)
 	board.draw_style_box(onion_style, Rect2(drop_x - 13, drop_y + 7, 7, 10))
 	board.draw_style_box(onion_style, Rect2(drop_x - 3, drop_y, 7, 10))
