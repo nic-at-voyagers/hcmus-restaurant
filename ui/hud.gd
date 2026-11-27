@@ -4,7 +4,7 @@ var _score := 0
 
 @onready var time_label: Label = %TimeLabel
 @onready var score_label: Label = %ScoreLabel
-@onready var crosshair: ColorRect = $Crosshair
+@onready var crosshair: TextureRect = $Crosshair
 
 func _ready() -> void:
 	GameScore.score_changed.connect(set_score)
