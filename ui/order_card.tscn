@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bjj46jk67bagk"]
+
+[node name="OrderCard" type="PanelContainer" unique_id=380402630]
+custom_minimum_size = Vector2(320, 0)
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1083467662]
+layout_mode = 2
+
+[node name="DishLabel" type="Label" parent="Content" unique_id=1011563012]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Phở bò"
+
+[node name="WaitLabel" type="Label" parent="Content" unique_id=1223071809]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Còn 00:03"
+
+[node name="StatusLabel" type="Label" parent="Content" unique_id=1060638207]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Chờ nhận"
+
+[node name="AcceptButton" type="Button" parent="Content" unique_id=1318544583]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+text = "Nhận đơn"

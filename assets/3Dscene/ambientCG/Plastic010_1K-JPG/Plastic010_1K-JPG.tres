@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://oslcjvtytc1r"]
+
+[ext_resource type="Texture2D" uid="uid://bcx0j1kw4olun" path="res://assets/3Dscene/ambientCG/Plastic010_1K-JPG/Plastic010_1K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://py61du70sicr" path="res://assets/3Dscene/ambientCG/Plastic010_1K-JPG/Plastic010_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://ubgnsupeb2p6" path="res://assets/3Dscene/ambientCG/Plastic010_1K-JPG/Plastic010_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://cma21skt1w7ns" path="res://assets/3Dscene/ambientCG/Plastic010_1K-JPG/Plastic010_1K-JPG_Roughness.jpg" id="Roughness"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")

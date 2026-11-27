@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://fj4r4s3u2bcb" path="res://ui/lobby.tscn" id="3_bbjke"]
 [ext_resource type="PackedScene" uid="uid://d2rwounxb60c1" path="res://waiting_room.tscn" id="4_c84si"]
 [ext_resource type="PackedScene" uid="uid://dh5j3pjr1ujw5" path="res://hcmus_restaurant.tscn" id="5_ur7lh"]
+[ext_resource type="PackedScene" uid="uid://ca3m0gg7f0vu" path="res://ui/hud.tscn" id="6_1xh71"]
+[ext_resource type="Script" uid="uid://bv8f6l4qxctgn" path="res://game_manager.gd" id="6_qm5xi"]
+[ext_resource type="PackedScene" uid="uid://dsxlykr7xpcs3" path="res://ui/order_board.tscn" id="7_qm5xi"]
+[ext_resource type="PackedScene" uid="uid://dbc813ycthe6j" path="res://ui/pause_menu.tscn" id="8_4x0tm"]
+[ext_resource type="PackedScene" uid="uid://bo2aa1y6d4p2o" path="res://ui/finish_game.tscn" id="9_a6w0r"]
 
 [node name="NetworkManager" type="Node" unique_id=1179915413]
 script = ExtResource("1_v3k62")
@@ -24,3 +29,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
 
 [node name="Kitchen" parent="." unique_id=182186079 instance=ExtResource("5_ur7lh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 0)
+
+[node name="GameManager" type="Node" parent="." unique_id=253063632]
+script = ExtResource("6_qm5xi")
+
+[node name="HUD" parent="." unique_id=39515289 instance=ExtResource("6_1xh71")]
+
+[node name="OrderBoard" parent="." unique_id=1246802865 instance=ExtResource("7_qm5xi")]
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=663098835]
+layer = 5
+
+[node name="PauseMenu" parent="Overlay" unique_id=478996655 instance=ExtResource("8_4x0tm")]
+
+[node name="FinishGame" parent="Overlay" unique_id=1388568121 instance=ExtResource("9_a6w0r")]

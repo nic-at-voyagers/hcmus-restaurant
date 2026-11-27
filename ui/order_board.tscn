@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dsxlykr7xpcs3"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_q4h3i"]
+[ext_resource type="Script" uid="uid://cojchql522yq3" path="res://ui/order_board.gd" id="2_8pqtk"]
+
+[node name="OrderBoard" type="Control" unique_id=1246802865]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_q4h3i")
+script = ExtResource("2_8pqtk")
+dung_du_lieu_mau = true
+
+[node name="OrderList" type="HBoxContainer" parent="." unique_id=832501775]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -322.0
+offset_top = 100.0
+offset_right = 322.0
+offset_bottom = 175.0
+grow_horizontal = 2
+theme_override_constants/separation = 48
+
+[node name="PreviewTimer" type="Timer" parent="." unique_id=659491561]
+autostart = true

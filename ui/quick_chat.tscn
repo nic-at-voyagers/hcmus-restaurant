@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://8pouvkygyup"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_gs1ye"]
+
+[node name="QuickChat" type="Control" unique_id=2064725641]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_gs1ye")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2022410537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ChatPanel" type="PanelContainer" parent="CenterContainer" unique_id=1764411102]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/ChatPanel" unique_id=934032836]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/ChatPanel/Content" unique_id=1390421068]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "CHAT NHANH"
+horizontal_alignment = 1
+
+[node name="HelpButton" type="Button" parent="CenterContainer/ChatPanel/Content" unique_id=1427184626]
+layout_mode = 2
+text = "Cần hỗ trợ!"
+
+[node name="ComingButton" type="Button" parent="CenterContainer/ChatPanel/Content" unique_id=787731849]
+layout_mode = 2
+text = "Đang tới!"
+
+[node name="ThanksButton" type="Button" parent="CenterContainer/ChatPanel/Content" unique_id=1443661332]
+layout_mode = 2
+text = "Cảm ơn!"

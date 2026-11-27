@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bk836ivcnvdeh"]
+
+[ext_resource type="Script" uid="uid://cnhye74gi55kb" path="res://ghe.gd" id="1_dd8ur"]
+
+[node name="Ghe" type="Marker3D" unique_id=868185547]
+script = ExtResource("1_dd8ur")
+do_cao_ngoi = 0.2

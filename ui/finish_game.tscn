@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bo2aa1y6d4p2o"]
+
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="1_0r1rn"]
+[ext_resource type="Script" uid="uid://cqbnrgpddxjt7" path="res://ui/finish_game.gd" id="2_msros"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0r1rn"]
+bg_color = Color(0.9098039, 0.84705883, 0.74509805, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5411765, 0.33333334, 0.28235295, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 28.0
+expand_margin_top = 28.0
+expand_margin_right = 28.0
+expand_margin_bottom = 28.0
+shadow_color = Color(0, 0, 0, 0.3019608)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[node name="FinishGame" type="Control" unique_id=1388568121]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0r1rn")
+script = ExtResource("2_msros")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=932587853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=482441666]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SummaryPanel" type="PanelContainer" parent="CenterContainer" unique_id=390074592]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0r1rn")
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/SummaryPanel" unique_id=1256187824]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/SummaryPanel/Content" unique_id=1305108729]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16078432, 0.15294118, 0.16862746, 1)
+theme_override_font_sizes/font_size = 70
+text = "KẾT THÚC VÁN"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/SummaryPanel/Content" unique_id=391499132]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16078432, 0.15294118, 0.16862746, 1)
+theme_override_font_sizes/font_size = 40
+text = "Tổng điểm: 120"
+horizontal_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="CenterContainer/SummaryPanel/Content" unique_id=244516302]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "	Chơi lại"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/SummaryPanel/Content" unique_id=1129191528]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Về menu chính"
