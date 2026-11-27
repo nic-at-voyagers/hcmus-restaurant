@@ -83,9 +83,11 @@ corner_radius_bottom_left = 10
 
 [node name="PhoOnionMinigame" type="Control" unique_id=1916360605]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_theme")
@@ -140,7 +142,6 @@ vertical_alignment = 1
 
 [node name="TimerLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Header/TitleRow" unique_id=335073084]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
 theme_override_fonts/font = SubResource("BoldFont")
@@ -174,26 +175,21 @@ theme_override_fonts/font = SubResource("SystemFont_sdfdi")
 theme_override_font_sizes/font_size = 22
 text = "Dụng cụ :  Nồi, vợt trụng, tô"
 
-[node name="Board" type="Panel" parent="CenterContainer/RecipePanel/Content" unique_id=677812390]
+[node name="ScoreLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=2002259389]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Playfield")
-
-[node name="ScoreLabel" type="Label" parent="CenterContainer/RecipePanel/Content/Board" unique_id=2002259389]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 12.0
-offset_top = 10.0
-offset_right = 123.0
-offset_bottom = 32.0
 theme_override_colors/font_color = Color(0.18823528, 0.14901961, 0.14117648, 1)
 theme_override_fonts/font = SubResource("BoldFont")
 theme_override_font_sizes/font_size = 18
 text = "Đã hứng 0/4"
 vertical_alignment = 1
+
+[node name="Board" type="Panel" parent="CenterContainer/RecipePanel/Content" unique_id=677812390]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Playfield")
 
 [node name="StartButton" type="Button" parent="CenterContainer/RecipePanel/Content" unique_id=1703237657]
 unique_name_in_owner = true
@@ -204,7 +200,6 @@ text = "Bắt đầu hứng"
 
 [node name="MoveButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=107431417]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 9
 
@@ -248,7 +243,6 @@ autowrap_mode = 3
 
 [node name="ResultLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1308771401]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
