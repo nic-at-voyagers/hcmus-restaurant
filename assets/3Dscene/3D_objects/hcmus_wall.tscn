@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cmh2ajh3lgl2w"]
+
+[ext_resource type="Texture2D" uid="uid://dyvoe80ied0bb" path="res://assets/3Dscene/flat_images/hcmus_logo.png" id="1_meeo8"]
+[ext_resource type="Material" uid="uid://br6km3mu7cglg" path="res://assets/3Dscene/ambientCG/Plaster001_1K-JPG/Plaster001_1K-JPG.tres" id="1_sjdby"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8e2a1"]
+transparency = 4
+albedo_texture = ExtResource("1_meeo8")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1uxny"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_j0rsk"]
+size = Vector3(1, 1.0557861, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtdhn"]
+albedo_color = Color(0.07058824, 0.5254902, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2rnk1"]
+
+[node name="Hcmus_wall" type="Node3D" unique_id=1340729707]
+transform = Transform3D(25.235842, 0, -3.4273511e-15, 0, 0.9999998, 0, 1.3552527e-20, 0, 0.5464973, 0, 0, 0)
+
+[node name="Hcmus_logo" type="MeshInstance3D" parent="." unique_id=667717978]
+transform = Transform3D(-0.039626177, -9.708878e-17, -3.4642305e-09, 8.7422784e-08, 4.3711392e-08, -1.0000001, 9.826853e-22, -1.8298353, -7.998464e-08, 0.1516316, 1.587331, -0.5407467)
+material_override = SubResource("StandardMaterial3D_8e2a1")
+mesh = SubResource("PlaneMesh_1uxny")
+
+[node name="Plaster_wall" type="MeshInstance3D" parent="." unique_id=610964998]
+transform = Transform3D(0.18714704, 0, 0, 0, 0.9999998, 0, 8.077936e-28, 0, 1, 0, 0, 0)
+material_override = ExtResource("1_sjdby")
+mesh = SubResource("BoxMesh_j0rsk")
+
+[node name="Plaster_wall4" type="MeshInstance3D" parent="." unique_id=1493298941]
+transform = Transform3D(0.18714704, 0, 0, 0, 0.9999983, 0, 8.077936e-28, 0, 1, 0.3038664, 0, 0)
+material_override = ExtResource("1_sjdby")
+mesh = SubResource("BoxMesh_j0rsk")
+
+[node name="Plaster_wall2" type="MeshInstance3D" parent="." unique_id=2007104550]
+transform = Transform3D(0.037286893, 0, 0, 0, 3.2955365, 0, 2.019484e-28, 0, 1, -0.111665964, 1.084815, 0)
+material_override = ExtResource("1_sjdby")
+mesh = SubResource("BoxMesh_j0rsk")
+
+[node name="Plaster_wall3" type="MeshInstance3D" parent="." unique_id=1996303553]
+transform = Transform3D(0.11786194, 0, 0, 0, 3.2955365, 0, 8.077936e-28, 0, 1, 0.1515817, 1.084815, 0)
+material_override = ExtResource("1_sjdby")
+mesh = SubResource("BoxMesh_j0rsk")
+
+[node name="Fence" type="MeshInstance3D" parent="." unique_id=1898522813]
+transform = Transform3D(0.19775333, 0, 2.646978e-23, 0, 0.19943437, 0, 2.019484e-27, 0, 0.2882373, 0, 1.859277, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence4" type="MeshInstance3D" parent="." unique_id=1468645717]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891037, 0, 7.5730647e-29, 0, 0.2882373, 0.06891173, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence5" type="MeshInstance3D" parent="." unique_id=186843686]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891037, 0, 7.5730647e-29, 0, 0.2882373, 0.033521414, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence6" type="MeshInstance3D" parent="." unique_id=315887189]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891033, 0, 7.5730647e-29, 0, 0.2882373, -0.0027384162, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence7" type="MeshInstance3D" parent="." unique_id=1575549146]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.289103, 0, 7.5730647e-29, 0, 0.2882373, -0.03234601, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence8" type="MeshInstance3D" parent="." unique_id=742312437]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891028, 0, 7.5730647e-29, 0, 0.2882373, -0.06831741, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence2" type="MeshInstance3D" parent="." unique_id=1995102094]
+transform = Transform3D(0.19775333, 0, 2.646978e-23, 0, 0.19943437, 0, 2.019484e-27, 0, 0.2882373, 0, 1.403933, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence3" type="MeshInstance3D" parent="." unique_id=311747855]
+transform = Transform3D(0.19775333, 0, 2.646978e-23, 0, 0.19943437, 0, 2.019484e-27, 0, 0.2882373, 0, 0.91756546, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence9" type="MeshInstance3D" parent="." unique_id=1690477691]
+transform = Transform3D(0.19775333, 0, 2.646978e-23, 0, 0.19943437, 0, 2.019484e-27, 0, 0.2882373, 0.305081, 1.8592768, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence10" type="MeshInstance3D" parent="." unique_id=77272877]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891035, 0, 7.5730647e-29, 0, 0.2882373, 0.3739928, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence11" type="MeshInstance3D" parent="." unique_id=1911900895]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891035, 0, 7.5730647e-29, 0, 0.2882373, 0.33860254, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence12" type="MeshInstance3D" parent="." unique_id=437433453]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.289103, 0, 7.5730647e-29, 0, 0.2882373, 0.30234265, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence13" type="MeshInstance3D" parent="." unique_id=1666912652]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891028, 0, 7.5730647e-29, 0, 0.2882373, 0.27273512, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence14" type="MeshInstance3D" parent="." unique_id=430768870]
+transform = Transform3D(0.010595255, 0, 2.646978e-23, 0, 2.2891026, 0, 7.5730647e-29, 0, 0.2882373, 0.23676366, 1.5049443, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence15" type="MeshInstance3D" parent="." unique_id=346934493]
+transform = Transform3D(0.19775333, 0, 2.646978e-23, 0, 0.19943437, 0, 2.019484e-27, 0, 0.2882373, 0.305081, 1.403933, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")
+
+[node name="Fence16" type="MeshInstance3D" parent="." unique_id=304792998]
+transform = Transform3D(0.19775333, 0, 2.646978e-23, 0, 0.19943437, 0, 2.019484e-27, 0, 0.2882373, 0.305081, 0.91756535, 0)
+material_override = SubResource("StandardMaterial3D_xtdhn")
+mesh = SubResource("BoxMesh_2rnk1")

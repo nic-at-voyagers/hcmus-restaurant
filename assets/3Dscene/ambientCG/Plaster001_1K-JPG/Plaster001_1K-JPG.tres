@@ -1,9 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://br6km3mu7cglg"]
 
-[ext_resource type="Texture2D" uid="uid://ci2v0iv1wrjem" path="res://assets/Plaster001_1K-JPG/Plaster001_1K-JPG_Color.jpg" id="Color"]
-[ext_resource type="Texture2D" uid="uid://dxlrdb3wu0lsl" path="res://assets/Plaster001_1K-JPG/Plaster001_1K-JPG_Displacement.jpg" id="Displacement"]
-[ext_resource type="Texture2D" uid="uid://yy6asa2lsfo1" path="res://assets/Plaster001_1K-JPG/Plaster001_1K-JPG_NormalGL.jpg" id="NormalGL"]
-[ext_resource type="Texture2D" uid="uid://b8tjlllu0bm64" path="res://assets/Plaster001_1K-JPG/Plaster001_1K-JPG_Roughness.jpg" id="Roughness"]
+[ext_resource type="Texture2D" uid="uid://ci2v0iv1wrjem" path="res://assets/3Dscene/ambientCG/Plaster001_1K-JPG/Plaster001_1K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://dxlrdb3wu0lsl" path="res://assets/3Dscene/ambientCG/Plaster001_1K-JPG/Plaster001_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://yy6asa2lsfo1" path="res://assets/3Dscene/ambientCG/Plaster001_1K-JPG/Plaster001_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://b8tjlllu0bm64" path="res://assets/3Dscene/ambientCG/Plaster001_1K-JPG/Plaster001_1K-JPG_Roughness.jpg" id="Roughness"]
 
 [resource]
 albedo_texture = ExtResource("Color")
@@ -14,4 +14,3 @@ normal_texture = ExtResource("NormalGL")
 heightmap_enabled = true
 heightmap_scale = 1.0
 heightmap_texture = ExtResource("Displacement")
-uv1_scale = Vector3(30, 1, 1)

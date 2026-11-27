@@ -1,10 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cy0yh1m4iqthp"]
 
-[ext_resource type="Texture2D" uid="uid://dk5utmo3dogle" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
-[ext_resource type="Texture2D" uid="uid://wmof6kvyl7hr" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_Color.jpg" id="Color"]
-[ext_resource type="Texture2D" uid="uid://c8fqoy10hb2vf" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_Displacement.jpg" id="Displacement"]
-[ext_resource type="Texture2D" uid="uid://dsingmprk5u8f" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_NormalGL.jpg" id="NormalGL"]
-[ext_resource type="Texture2D" uid="uid://dfaeou1s3iefi" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_Roughness.jpg" id="Roughness"]
+[ext_resource type="Texture2D" uid="uid://dk5utmo3dogle" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
+[ext_resource type="Texture2D" uid="uid://wmof6kvyl7hr" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://c8fqoy10hb2vf" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://dsingmprk5u8f" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://dfaeou1s3iefi" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Roughness.jpg" id="Roughness"]
 
 [resource]
 albedo_texture = ExtResource("Color")
