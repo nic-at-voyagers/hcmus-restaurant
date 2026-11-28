@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bjj46jk67bagk"]
 
+[sub_resource type="Shortcut" id="Shortcut_8pqtk"]
+
 [node name="OrderCard" type="PanelContainer" unique_id=380402630]
 custom_minimum_size = Vector2(320, 0)
 
@@ -25,4 +27,5 @@ text = "Chờ nhận"
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
-text = "Nhận đơn"
+shortcut = SubResource("Shortcut_8pqtk")
+text = "Từ chối"
