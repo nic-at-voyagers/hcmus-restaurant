@@ -1,8 +1,6 @@
-- 1: Automatically fetching the host IP, so that they don't have to do `ip a` or `ipconfig`
-to fetch their IP and feed it in
-
+~~- 1: Automatically fetch the host IP, so that they don't have to do `ip a` or `ipconfig`
+to fetch their IP and feed it in~~
 ~~- 2: Remove the 127.0.0.1 hard-code~~
-
 - 3: Add an arm to first person view when an item is held
 - 4: Improve keyboard controls for minigame gameplay
 - 5: Auto accept orders
