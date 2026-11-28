@@ -9,13 +9,13 @@ const CLUMP_COUNT := 6
 const REQUIRED_CATCHES := 6
 const COLUMN_COUNT := 3
 const PREVIEW_TIME := 0.0
-const CONTACT_TIME := PREVIEW_TIME + fall_time
 const ONION_COLOR := Color("#368457")
 const DIVIDER_COLOR := Color("#c1a282")
 
 var cooking_sound: AudioStreamPlayer
 var fall_time := randf_range(0.65, 1)
 var drop_interval := randf_range(0.5, 1.5)
+var CONTACT_TIME := PREVIEW_TIME + fall_time
 var playing := false
 var elapsed := 0.0
 var bowl_column := 1
