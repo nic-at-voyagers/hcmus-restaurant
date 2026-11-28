@@ -7,6 +7,7 @@ const ORDER_CARD_SCENE := preload("res://ui/order_card.tscn")
 # Mỗi order: {"id","dish","seconds","accepted","countdown"}
 var orders: Dictionary = {}
 var cards: Dictionary = {}
+var next_order_number: int = 1
 
 @onready var order_list: HBoxContainer = $OrderList
 @onready var preview_timer: Timer = $PreviewTimer
@@ -16,16 +17,21 @@ func _ready() -> void:
 	preview_timer.timeout.connect(_on_preview_timer_timeout)
 
 	if dung_du_lieu_mau:
-		_them_the({"id": 1, "dish": "Phở bò", "seconds": 30, "accepted": true, "countdown": true})
-		_them_the({"id": 2, "dish": "Trà đá", "seconds": 30, "accepted": true, "countdown": true})
-		_them_the({"id": 3, "dish": "Cơm tấm", "seconds": 30, "accepted": true, "countdown": true})
+		_them_the({"id": -1, "order_number": 1, "dish": "Phở bò", "seconds": 30, "accepted": true, "countdown": true})
+		_them_the({"id": -2, "order_number": 2, "dish": "Trà đá", "seconds": 30, "accepted": true, "countdown": true})
+		_them_the({"id": -3, "order_number": 3, "dish": "Cơm tấm", "seconds": 30, "accepted": true, "countdown": true})
 
 
 # ---------------- API cho SERVER gọi ----------------
 
 func server_them_order(order: Dictionary) -> void:
 	if multiplayer.is_server():
+		if orders.has(order["id"]):
+			return
+
 		order["accepted"] = true
+		order["order_number"] = next_order_number
+		next_order_number += 1
 		dong_bo_them_order.rpc(order)
 
 
@@ -136,7 +142,7 @@ func _update_card(id: int) -> void:
 	@warning_ignore("integer_division")
 	var minutes: int = seconds_left / 60
 
-	dish_label.text = "#%d - %s" % [id, order["dish"]]
+	dish_label.text = "#%d - %s" % [order["order_number"], order["dish"]]
 	wait_label.text = "Còn %02d:%02d" % [minutes, seconds_left % 60]
 
 	if seconds_left == 0:
