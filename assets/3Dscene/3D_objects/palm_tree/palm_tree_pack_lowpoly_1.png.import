@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxl070renx8nv"
-path.s3tc="res://.godot/imported/Grass004_1K-JPG_Roughness.jpg-8fd1df882f8b1234c5c1aba839384447.s3tc.ctex"
+uid="uid://br03ld6u84uke"
+path.s3tc="res://.godot/imported/palm_tree_pack_lowpoly_1.png-3b762488ce265d24cee9b38e75f2a15a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "caf66bb854fb4be59a67044ed5bd4be9"
+}
 
 [deps]
 
-source_file="res://assets/3Dscene/ambientCG/Grass004_1K-JPG/Grass004_1K-JPG_Roughness.jpg"
-dest_files=["res://.godot/imported/Grass004_1K-JPG_Roughness.jpg-8fd1df882f8b1234c5c1aba839384447.s3tc.ctex"]
+source_file="res://assets/3Dscene/3D_objects/palm_tree/palm_tree_pack_lowpoly_1.png"
+dest_files=["res://.godot/imported/palm_tree_pack_lowpoly_1.png-3b762488ce265d24cee9b38e75f2a15a.s3tc.ctex"]
 
 [params]
 
