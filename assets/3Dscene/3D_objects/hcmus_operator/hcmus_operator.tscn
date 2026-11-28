@@ -70,8 +70,8 @@ albedo_texture = ExtResource("6_wwu1d")
 uv1_scale = Vector3(10, 5, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tpe35"]
-top_radius = 7.0
-bottom_radius = 10.0
+top_radius = 4.0
+bottom_radius = 7.0
 height = 2.2
 radial_segments = 4
 
@@ -214,12 +214,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 10.75, 6)
 mesh = SubResource("CylinderMesh_hyi6l")
 
 [node name="Main_Canopy" type="MeshInstance3D" parent="." unique_id=907365343]
-transform = Transform3D(28, 0, 0, 0, 1.4, 0, 0, 0, 12, 0, 17.5, 14)
+transform = Transform3D(28, 0, 0, 0, 1.4, 0, 0, 0, 12, 0, 20.640495, 14)
 material_override = ExtResource("4_bs7a6")
 mesh = SubResource("BoxMesh_etcra")
 
 [node name="Second_Canopy" type="MeshInstance3D" parent="." unique_id=489770008]
-transform = Transform3D(28, 0, 0, 0, 0.8, 0, 0, 0, 8, 0, 9, 12.5)
+transform = Transform3D(28, 0, 0, 0, 0.8, 0, 0, 0, 8, 0, 12.140495, 12.5)
 material_override = ExtResource("4_bs7a6")
 mesh = SubResource("BoxMesh_etcra")
 
@@ -227,59 +227,54 @@ mesh = SubResource("BoxMesh_etcra")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="Collum_1" type="MeshInstance3D" parent="Collums" unique_id=2134863909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 6, 13.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 9.140495, 13.8)
 mesh = SubResource("CylinderMesh_os8v2")
 
 [node name="Collum_2" type="MeshInstance3D" parent="Collums" unique_id=1700174981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 6, 13.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 9.140495, 13.8)
 mesh = SubResource("CylinderMesh_os8v2")
 
 [node name="Collum_3" type="MeshInstance3D" parent="Collums" unique_id=1756440516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 6, 13.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 9.140495, 13.8)
 mesh = SubResource("CylinderMesh_os8v2")
 
 [node name="Collum_4" type="MeshInstance3D" parent="Collums" unique_id=176767734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 6, 13.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 9.140495, 13.8)
 mesh = SubResource("CylinderMesh_os8v2")
 
 [node name="Collum_5" type="MeshInstance3D" parent="Collums" unique_id=1660294838]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 6, 13.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 9.140495, 13.8)
 mesh = SubResource("CylinderMesh_os8v2")
 
 [node name="Collum_6" type="MeshInstance3D" parent="Collums" unique_id=1242701900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 6, 13.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 9.140495, 13.8)
 mesh = SubResource("CylinderMesh_os8v2")
 
 [node name="Stair_block" type="MeshInstance3D" parent="." unique_id=196170248]
-transform = Transform3D(28, 0, 0, 0, 0.5, 0, 0, 0, 10, 0, 5.221575, 12.402061)
+transform = Transform3D(28, 0, 0, 0, 0.5, 0, 0, 0, 10, 0, 8.36207, 12.402061)
 material_override = ExtResource("4_bs7a6")
 mesh = SubResource("BoxMesh_2t1ob")
 
-[node name="Stair_block2" type="MeshInstance3D" parent="." unique_id=1241604473]
-transform = Transform3D(54.920242, 0, 0, 0, 0.19380574, 0, 0, 0, 58.284107, -0.33436853, 4.756754, -4.098958)
-material_override = ExtResource("1_725lb")
-mesh = SubResource("BoxMesh_2t1ob")
-
 [node name="TruongKHTN" type="Label3D" parent="." unique_id=548905072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.7, 20.080145)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.840496, 20.080145)
 pixel_size = 0.013
 modulate = Color(0.8980392, 0.72156864, 0.29411766, 1)
 text = "TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN"
 font_size = 100
 
 [node name="UoS" type="Label3D" parent="." unique_id=1541257414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 16.584438)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.140495, 16.584438)
 pixel_size = 0.02
 modulate = Color(0.8980392, 0.72156864, 0.29411766, 1)
 text = "UNIVERSITY OF SCIENCE"
 font_size = 80
 
 [node name="Door" type="MeshInstance3D" parent="." unique_id=1844921613]
-transform = Transform3D(28, 0, 0, 0, 3.2, 0, 0, 0, 0.3, 0, 7.0688767, 8.005834)
+transform = Transform3D(28, 0, 0, 0, 3.2, 0, 0, 0, 0.3, 0, 10.209372, 8.005834)
 material_override = ExtResource("3_ww5m4")
 mesh = SubResource("BoxMesh_udt2u")
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1570507738]
-transform = Transform3D(3.9244428, 0, -3.9244428, 0, 5.785, 0, 3.9244428, 0, 3.9244428, -0.20722008, -1.5433578, -4.021738)
+transform = Transform3D(3.9244428, 0, -3.9244428, 0, 5.785, 0, 3.9244428, 0, 3.9244428, -0.20722008, 1.8177347, 1.5138264)
 material_override = SubResource("StandardMaterial3D_qwamq")
 mesh = SubResource("CylinderMesh_tpe35")

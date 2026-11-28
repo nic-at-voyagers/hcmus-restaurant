@@ -9,7 +9,7 @@ const CLUMP_COUNT := 6
 const REQUIRED_CATCHES := 6
 const COLUMN_COUNT := 3
 const PREVIEW_TIME := 0.0
-const CONTACT_TIME := PREVIEW_TIME + fall_time
+var CONTACT_TIME := PREVIEW_TIME + fall_time
 const ONION_COLOR := Color("#368457")
 const DIVIDER_COLOR := Color("#c1a282")
 
