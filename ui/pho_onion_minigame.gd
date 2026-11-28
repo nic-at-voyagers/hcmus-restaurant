@@ -13,8 +13,8 @@ const ONION_COLOR := Color("#368457")
 const DIVIDER_COLOR := Color("#c1a282")
 
 var cooking_sound: AudioStreamPlayer
-var fall_time := randf_range(0.65, 1)
-var drop_interval := randf_range(0.5, 1.5)
+var fall_time := randf_range(0.55, 0.7)
+var drop_interval := randf_range(0.7, 0.9)
 var CONTACT_TIME := PREVIEW_TIME + fall_time
 var playing := false
 var elapsed := 0.0
