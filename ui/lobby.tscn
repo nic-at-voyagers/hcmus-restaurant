@@ -94,7 +94,7 @@ layout_mode = 2
 theme = ExtResource("1_hgmly")
 theme_override_font_sizes/font_size = 28
 shortcut = SubResource("Shortcut_g2jmx")
-text = "Bắt đầu"
+text = "Bắt đầu [E]"
 
 [node name="LeaveButton" type="Button" parent="BottomBar" unique_id=153185370]
 unique_name_in_owner = true
@@ -102,7 +102,7 @@ custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 shortcut = SubResource("Shortcut_lvwbq")
-text = "Rời phòng"
+text = "Rời phòng [X]"
 
 [node name="MembersPanel" type="PanelContainer" parent="." unique_id=1707886722]
 layout_mode = 0
