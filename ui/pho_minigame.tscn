@@ -26,6 +26,7 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="TimerFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_xv3gf"]
 font_names = PackedStringArray("Georgia")
@@ -50,10 +51,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -510.0
-offset_top = -350.0
-offset_right = -510.0
-offset_bottom = -350.0
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 6.0
+offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 
