@@ -3,3 +3,4 @@
 vibe
 addons/godot-neovim/bin/windows/~godot_neovim.dll
 export_presets.cfg
+project.godot
