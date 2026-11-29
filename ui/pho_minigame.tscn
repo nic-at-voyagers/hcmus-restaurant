@@ -26,6 +26,7 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="TimerFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_xv3gf"]
 font_names = PackedStringArray("Georgia")

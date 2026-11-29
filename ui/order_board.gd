@@ -2,12 +2,12 @@ extends Control
 
 const ORDER_CARD_SCENE := preload("res://ui/order_card.tscn")
 
-# Bật để xem dữ liệu mẫu (ui_test). NHỚ TẮT trong scene game thật.
 @export var dung_du_lieu_mau: bool = false
 
 # Mỗi order: {"id","dish","seconds","accepted","countdown"}
-var orders: Dictionary = {}  # id -> order
-var cards: Dictionary = {}   # id -> card node
+var orders: Dictionary = {}
+var cards: Dictionary = {}
+var next_order_number: int = 1
 
 @onready var order_list: HBoxContainer = $OrderList
 @onready var preview_timer: Timer = $PreviewTimer
@@ -17,14 +17,21 @@ func _ready() -> void:
 	preview_timer.timeout.connect(_on_preview_timer_timeout)
 
 	if dung_du_lieu_mau:
-		_them_the({"id": -1, "dish": "Phở bò", "seconds": 30, "accepted": false, "countdown": true})
-		_them_the({"id": -2, "dish": "Trà đá", "seconds": 30, "accepted": false, "countdown": true})
-		_them_the({"id": -3, "dish": "Cơm tấm", "seconds": 30, "accepted": false, "countdown": true})
+		_them_the({"id": -1, "order_number": 1, "dish": "Phở bò", "seconds": 30, "accepted": true, "countdown": true})
+		_them_the({"id": -2, "order_number": 2, "dish": "Trà đá", "seconds": 30, "accepted": true, "countdown": true})
+		_them_the({"id": -3, "order_number": 3, "dish": "Cơm tấm", "seconds": 30, "accepted": true, "countdown": true})
 
 
-# ---------------- API cho SERVER gọi (tự đồng bộ tới mọi máy) ----------------
+# ---------------- API cho SERVER gọi ----------------
+
 func server_them_order(order: Dictionary) -> void:
 	if multiplayer.is_server():
+		if orders.has(order["id"]):
+			return
+
+		order["accepted"] = true
+		order["order_number"] = next_order_number
+		next_order_number += 1
 		dong_bo_them_order.rpc(order)
 
 
@@ -34,6 +41,7 @@ func server_xoa_order(id: int) -> void:
 
 
 # ---------------- RPC ----------------
+
 @rpc("authority", "call_local", "reliable")
 func dong_bo_them_order(order: Dictionary) -> void:
 	_them_the(order)
@@ -51,14 +59,16 @@ func dong_bo_nhan_order(id: int) -> void:
 		_update_card(id)
 
 
-# Client bấm nhận -> gửi lên server, server phát lại cho mọi máy
+# Client từ chối đơn -> gửi yêu cầu lên server
 @rpc("any_peer", "reliable")
-func yeu_cau_nhan_order(id: int) -> void:
-	if multiplayer.is_server():
-		dong_bo_nhan_order.rpc(id)
+func yeu_cau_tu_choi_order(id: int) -> void:
+	if multiplayer.is_server() and orders.has(id):
+		if orders[id]["seconds"] > 0:
+			server_xoa_order(id)
 
 
 # ---------------- Xử lý thẻ (local) ----------------
+
 func _them_the(order: Dictionary) -> void:
 	var id: int = order["id"]
 	if cards.has(id):
@@ -69,33 +79,34 @@ func _them_the(order: Dictionary) -> void:
 	order_list.add_child(card)
 	cards[id] = card
 
-	var accept_button: Button = card.get_node("Content/AcceptButton")
-	accept_button.pressed.connect(_on_accept_order.bind(id))
+	var deny_button: Button = card.get_node("Content/AcceptButton")
+	deny_button.text = "Từ chối"
+	deny_button.shortcut = null
+	deny_button.mouse_filter = Control.MOUSE_FILTER_STOP
+	deny_button.focus_mode = Control.FOCUS_NONE
+	deny_button.pressed.connect(_on_deny_order.bind(id))
+
 	_update_card(id)
-	
 	_cap_nhat_shortcut()
 
 	if preview_timer.is_stopped():
 		preview_timer.start()
 
 
-
 func _xoa_the(id: int) -> void:
 	if cards.has(id):
 		cards[id].queue_free()
 		cards.erase(id)
-	orders.erase(id)
 
-	# Cập nhật lại phím sau khi xóa đơn
+	orders.erase(id)
 	_cap_nhat_shortcut()
 
 
-
-func _on_accept_order(id: int) -> void:
+func _on_deny_order(id: int) -> void:
 	if multiplayer.is_server():
-		dong_bo_nhan_order.rpc(id)
+		yeu_cau_tu_choi_order(id)
 	else:
-		yeu_cau_nhan_order.rpc_id(1, id)
+		yeu_cau_tu_choi_order.rpc_id(1, id)
 
 
 func _on_preview_timer_timeout() -> void:
@@ -103,9 +114,11 @@ func _on_preview_timer_timeout() -> void:
 
 	for id in orders:
 		var order: Dictionary = orders[id]
+
 		if order["countdown"] and order["seconds"] > 0:
 			order["seconds"] -= 1
 			_update_card(id)
+
 			if order["seconds"] > 0:
 				has_running_order = true
 
@@ -116,29 +129,29 @@ func _on_preview_timer_timeout() -> void:
 func _update_card(id: int) -> void:
 	if not orders.has(id) or not cards.has(id):
 		return
+
 	var order: Dictionary = orders[id]
 	var card: Node = cards[id]
 	var dish_label: Label = card.get_node("Content/DishLabel")
 	var wait_label: Label = card.get_node("Content/WaitLabel")
 	var status_label: Label = card.get_node("Content/StatusLabel")
-	var accept_button: Button = card.get_node("Content/AcceptButton")
+	var deny_button: Button = card.get_node("Content/AcceptButton")
 
 	var seconds_left: int = order["seconds"]
+
 	@warning_ignore("integer_division")
 	var minutes: int = seconds_left / 60
 
-	dish_label.text = order["dish"]
+	dish_label.text = "#%d - %s" % [order["order_number"], order["dish"]]
 	wait_label.text = "Còn %02d:%02d" % [minutes, seconds_left % 60]
 
 	if seconds_left == 0:
 		status_label.text = "Hết giờ"
-	elif order["accepted"]:
-		status_label.text = "Đang chuẩn bị"
 	else:
-		status_label.text = "Chờ nhận"
+		status_label.text = "Đang chuẩn bị"
 
-	accept_button.disabled = order["accepted"] or seconds_left == 0
-
+	deny_button.disabled = seconds_left == 0
+	
 func _cap_nhat_shortcut() -> void:
 	var keys = [
 		KEY_1, KEY_2, KEY_3,
@@ -150,14 +163,12 @@ func _cap_nhat_shortcut() -> void:
 
 	for id in cards:
 		var card: Node = cards[id]
-		var accept_button: Button = card.get_node("Content/AcceptButton")
+		var deny_button: Button = card.get_node("Content/AcceptButton")
 
-		# Không cho tương tác bằng chuột
-		accept_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		accept_button.focus_mode = Control.FOCUS_NONE
+		deny_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		deny_button.focus_mode = Control.FOCUS_NONE
 
-		# Xóa shortcut cũ
-		accept_button.shortcut = null
+		deny_button.shortcut = null
 
 		if index < keys.size():
 			var key_event := InputEventKey.new()
@@ -166,9 +177,9 @@ func _cap_nhat_shortcut() -> void:
 			var shortcut := Shortcut.new()
 			shortcut.events = [key_event]
 
-			accept_button.shortcut = shortcut
-			accept_button.text = "Nhận đơn [%d]" % (index + 1)
+			deny_button.shortcut = shortcut
+			deny_button.text = "Từ chối [%d]" % (index + 1)
 		else:
-			accept_button.text = "Nhận đơn"
+			deny_button.text = "Từ chối"
 
 		index += 1
