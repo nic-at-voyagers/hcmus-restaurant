@@ -66,11 +66,14 @@ func _process(delta: float) -> void:
 	if time_left <= 0.0:
 		_finish_round(false, "Hết giờ")
 
-
 func _input(event: InputEvent) -> void:
-	if not playing or not is_visible_in_tree() or not event is InputEventKey:
+	if not is_visible_in_tree() or not event is InputEventKey:
 		return
 	if not event.pressed:
+		return
+
+	if event.physical_keycode == KEY_E:
+		start_cooking()
 		return
 
 	var choice: int
@@ -86,7 +89,6 @@ func _input(event: InputEvent) -> void:
 		_:
 			return
 
-	get_viewport().set_input_as_handled()
 	if not event.echo:
 		_choose(choice)
 

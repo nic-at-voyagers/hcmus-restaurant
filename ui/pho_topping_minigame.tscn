@@ -26,12 +26,15 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="BoldFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_v82oi"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_sdfdi"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="Playfield"]
 content_margin_left = 14.0
@@ -241,7 +244,7 @@ custom_minimum_size = Vector2(0, 57)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu"
+text = "Bắt đầu [E]"
 
 [node name="ActionButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=218545905]
 unique_name_in_owner = true
