@@ -63,7 +63,13 @@ func dong_bo_nhan_order(id: int) -> void:
 @rpc("any_peer", "reliable")
 func yeu_cau_tu_choi_order(id: int) -> void:
 	if multiplayer.is_server() and orders.has(id):
-		if orders[id]["seconds"] > 0:
+		var order: Dictionary = orders[id]
+		var elapsed: int = order["initial_seconds"] - order["seconds"]
+		if elapsed < 5 and order["seconds"] > 0:
+			var score_id := str(id)
+			if not GameScore.completed_orders.has(score_id):
+				GameScore.completed_orders[score_id] = true
+				GameScore.add_score(-20)
 			server_xoa_order(id)
 
 
@@ -75,6 +81,7 @@ func _them_the(order: Dictionary) -> void:
 		return
 
 	orders[id] = order.duplicate()
+	orders[id]["initial_seconds"] = order["seconds"]
 	var card := ORDER_CARD_SCENE.instantiate()
 	order_list.add_child(card)
 	cards[id] = card
@@ -150,7 +157,9 @@ func _update_card(id: int) -> void:
 	else:
 		status_label.text = "Đang chuẩn bị"
 
-	deny_button.disabled = seconds_left == 0
+	var elapsed: int = order["initial_seconds"] - seconds_left
+	deny_button.visible = elapsed < 5 and seconds_left > 0
+	deny_button.disabled = not deny_button.visible
 	
 func _cap_nhat_shortcut() -> void:
 	var keys = [

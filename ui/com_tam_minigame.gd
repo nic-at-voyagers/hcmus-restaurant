@@ -61,9 +61,12 @@ func _input(event: InputEvent) -> void:
 
 	get_viewport().set_input_as_handled()
 	var beat := _current_beat()
-	if beat >= 0 and not hits.has(beat):
-		hits.append(beat)
-		_update_cue()
+	if beat < 0 or hits.has(beat):
+		_finish_round(true)
+		return
+
+	hits.append(beat)
+	_update_cue()
 
 
 func _current_beat() -> int:
@@ -81,9 +84,9 @@ func _update_cue() -> void:
 	cue_style.bg_color = Color("#368457") if can_flip else Color("#51443F")
 
 
-func _finish_round() -> void:
+func _finish_round(force_fail: bool = false) -> void:
 	playing = false
-	var success := hits.size() == BEATS.size()
+	var success := not force_fail and hits.size() == BEATS.size()
 	cue_label.hide()
 	hint_label.hide()
 	result_label.text = "Thành công! - Sườn chín" if success else "Thất bại! - Sườn chưa đạt · Đúng %d/2 nhịp" % hits.size()
