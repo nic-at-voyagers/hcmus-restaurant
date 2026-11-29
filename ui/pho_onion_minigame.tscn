@@ -196,7 +196,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 57)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu hứng"
+text = "Bắt đầu hứng [E]"
 
 [node name="MoveButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=107431417]
 unique_name_in_owner = true
