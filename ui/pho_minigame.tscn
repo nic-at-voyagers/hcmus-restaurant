@@ -48,13 +48,15 @@ script = ExtResource("2_k7r7o")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=450905746]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 1.0
-offset_right = 6.0
-offset_bottom = -3.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -375.0
+offset_top = -280.5
+offset_right = 375.0
+offset_bottom = 280.5
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -85,7 +87,6 @@ text = "Phở bò"
 
 [node name="TimerLabel" type="Label" parent="CenterContainer/RecipePanel/Content/TitleRow" unique_id=1397383715]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4627451, 0.3137255, 0.26666668, 1)
 theme_override_fonts/font = SubResource("TimerFont")
@@ -120,7 +121,7 @@ autowrap_mode = 3
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu nấu"
+text = "Bắt đầu nấu [E]"
 
 [node name="TimingTrack" type="ColorRect" parent="CenterContainer/RecipePanel/Content" unique_id=268444606]
 custom_minimum_size = Vector2(0, 44)

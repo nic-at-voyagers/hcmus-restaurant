@@ -4,7 +4,7 @@ signal cooking_finished(success: bool)
 
 const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
 
-const ROUND_TIME := 5.5
+const ROUND_TIME := 10
 const CLUMP_COUNT := 6
 const REQUIRED_CATCHES := 6
 const COLUMN_COUNT := 3
@@ -13,8 +13,8 @@ const ONION_COLOR := Color("#368457")
 const DIVIDER_COLOR := Color("#c1a282")
 
 var cooking_sound: AudioStreamPlayer
-var fall_time := randf_range(0.55, 0.7)
-var drop_interval := randf_range(0.7, 0.9)
+var fall_time := randf_range(0.5, 0.8)
+var drop_interval := randf_range(0.6, 1)
 var CONTACT_TIME := PREVIEW_TIME + fall_time
 var playing := false
 var elapsed := 0.0
@@ -46,6 +46,8 @@ func _ready() -> void:
 	resized.connect(_fit_panel)
 	board.draw.connect(_draw_board)
 	board.resized.connect(board.queue_redraw)
+	board.hide()
+	score_label.hide()
 	start_button.pressed.connect(start_cooking)
 	%LeftButton.pressed.connect(_move_bowl.bind(-1))
 	%RightButton.pressed.connect(_move_bowl.bind(1))
@@ -56,6 +58,8 @@ func start_cooking() -> void:
 	if not start_button.visible or not is_visible_in_tree():
 		return
 
+	board.show()
+	score_label.show()
 	elapsed = 0.0
 	bowl_column = 1
 	caught = 0
@@ -75,19 +79,30 @@ func start_cooking() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not playing or not is_visible_in_tree() or not event is InputEventKey:
+	if not is_visible_in_tree() or not event is InputEventKey:
 		return
 	if not event.pressed or event.echo:
 		return
 
-	match event.physical_keycode:
-		KEY_LEFT:
-			_move_bowl(-1)
-		KEY_RIGHT:
-			_move_bowl(1)
-		_:
-			return
-	get_viewport().set_input_as_handled()
+	if event.pressed and not event.echo and event.physical_keycode == KEY_E:
+		get_viewport().set_input_as_handled()
+		start_cooking()
+
+	if playing and event.pressed and not event.echo and event.physical_keycode == KEY_LEFT:
+		get_viewport().set_input_as_handled()
+		_move_bowl(-1)
+
+	if playing and event.pressed and not event.echo and event.physical_keycode == KEY_RIGHT:
+		get_viewport().set_input_as_handled()
+		_move_bowl(1)
+
+	if playing and event.pressed and not event.echo and event.physical_keycode == KEY_A:
+		get_viewport().set_input_as_handled()
+		_move_bowl(-1)
+
+	if playing and event.pressed and not event.echo and event.physical_keycode == KEY_D:
+		get_viewport().set_input_as_handled()
+		_move_bowl(1)
 
 
 func _process(delta: float) -> void:
@@ -120,7 +135,7 @@ func _fit_panel() -> void:
 
 func _update_board() -> void:
 	var seconds := "%.1f" % (ROUND_TIME - elapsed)
-	timer_label.text = "%s / 5.5 giây" % seconds.replace(".", ",")
+	timer_label.text = "%s / %d giây" % [seconds.replace(".", ","), ROUND_TIME]
 	score_label.text = "Đã hứng %d/%d" % [caught, CLUMP_COUNT]
 	board.queue_redraw()
 
@@ -159,7 +174,7 @@ func _draw_board() -> void:
 
 func _finish_round() -> void:
 	playing = false
-	var success := caught >= REQUIRED_CATCHES
+	var success := caught >= REQUIRED_CATCHES - 1
 	move_buttons.hide()
 	hint_label.hide()
 	var result := "Thành công!" if success else "Thất bại!"
