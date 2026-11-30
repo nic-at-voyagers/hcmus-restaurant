@@ -60,6 +60,7 @@ func start_cooking() -> void:
 
 	board.show()
 	score_label.show()
+	move_buttons.show()
 	elapsed = 0.0
 	bowl_column = 1
 	caught = 0

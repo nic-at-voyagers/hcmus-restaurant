@@ -26,12 +26,15 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="TimerFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_xv3gf"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_1uuj2"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdfdi"]
 bg_color = Color(1, 0.9647059, 0.8901961, 1)
@@ -46,6 +49,13 @@ corner_radius_bottom_left = 18
 bg_color = Color(0.7372549, 0.46666667, 0.21960784, 1)
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
+
+[sub_resource type="InputEventKey" id="InputEventKey_5itdv"]
+device = -1
+keycode = 69
+
+[sub_resource type="Shortcut" id="Shortcut_yioen"]
+events = [SubResource("InputEventKey_5itdv")]
 
 [node name="IceTeaMinigame" type="Control" unique_id=1337586883]
 layout_mode = 3
@@ -145,7 +155,8 @@ color = Color(0.21176471, 0.5176471, 0.34117648, 0.4)
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu rót"
+shortcut = SubResource("Shortcut_yioen")
+text = "Bắt đầu rót [E]"
 
 [node name="ResultLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=1225940241]
 layout_mode = 2
