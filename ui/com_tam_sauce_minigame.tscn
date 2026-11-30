@@ -26,12 +26,15 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="BoldFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_7f42i"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_jqnch"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="Playfield"]
 content_margin_left = 14.0
@@ -70,6 +73,13 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
+
+[sub_resource type="InputEventKey" id="InputEventKey_jqnch"]
+device = -1
+keycode = 69
+
+[sub_resource type="Shortcut" id="Shortcut_r172s"]
+events = [SubResource("InputEventKey_jqnch")]
 
 [sub_resource type="StyleBoxFlat" id="ButtonNormal"]
 bg_color = Color(0.64705884, 0.17254902, 0.2745098, 1)
@@ -301,7 +311,8 @@ custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu rưới"
+shortcut = SubResource("Shortcut_r172s")
+text = "Bắt đầu rưới [E]"
 
 [node name="ActionButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=2079859336]
 unique_name_in_owner = true

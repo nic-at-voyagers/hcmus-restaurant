@@ -26,12 +26,15 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="BoldFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_nfvtl"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_sdfdi"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="Playfield"]
 bg_color = Color(0.96862745, 0.91764706, 0.8235294, 1)
@@ -200,6 +203,7 @@ text = "Bắt đầu hứng [E]"
 
 [node name="MoveButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content" unique_id=107431417]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 9
 
@@ -236,7 +240,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "Di chuyển tô qua ba cột  -  Hứng ít nhất 3/4 nhúm hành"
+text = "Di chuyển tô qua ba cột  -  Hứng ít nhất 5/6 nhúm hành"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

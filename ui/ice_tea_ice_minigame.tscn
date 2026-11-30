@@ -25,12 +25,15 @@ shadow_offset = Vector2(0, 4)
 
 [sub_resource type="SystemFont" id="SystemFont_fqubt"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_v82oi"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_sdfdi"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="Playfield"]
 content_margin_left = 14.0
@@ -51,6 +54,7 @@ corner_radius_bottom_left = 9
 [sub_resource type="SystemFont" id="BoldFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="Glass"]
 content_margin_left = 8.0
@@ -79,6 +83,13 @@ corner_radius_top_left = 1
 corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
+
+[sub_resource type="InputEventKey" id="InputEventKey_fqubt"]
+device = -1
+keycode = 69
+
+[sub_resource type="Shortcut" id="Shortcut_vo5wx"]
+events = [SubResource("InputEventKey_fqubt")]
 
 [node name="IceTeaIceMinigame" type="Control" unique_id=1139505945]
 layout_mode = 3
@@ -250,7 +261,8 @@ custom_minimum_size = Vector2(0, 57)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu thêm"
+shortcut = SubResource("Shortcut_vo5wx")
+text = "Bắt đầu thêm [E]"
 
 [node name="ActionButtons" type="HBoxContainer" parent="CenterContainer/RecipePanel/Content/Actions" unique_id=223471816]
 unique_name_in_owner = true

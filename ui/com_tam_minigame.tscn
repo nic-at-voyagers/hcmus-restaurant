@@ -26,12 +26,22 @@ shadow_offset = Vector2(0, 4)
 [sub_resource type="SystemFont" id="TimerFont"]
 font_names = PackedStringArray("Georgia")
 font_weight = 700
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_xv3gf"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_1uuj2"]
 font_names = PackedStringArray("Georgia")
+subpixel_positioning = 0
+
+[sub_resource type="InputEventKey" id="InputEventKey_j7aue"]
+device = -1
+keycode = 69
+
+[sub_resource type="Shortcut" id="Shortcut_84jfg"]
+events = [SubResource("InputEventKey_j7aue")]
 
 [node name="ComTamMinigame" type="Control" unique_id=1337586883]
 layout_mode = 3
@@ -121,7 +131,8 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Bắt đầu nướng"
+shortcut = SubResource("Shortcut_84jfg")
+text = "Bắt đầu nướng [E]"
 
 [node name="HintLabel" type="Label" parent="CenterContainer/RecipePanel/Content" unique_id=716560174]
 layout_mode = 2
