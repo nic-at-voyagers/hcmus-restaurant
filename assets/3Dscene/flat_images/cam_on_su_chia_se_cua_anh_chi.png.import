@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfl6q1dkg3d7r"
 path.s3tc="res://.godot/imported/cam_on_su_chia_se_cua_anh_chi.png-b2112200aa08b93dcde5dae0e15845f7.s3tc.ctex"
+path.etc2="res://.godot/imported/cam_on_su_chia_se_cua_anh_chi.png-b2112200aa08b93dcde5dae0e15845f7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/cam_on_su_chia_se_cua_anh_chi.png"
-dest_files=["res://.godot/imported/cam_on_su_chia_se_cua_anh_chi.png-b2112200aa08b93dcde5dae0e15845f7.s3tc.ctex"]
+dest_files=["res://.godot/imported/cam_on_su_chia_se_cua_anh_chi.png-b2112200aa08b93dcde5dae0e15845f7.s3tc.ctex", "res://.godot/imported/cam_on_su_chia_se_cua_anh_chi.png-b2112200aa08b93dcde5dae0e15845f7.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://qgvvsr5p5oxa"
 path.s3tc="res://.godot/imported/cooked_rice_bowl_1.png-9f986c09cd717808a5b6f8c20322e769.s3tc.ctex"
+path.etc2="res://.godot/imported/cooked_rice_bowl_1.png-9f986c09cd717808a5b6f8c20322e769.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/bowl/cooked_rice_bowl_1.png"
-dest_files=["res://.godot/imported/cooked_rice_bowl_1.png-9f986c09cd717808a5b6f8c20322e769.s3tc.ctex"]
+dest_files=["res://.godot/imported/cooked_rice_bowl_1.png-9f986c09cd717808a5b6f8c20322e769.s3tc.ctex", "res://.godot/imported/cooked_rice_bowl_1.png-9f986c09cd717808a5b6f8c20322e769.etc2.ctex"]
 
 [params]
 

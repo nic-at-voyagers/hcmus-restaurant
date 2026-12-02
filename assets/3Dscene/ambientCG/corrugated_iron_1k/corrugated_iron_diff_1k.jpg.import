@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxuxxwj8reej7"
 path.s3tc="res://.godot/imported/corrugated_iron_diff_1k.jpg-36e092147f84479b55d0b21b252c5546.s3tc.ctex"
+path.etc2="res://.godot/imported/corrugated_iron_diff_1k.jpg-36e092147f84479b55d0b21b252c5546.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/corrugated_iron_1k/corrugated_iron_diff_1k.jpg"
-dest_files=["res://.godot/imported/corrugated_iron_diff_1k.jpg-36e092147f84479b55d0b21b252c5546.s3tc.ctex"]
+dest_files=["res://.godot/imported/corrugated_iron_diff_1k.jpg-36e092147f84479b55d0b21b252c5546.s3tc.ctex", "res://.godot/imported/corrugated_iron_diff_1k.jpg-36e092147f84479b55d0b21b252c5546.etc2.ctex"]
 
 [params]
 

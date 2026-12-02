@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://pah4lludqmro"
 path.s3tc="res://.godot/imported/Road007_1K-JPG_Color.jpg-75464fa5815621d920bd74f5d1359570.s3tc.ctex"
+path.etc2="res://.godot/imported/Road007_1K-JPG_Color.jpg-75464fa5815621d920bd74f5d1359570.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Road007_1K-JPG/Road007_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/Road007_1K-JPG_Color.jpg-75464fa5815621d920bd74f5d1359570.s3tc.ctex"]
+dest_files=["res://.godot/imported/Road007_1K-JPG_Color.jpg-75464fa5815621d920bd74f5d1359570.s3tc.ctex", "res://.godot/imported/Road007_1K-JPG_Color.jpg-75464fa5815621d920bd74f5d1359570.etc2.ctex"]
 
 [params]
 

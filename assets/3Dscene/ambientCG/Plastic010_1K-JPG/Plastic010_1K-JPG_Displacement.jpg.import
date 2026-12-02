@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://py61du70sicr"
 path.s3tc="res://.godot/imported/Plastic010_1K-JPG_Displacement.jpg-f7bf5a3ec64d2bcea1d7c2ba72b56adc.s3tc.ctex"
+path.etc2="res://.godot/imported/Plastic010_1K-JPG_Displacement.jpg-f7bf5a3ec64d2bcea1d7c2ba72b56adc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Plastic010_1K-JPG/Plastic010_1K-JPG_Displacement.jpg"
-dest_files=["res://.godot/imported/Plastic010_1K-JPG_Displacement.jpg-f7bf5a3ec64d2bcea1d7c2ba72b56adc.s3tc.ctex"]
+dest_files=["res://.godot/imported/Plastic010_1K-JPG_Displacement.jpg-f7bf5a3ec64d2bcea1d7c2ba72b56adc.s3tc.ctex", "res://.godot/imported/Plastic010_1K-JPG_Displacement.jpg-f7bf5a3ec64d2bcea1d7c2ba72b56adc.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf1423d1c4qxq"
 path.s3tc="res://.godot/imported/low_poly_clock_0.png-a1d5e852422cc521a76dc4404838d94e.s3tc.ctex"
+path.etc2="res://.godot/imported/low_poly_clock_0.png-a1d5e852422cc521a76dc4404838d94e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/red_clock/low_poly_clock_0.png"
-dest_files=["res://.godot/imported/low_poly_clock_0.png-a1d5e852422cc521a76dc4404838d94e.s3tc.ctex"]
+dest_files=["res://.godot/imported/low_poly_clock_0.png-a1d5e852422cc521a76dc4404838d94e.s3tc.ctex", "res://.godot/imported/low_poly_clock_0.png-a1d5e852422cc521a76dc4404838d94e.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d23rdnj8a825u"
 path.s3tc="res://.godot/imported/Concrete034_1K-JPG_Displacement.jpg-5c7fe62c33d78bbd38393e9bf574c19f.s3tc.ctex"
+path.etc2="res://.godot/imported/Concrete034_1K-JPG_Displacement.jpg-5c7fe62c33d78bbd38393e9bf574c19f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Concrete034_1K-JPG/Concrete034_1K-JPG_Displacement.jpg"
-dest_files=["res://.godot/imported/Concrete034_1K-JPG_Displacement.jpg-5c7fe62c33d78bbd38393e9bf574c19f.s3tc.ctex"]
+dest_files=["res://.godot/imported/Concrete034_1K-JPG_Displacement.jpg-5c7fe62c33d78bbd38393e9bf574c19f.s3tc.ctex", "res://.godot/imported/Concrete034_1K-JPG_Displacement.jpg-5c7fe62c33d78bbd38393e9bf574c19f.etc2.ctex"]
 
 [params]
 
