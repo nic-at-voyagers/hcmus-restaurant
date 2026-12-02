@@ -22,10 +22,16 @@ func complete_order(
 	if completed_orders.has(order_id):
 		return
 
-	completed_orders[order_id] = true
-
-	var points: int = OrderScore.calculate(
+	complete_order_with_points(order_id, OrderScore.calculate(
 		time_left,
 		correct_order
-	)
+	))
+
+# Hoàn tất order với số điểm cố định cho sẵn (dùng cho order của khách sự kiện).
+# Mỗi order_id chỉ được tính một lần, giống complete_order.
+func complete_order_with_points(order_id: String, points: int) -> void:
+	if completed_orders.has(order_id):
+		return
+
+	completed_orders[order_id] = true
 	add_score(points)

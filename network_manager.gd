@@ -129,6 +129,7 @@ func start_game():
 
 		# [MỚI] Chỉ server bật spawn khách, và chỉ sau khi bấm Bắt đầu
 		$Kitchen/KhachSpawner.bat_dau()
+		$RandomEvents.bat_dau()
 
 @rpc("authority", "call_local", "reliable")
 func teleport_to_kitchen(target_position: Vector3):
@@ -146,6 +147,7 @@ func teleport_to_kitchen(target_position: Vector3):
 
 func leave_game():
 	dang_trong_van = false
+	$RandomEvents.dung()
 	# [MỚI - mục 2] Tắt đồng hồ, ẩn HUD/OrderBoard/menu, reset điểm trên máy này
 	$GameManager.dung_van()
 

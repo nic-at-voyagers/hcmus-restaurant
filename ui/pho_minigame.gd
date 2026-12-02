@@ -34,7 +34,7 @@ func _ready() -> void:
 
 
 func start_cooking() -> void:
-	if playing:
+	if playing or not cook_button.visible:
 		return
 
 	elapsed = 0.0

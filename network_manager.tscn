@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dsxlykr7xpcs3" path="res://ui/order_board.tscn" id="7_qm5xi"]
 [ext_resource type="PackedScene" uid="uid://dbc813ycthe6j" path="res://ui/pause_menu.tscn" id="8_4x0tm"]
 [ext_resource type="PackedScene" uid="uid://bo2aa1y6d4p2o" path="res://ui/finish_game.tscn" id="9_a6w0r"]
+[ext_resource type="Script" uid="uid://gklcjod06guv" path="res://ui/random_events/random_event_manager.gd" id="11_4x0tm"]
 
 [node name="NetworkManager" type="Node" unique_id=1179915413]
 script = ExtResource("1_v3k62")
@@ -43,3 +44,8 @@ layer = 5
 [node name="PauseMenu" parent="Overlay" unique_id=478996655 instance=ExtResource("8_4x0tm")]
 
 [node name="FinishGame" parent="Overlay" unique_id=1388568121 instance=ExtResource("9_a6w0r")]
+
+[node name="RandomEvents" type="Node" parent="." unique_id=1432337342]
+script = ExtResource("11_4x0tm")
+lan_dau_toi_thieu = 5.0
+lan_dau_toi_da = 8.0

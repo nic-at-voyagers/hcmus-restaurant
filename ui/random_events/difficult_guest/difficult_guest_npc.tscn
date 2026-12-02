@@ -1,0 +1,126 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://ui/random_events/random_event_npc.gd" id="1_npc"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ao"]
+albedo_color = Color(0.6, 0.16, 0.16, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_than"]
+material = SubResource("Mat_ao")
+radius = 0.3
+height = 1.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_da"]
+albedo_color = Color(0.9, 0.72, 0.58, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_dau"]
+material = SubResource("Mat_da")
+radius = 0.22
+height = 0.44
+
+[sub_resource type="BoxMesh" id="Mesh_mui"]
+material = SubResource("Mat_da")
+size = Vector3(0.06, 0.07, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_toc"]
+albedo_color = Color(0.2, 0.16, 0.14, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_toc"]
+material = SubResource("Mat_toc")
+radius = 0.235
+height = 0.235
+is_hemisphere = true
+
+[sub_resource type="CapsuleShape3D" id="Shape_va_cham"]
+radius = 0.35
+height = 1.85
+
+[node name="DifficultGuestNpc" type="Node3D"]
+script = ExtResource("1_npc")
+event_id = &"difficult_guest"
+ten_hien_thi = "Khách khó tính"
+hau_qua_khi_tiep_tuc = true
+don_hang_theo_lua_chon = {
+"a": {
+"diem": 100,
+"tra_da": false
+},
+"b": {
+"diem": 150,
+"tra_da": true
+}
+}
+lua_chon_roi_di_ngay = Array[String](["c"])
+loi_noi_theo_lua_chon = {
+"a": "Ok. Thế thì cho tôi 1 {mon}.",
+"b": "Lời xin lỗi được chấp nhận. Thế thì cho tôi 1 {mon}.",
+"c": "Phục vụ kiểu gì thế, tôi chả thèm ăn quán này nữa!"
+}
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Than" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_than")
+
+[node name="Dau" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+mesh = SubResource("Mesh_dau")
+
+[node name="Toc" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.01)
+mesh = SubResource("Mesh_toc")
+
+[node name="Mui" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.22)
+mesh = SubResource("Mesh_mui")
+
+[node name="Hitbox" type="StaticBody3D" parent="."]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("Shape_va_cham")
+
+[node name="HeadPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+pixel_size = 0.004
+billboard = 1
+modulate = Color(1, 0.96, 0.88, 1)
+outline_modulate = Color(0.19, 0.15, 0.14, 1)
+text = "Khách khó tính"
+font_size = 44
+outline_size = 14
+
+[node name="Marker" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0)
+pixel_size = 0.004
+billboard = 1
+modulate = Color(1, 0.8, 0.1, 1)
+outline_modulate = Color(0.19, 0.15, 0.14, 1)
+text = "!"
+font_size = 110
+outline_size = 22
+
+[node name="BongBong" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.19, 0.15, 0.14, 1)
+text = "..."
+font_size = 40
+outline_size = 14
+autowrap_mode = 3
+width = 520.0
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.5
+target_desired_distance = 0.6
+radius = 0.25

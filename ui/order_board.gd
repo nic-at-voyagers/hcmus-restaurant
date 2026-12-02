@@ -1,10 +1,17 @@
 extends Control
 
 const ORDER_CARD_SCENE := preload("res://ui/order_card.tscn")
+const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
+const DIEM_TU_CHOI := -20  # điểm bị trừ khi từ chối đơn
+
+# Chỉ phát trên SERVER khi một đơn bị từ chối (KhachSpawner nghe để cho khách bỏ đi)
+signal order_bi_tu_choi(id: int)
 
 @export var dung_du_lieu_mau: bool = false
 
 # Mỗi order: {"id","dish","seconds","accepted","countdown"}
+# Tuỳ chọn "co_the_tu_choi": false -> thẻ không có nút Từ chối (order của khách sự kiện)
+# Tuỳ chọn "nhan": chữ hiện thay cho "#số" (ví dụ "Obama"), "uu_tien": true -> thẻ nằm đầu danh sách
 var orders: Dictionary = {}
 var cards: Dictionary = {}
 var next_order_number: int = 1
@@ -30,8 +37,9 @@ func server_them_order(order: Dictionary) -> void:
 			return
 
 		order["accepted"] = true
-		order["order_number"] = next_order_number
-		next_order_number += 1
+		if not order.has("nhan"):  # thẻ có nhãn tên không lấy số thứ tự
+			order["order_number"] = next_order_number
+			next_order_number += 1
 		dong_bo_them_order.rpc(order)
 
 
@@ -64,13 +72,25 @@ func dong_bo_nhan_order(id: int) -> void:
 func yeu_cau_tu_choi_order(id: int) -> void:
 	if multiplayer.is_server() and orders.has(id):
 		var order: Dictionary = orders[id]
+		if not _co_the_tu_choi(order):
+			return
 		var elapsed: int = order["initial_seconds"] - order["seconds"]
-		if elapsed < 5 and order["seconds"] > 0:
-			var score_id := str(id)
-			if not GameScore.completed_orders.has(score_id):
-				GameScore.completed_orders[score_id] = true
-				GameScore.add_score(-20)
+		if elapsed < 10 and order["seconds"] > 0:
+			order_bi_tu_choi.emit(id)      # KhachSpawner -> khách của đơn này đứng dậy bỏ đi
+			_ghi_diem_tu_choi.rpc(id)      # trừ điểm trên MỌI máy để HUD khớp nhau
 			server_xoa_order(id)
+
+
+# Server -> mọi máy: trừ điểm từ chối đơn. Đánh dấu id là đã xong để nếu sau đó vẫn có
+# người giao món cho khách này thì GameScore.complete_order bỏ qua (không cộng điểm nữa).
+@rpc("authority", "call_local", "reliable")
+func _ghi_diem_tu_choi(id: int) -> void:
+	var score_id := str(id)
+	if GameScore.completed_orders.has(score_id):
+		return
+	GameScore.completed_orders[score_id] = true
+	GameScore.add_score(DIEM_TU_CHOI)
+	GameplaySfx.play_score_change(self, DIEM_TU_CHOI)
 
 
 # ---------------- Xử lý thẻ (local) ----------------
@@ -84,6 +104,8 @@ func _them_the(order: Dictionary) -> void:
 	orders[id]["initial_seconds"] = order["seconds"]
 	var card := ORDER_CARD_SCENE.instantiate()
 	order_list.add_child(card)
+	if order.get("uu_tien", false):
+		order_list.move_child(card, 0)
 	cards[id] = card
 
 	var deny_button: Button = card.get_node("Content/AcceptButton")
@@ -149,7 +171,10 @@ func _update_card(id: int) -> void:
 	@warning_ignore("integer_division")
 	var minutes: int = seconds_left / 60
 
-	dish_label.text = "#%d - %s" % [order["order_number"], order["dish"]]
+	if order.has("nhan"):
+		dish_label.text = "%s - %s" % [order["nhan"], order["dish"]]
+	else:
+		dish_label.text = "#%d - %s" % [order["order_number"], order["dish"]]
 	wait_label.text = "Còn %02d:%02d" % [minutes, seconds_left % 60]
 
 	if seconds_left == 0:
@@ -158,8 +183,13 @@ func _update_card(id: int) -> void:
 		status_label.text = "Đang chuẩn bị"
 
 	var elapsed: int = order["initial_seconds"] - seconds_left
-	deny_button.visible = elapsed < 5 and seconds_left > 0
+	deny_button.visible = _co_the_tu_choi(order) and elapsed < 10 and seconds_left > 0
 	deny_button.disabled = not deny_button.visible
+
+
+# Order không ghi gì thì vẫn từ chối được như cũ
+func _co_the_tu_choi(order: Dictionary) -> bool:
+	return bool(order.get("co_the_tu_choi", true))
 	
 func _cap_nhat_shortcut() -> void:
 	var keys = [
@@ -178,6 +208,10 @@ func _cap_nhat_shortcut() -> void:
 		deny_button.focus_mode = Control.FOCUS_NONE
 
 		deny_button.shortcut = null
+
+		# Thẻ không từ chối được thì không chiếm phím số, phím được đánh cho các thẻ còn lại
+		if not _co_the_tu_choi(orders.get(id, {})):
+			continue
 
 		if index < keys.size():
 			var key_event := InputEventKey.new()
