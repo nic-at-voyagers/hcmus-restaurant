@@ -1,105 +1,110 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://bdvphlx0524f8"]
 
-[ext_resource type="Script" path="res://ui/random_events/random_event_screen.gd" id="1"]
-[ext_resource type="Theme" path="res://ui/new_theme.tres" id="2"]
+[ext_resource type="Script" uid="uid://b8m384n5s8x5r" path="res://ui/random_events/random_event_screen.gd" id="1"]
+[ext_resource type="Theme" uid="uid://bbrg3pv8castj" path="res://ui/new_theme.tres" id="2"]
 [ext_resource type="StyleBox" path="res://ui/cream_panel.tres" id="3"]
-
 [ext_resource type="SystemFont" path="res://ui/random_events/georgia_body.tres" id="4_georgia"]
 
 [sub_resource type="StyleBoxFlat" id="Card"]
 bg_color = Color(1, 0.945, 0.847, 1)
-border_color = Color(0.541, 0.333, 0.282, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+border_color = Color(0.541, 0.333, 0.282, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
-corner_radius_bottom_left = 12
 corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
-[node name="RandomEventPopup" type="Control"]
+[node name="RandomEventPopup" type="Control" unique_id=1113424880]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("2")
 script = ExtResource("1")
 is_result = true
-score_change = -200
+score_change = -100
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=315419698]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1929522507]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Center"]
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1437211633]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3")
 
-[node name="Scroll" type="ScrollContainer" parent="Center/Panel"]
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel" unique_id=1541255555]
+custom_minimum_size = Vector2(740, 416)
 layout_mode = 2
-custom_minimum_size = Vector2(740, 524)
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Content" type="VBoxContainer" parent="Center/Panel/Scroll"]
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Scroll" unique_id=489263584]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Center/Panel/Scroll/Content"]
+[node name="Title" type="Label" parent="Center/Panel/Scroll/Content" unique_id=668756648]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.659, 0.18, 0.271, 1)
 theme_override_font_sizes/font_size = 46
 text = "SỰ KIỆN BẤT NGỜ"
-autowrap_mode = 3
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="EventName" type="Label" parent="Center/Panel/Scroll/Content"]
+[node name="EventName" type="Label" parent="Center/Panel/Scroll/Content" unique_id=1634956648]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.161, 0.153, 0.169, 1)
 theme_override_font_sizes/font_size = 40
 text = "Reviewer Tít Tót"
-autowrap_mode = 3
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Results" type="VBoxContainer" parent="Center/Panel/Scroll/Content"]
+[node name="Results" type="VBoxContainer" parent="Center/Panel/Scroll/Content" unique_id=1953788331]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Reaction" type="PanelContainer" parent="Center/Panel/Scroll/Content/Results"]
+[node name="Reaction" type="PanelContainer" parent="Center/Panel/Scroll/Content/Results" unique_id=1981023597]
 layout_mode = 2
 theme_override_styles/panel = SubResource("Card")
 
-[node name="Margin" type="MarginContainer" parent="Center/Panel/Scroll/Content/Results/Reaction"]
+[node name="Margin" type="MarginContainer" parent="Center/Panel/Scroll/Content/Results/Reaction" unique_id=1695522568]
 layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 14
 
-[node name="Text" type="VBoxContainer" parent="Center/Panel/Scroll/Content/Results/Reaction/Margin"]
+[node name="Text" type="VBoxContainer" parent="Center/Panel/Scroll/Content/Results/Reaction/Margin" unique_id=116847584]
 layout_mode = 2
 
-[node name="Heading" type="Label" parent="Center/Panel/Scroll/Content/Results/Reaction/Margin/Text"]
+[node name="Heading" type="Label" parent="Center/Panel/Scroll/Content/Results/Reaction/Margin/Text" unique_id=1190371580]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.541, 0.333, 0.282, 1)
 theme_override_font_sizes/font_size = 24
 text = "Phản ứng của khách"
 autowrap_mode = 3
 
-[node name="Body" type="Label" parent="Center/Panel/Scroll/Content/Results/Reaction/Margin/Text"]
+[node name="Body" type="Label" parent="Center/Panel/Scroll/Content/Results/Reaction/Margin/Text" unique_id=2030628769]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.161, 0.153, 0.169, 1)
 theme_override_fonts/font = ExtResource("4_georgia")
@@ -107,46 +112,17 @@ theme_override_font_sizes/font_size = 24
 text = "Reviewer nổi giận vì không được ăn miễn phí và quay clip “bóc phốt” quán có thái độ lồi lõm."
 autowrap_mode = 3
 
-[node name="Consequence" type="PanelContainer" parent="Center/Panel/Scroll/Content/Results"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("Card")
-
-[node name="Margin" type="MarginContainer" parent="Center/Panel/Scroll/Content/Results/Consequence"]
-layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 14
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 14
-
-[node name="Text" type="VBoxContainer" parent="Center/Panel/Scroll/Content/Results/Consequence/Margin"]
-layout_mode = 2
-
-[node name="Heading" type="Label" parent="Center/Panel/Scroll/Content/Results/Consequence/Margin/Text"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.541, 0.333, 0.282, 1)
-theme_override_font_sizes/font_size = 24
-text = "Kết quả"
-autowrap_mode = 3
-
-[node name="Body" type="Label" parent="Center/Panel/Scroll/Content/Results/Consequence/Margin/Text"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.161, 0.153, 0.169, 1)
-theme_override_fonts/font = ExtResource("4_georgia")
-theme_override_font_sizes/font_size = 24
-text = "Lời giải thích về việc bán đúng giá không thuyết phục được khách. Clip làm xấu hình ảnh nhà hàng."
-autowrap_mode = 3
-
-[node name="Score" type="Label" parent="Center/Panel/Scroll/Content/Results"]
+[node name="Score" type="Label" parent="Center/Panel/Scroll/Content/Results" unique_id=1855512753]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.659, 0.18, 0.271, 1)
 theme_override_font_sizes/font_size = 44
-text = "-200 ĐIỂM"
-autowrap_mode = 3
+text = "-100 ĐIỂM"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Continue" type="Button" parent="Center/Panel/Scroll/Content/Results"]
-layout_mode = 2
+[node name="Continue" type="Button" parent="Center/Panel/Scroll/Content/Results" unique_id=157986133]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 theme_override_constants/icon_max_width = 1
 theme_override_font_sizes/font_size = 24
 text = "TIẾP TỤC"

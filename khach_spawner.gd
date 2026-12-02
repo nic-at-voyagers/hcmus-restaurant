@@ -16,8 +16,8 @@ const META_DANG_DUNG := "dang_dung"  # phải trùng với khach_npc.gd
 @export var npc_container: Node3D                    # node chứa khách, là Spawn Path của MultiplayerSpawner
 @export var order_board: Node                        # node OrderBoard (có server_them_order / server_xoa_order)
 
-@export var khoang_dau: float = 30               # giây giữa 2 khách lúc mới vào game
-@export var khoang_cuoi: float = 10.0                # giây giữa 2 khách sau khi đã giảm hết
+@export var khoang_dau: float = 45.0                 # giây giữa 2 khách lúc mới vào game
+@export var khoang_cuoi: float = 20.0                # giây giữa 2 khách sau khi đã giảm hết
 # Bật để tự spawn ngay khi chạy scene (dùng khi test bằng Run Current Scene). TẮT khi chơi thật,
 # lúc đó start_game() của script network sẽ gọi bat_dau()
 @export var tu_bat_dau: bool = false
@@ -39,6 +39,7 @@ func bat_dau() -> void:
 	if not multiplayer.is_server():
 		return
 	dung(true)
+	_noi_tin_hieu_order_board()
 	dang_chay = true
 	thoi_gian_da_troi = 0.0
 	_so_khach = 0
@@ -100,7 +101,8 @@ func _spawn_khach() -> void:
 
 	npc.da_goi_mon.connect(_on_khach_goi_mon)
 	npc.da_nhan_mon.connect(_on_khach_nhan_mon)
-	npc.het_han_order.connect(_on_khach_het_han_order)
+	if npc.has_signal("het_han_order"):
+		npc.connect("het_han_order", _on_het_han_order)
 
 
 # Khách gọi món -> thêm thẻ lên order board ở mọi máy
@@ -113,7 +115,27 @@ func _on_khach_goi_mon(_npc: Node, order: Dictionary) -> void:
 func _on_khach_nhan_mon(npc: Node, _dung_mon: bool) -> void:
 	if is_instance_valid(order_board):
 		order_board.server_xoa_order(npc.order_id)
-		
-func _on_khach_het_han_order(id: int) -> void:
+
+
+# Khách chờ quá lâu (hết giờ) -> xoá thẻ khỏi order board. Điểm -50 do khach_npc.gd tự trừ.
+func _on_het_han_order(id: int) -> void:
 	if is_instance_valid(order_board):
 		order_board.server_xoa_order(id)
+
+
+# Nghe OrderBoard: đơn bị từ chối -> khách của đơn đó bỏ đi.
+# Nối trong bat_dau() vì order_board được GameManager gán lúc chạy (sau _ready của spawner).
+func _noi_tin_hieu_order_board() -> void:
+	if not is_instance_valid(order_board) or not order_board.has_signal("order_bi_tu_choi"):
+		return
+	if not order_board.is_connected("order_bi_tu_choi", _on_order_bi_tu_choi):
+		order_board.connect("order_bi_tu_choi", _on_order_bi_tu_choi)
+
+
+func _on_order_bi_tu_choi(id: int) -> void:
+	if not is_instance_valid(npc_container):
+		return
+	for khach in npc_container.get_children():
+		if khach.get("order_id") == id and khach.has_method("server_bi_tu_choi"):
+			khach.server_bi_tu_choi()
+			return

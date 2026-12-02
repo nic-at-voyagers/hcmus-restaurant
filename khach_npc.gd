@@ -22,8 +22,8 @@ const NHOM_GHE := "ghe_ngoi"        # Marker3D ghế (ghe.gd) tự vào group n�
 const META_DANG_DUNG := "dang_dung" # meta đánh dấu ghế đã có người
 
 @export var thoi_gian_xem_menu: float = 2.0   # ngồi xuống bao lâu thì gọi món
-@export var thoi_gian_cho_mon: int = 45       # giây, dùng cho đồng hồ trên order board và để tính điểm
-@export_range(0.0, 1.0, 0.05) var ti_le_goi_tra_da: float = 0.5   # xác suất khách gọi thêm trà đá
+@export var thoi_gian_cho_mon: int = 60       # giây, dùng cho đồng hồ trên order board và để tính điểm
+@export_range(0.0, 1.0, 0.05) var ti_le_goi_tra_da: float = 0.35   # xác suất khách gọi thêm trà đá
 @export var thoi_gian_them_tra_da: int = 15   # giây cộng thêm khi khách gọi 2 món
 @export var in_debug: bool = false            # bật để in thông tin chẩn đoán vào Output
 # Layer vật lý của vùng tương tác (RayCast của người chơi nhìn trúng). Phải trùng với lop_tuong_tac trong player.gd
@@ -494,6 +494,18 @@ func _hoan_tat_order(dung: bool) -> void:
 		_hien_bong_bong.rpc("Ngon quá, cảm ơn! 😋", false)
 	else:
 		_hien_bong_bong.rpc("Tôi đâu có gọi món này!", false)
+	_roi_di()
+
+
+# Server: nhân viên từ chối đơn của khách trên OrderBoard -> khách bực mình bỏ đi.
+# Điểm (-20) do OrderBoard trừ trên mọi máy; ở đây chỉ dừng chờ món và cho khách rời ghế.
+# KhachSpawner gọi hàm này khi nhận signal order_bi_tu_choi(id) với id == order_id.
+func server_bi_tu_choi() -> void:
+	if not multiplayer.is_server() or trang_thai != TrangThai.DOI_MON:
+		return
+	mon_con_thieu.clear()
+	_dong_bo_mon_cho.rpc([])  # mọi máy: khách không nhận món nữa
+	_hien_bong_bong.rpc("Không làm thì thôi, tôi đi quán khác!", false)
 	_roi_di()
 
 

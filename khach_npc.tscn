@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dy4tai3ndlihv"]
 
 [ext_resource type="Script" uid="uid://c8qbsevoopcgc" path="res://khach_npc.gd" id="1_yaiv2"]
-[ext_resource type="PackedScene" uid="uid://ca3x63anjcl02" path="res://khach_npc_model.glb" id="2_hejyb"]
+[ext_resource type="PackedScene" uid="uid://osb3pdxywstr" path="res://player_model.glb" id="2_hejyb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_14cdr"]
 radius = 0.3
@@ -33,12 +33,4 @@ no_depth_test = true
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=601523962]
 replication_config = SubResource("SceneReplicationConfig_36qlw")
 
-[node name="Character" parent="." unique_id=770266435 instance=ExtResource("2_hejyb")]
-
-[node name="Skeleton3D" parent="Character" index="0" unique_id=923282830]
-bones/5/rotation = Quaternion(0, 0, -0.13052619, 0.9914449)
-bones/6/rotation = Quaternion(0.06975647, 0, 0, 0.9975641)
-bones/8/rotation = Quaternion(0, 0, 0.13052619, 0.9914449)
-bones/9/rotation = Quaternion(0.06975647, 0, 0, 0.9975641)
-
-[editable path="Character"]
+[node name="Character" parent="." unique_id=362908972 instance=ExtResource("2_hejyb")]

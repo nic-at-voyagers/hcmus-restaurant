@@ -791,13 +791,13 @@ _surfaces = [{
 points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pp1to"]
-size = Vector3(1.2822168, 1.682, 2.535)
+size = Vector3(1.537, 1.827, 3.075)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wn4hl"]
-size = Vector3(0.78356934, 1, 0.65771484)
+size = Vector3(1, 1, 1.1740038)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b0jfs"]
-size = Vector3(1, 1.1378174, 0.80859375)
+size = Vector3(1, 1, 1.4114649)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c2yhn"]
 resource_name = "Material.003"
@@ -1268,13 +1268,13 @@ heightmap_texture = ExtResource("35_s6l75")
 uv1_scale = Vector3(1, 2.1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_htemk"]
-size = Vector3(0.195, 0.22081542, 0.24724121)
+size = Vector3(0.29784912, 0.37221777, 0.477)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_14cdr"]
-size = Vector3(0.53, 0.185, 0.07457276)
+size = Vector3(0.62290525, 0.21254393, 0.19378906)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q4lci"]
-size = Vector3(0.5, 0.15878907, 0.071015626)
+size = Vector3(0.5995703, 0.224, 0.186)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uaw07"]
 albedo_texture = ExtResource("88_h5nn5")
@@ -1839,13 +1839,13 @@ shadow_mesh = SubResource("ArrayMesh_vsg0d")
 size = Vector3(27.276123, 8.409729, 32.882935)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pj0hq"]
-size = Vector3(0.9084375, 0.15500244, 0.45966798)
+size = Vector3(1, 0.4161328, 0.45926026)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ugcl7"]
-size = Vector3(1.0817627, 0.15681152, 0.38593262)
+size = Vector3(1.0180664, 0.36902735, 0.406)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0kyq7"]
-size = Vector3(0.24, 0.935, 1.085)
+size = Vector3(0.3498828, 0.935, 1.2448754)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4i515"]
 albedo_texture = ExtResource("35_bw322")
@@ -2790,7 +2790,7 @@ ten_buoc = "Rót trà"
 minigame = ExtResource("51_4sw2x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ice_tea_area/BepTraDa/BuocRotTra" unique_id=1111162971]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0355024, 1.4718093, -6.330269)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0355024, 1.4718093, -5.9860415)
 shape = SubResource("BoxShape3D_wn4hl")
 
 [node name="BuocKhuay" type="Area3D" parent="Ice_tea_area/BepTraDa" unique_id=21056181]
@@ -2800,7 +2800,7 @@ ten_buoc = "Khuấy"
 minigame = ExtResource("52_ouhu3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ice_tea_area/BepTraDa/BuocKhuay" unique_id=107818002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.178274, 1.4267228, -6.2510824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.178274, 1.4267228, -6.2228622)
 shape = SubResource("BoxShape3D_b0jfs")
 
 [node name="Pho_area" type="Node3D" parent="." unique_id=1060917630]
@@ -3109,7 +3109,7 @@ ten_buoc = "Nấu phở"
 minigame = ExtResource("82_aqplf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pho_area/BepPho/BuocCanhLua" unique_id=1880939472]
-transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, -0.13174161, -0.082028866, -0.058550566)
+transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, -0.13137421, -0.078537226, -0.058550566)
 shape = SubResource("BoxShape3D_htemk")
 
 [node name="BuocHungHanh" type="Area3D" parent="Pho_area/BepPho" unique_id=1430031635]
@@ -3119,7 +3119,7 @@ ten_buoc = "Bỏ hành"
 minigame = ExtResource("83_hpbo5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pho_area/BepPho/BuocHungHanh" unique_id=1291624615]
-transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, 0.59745955, -0.07991207, -0.1383581)
+transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, 0.5812366, -0.0786401, -0.1752526)
 shape = SubResource("BoxShape3D_14cdr")
 
 [node name="BuocTopping" type="Area3D" parent="Pho_area/BepPho" unique_id=1660587029]
@@ -3129,7 +3129,7 @@ ten_buoc = "Thêm topping"
 minigame = ExtResource("84_skucq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pho_area/BepPho/BuocTopping" unique_id=581631408]
-transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, 0.58103895, -0.0895493, -0.03879723)
+transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, 0.59444374, -0.0895493, 0.020436317)
 shape = SubResource("BoxShape3D_q4lci")
 
 [node name="pho_banner" type="MeshInstance3D" parent="Pho_area" unique_id=932900405]
@@ -3668,7 +3668,7 @@ ten_buoc = "Quạt than"
 minigame = ExtResource("121_6ydg3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Com_tam_area/BepComTam/BuocQuatThan" unique_id=131527121]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.3560922, -0.0789403, 2.2496667)
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.3560922, -0.1744588, 2.287024)
 shape = SubResource("BoxShape3D_pj0hq")
 
 [node name="BuocNuongSuon" type="Area3D" parent="Com_tam_area/BepComTam" unique_id=1643526302]
@@ -3678,7 +3678,7 @@ ten_buoc = "Nướng sườn"
 minigame = ExtResource("122_srtmq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Com_tam_area/BepComTam/BuocNuongSuon" unique_id=212783246]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.41670585, 0.08842701, 2.2681036)
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.3623941, 0.23034579, 2.2681057)
 shape = SubResource("BoxShape3D_ugcl7")
 
 [node name="BuocNuocMam" type="Area3D" parent="Com_tam_area/BepComTam" unique_id=1218083714]
@@ -3688,7 +3688,7 @@ ten_buoc = "Lấy đồ ăn"
 minigame = ExtResource("123_wr3x3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Com_tam_area/BepComTam/BuocNuocMam" unique_id=1223653100]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.77081895, 0, 1.4418173)
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.7882602, 0, 1.4041121)
 shape = SubResource("BoxShape3D_0kyq7")
 
 [node name="Wooden_box7" type="MeshInstance3D" parent="." unique_id=565015966]
@@ -3974,6 +3974,30 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 1.08
 [node name="Ghe13" parent="CacGhe" unique_id=1840575501 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.6276913, 0, 4.0685077)
 
+[node name="Ghe21" parent="CacGhe" unique_id=528207244 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.6276913, 0, 2.0281827)
+
+[node name="Ghe22" parent="CacGhe" unique_id=1769854804 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.6276913, 0, 0.81653833)
+
+[node name="Ghe23" parent="CacGhe" unique_id=381478405 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.663469, 0, 0.81653833)
+
+[node name="Ghe25" parent="CacGhe" unique_id=1095433077 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.663469, 0, -1.2080252)
+
+[node name="Ghe26" parent="CacGhe" unique_id=1050617957 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.663469, 0, -2.4194794)
+
+[node name="Ghe27" parent="CacGhe" unique_id=498280872 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.621466, 0, -2.4194794)
+
+[node name="Ghe28" parent="CacGhe" unique_id=1310684749 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.621466, 0, -1.201728)
+
+[node name="Ghe24" parent="CacGhe" unique_id=1842492003 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.663469, 0, 2.0099626)
+
 [node name="Ghe14" parent="CacGhe" unique_id=1632260007 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.6276913, 0, 5.269513)
 
@@ -4003,6 +4027,30 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.05
 
 [node name="Ghe17" parent="CacGhe" unique_id=1743012774 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6601624, 0, 4.061469)
+
+[node name="Ghe29" parent="CacGhe" unique_id=1348440874 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6601624, 0, 2.0299146)
+
+[node name="Ghe30" parent="CacGhe" unique_id=1225838323 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6601624, 0, 0.8182703)
+
+[node name="Ghe31" parent="CacGhe" unique_id=212537403 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.70505, 0, 0.8182703)
+
+[node name="Ghe32" parent="CacGhe" unique_id=272506994 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.70505, 0, 2.0299149)
+
+[node name="Ghe33" parent="CacGhe" unique_id=504983353 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.70505, 0, -1.2106895)
+
+[node name="Ghe34" parent="CacGhe" unique_id=2110527616 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.70505, 0, -2.431444)
+
+[node name="Ghe35" parent="CacGhe" unique_id=1790629881 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.651052, 0, -2.431444)
+
+[node name="Ghe36" parent="CacGhe" unique_id=969606553 instance=ExtResource("132_1wq3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.651052, 0, -1.2015793)
 
 [node name="Ghe18" parent="CacGhe" unique_id=1880456553 instance=ExtResource("132_1wq3k")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6601624, 0, 5.2721615)

@@ -45,6 +45,8 @@ func bat_dau_van() -> void:
 	if not multiplayer.is_server():
 		return
 	_xoa_het_order()
+	order_board.next_order_number = 1
+	get_tree().call_group("tram_nau", "server_reset")
 	giay_con_lai = thoi_gian_van
 	_dem_giay = 0.0
 	_bat_dau_van_moi_may.rpc(thoi_gian_van)

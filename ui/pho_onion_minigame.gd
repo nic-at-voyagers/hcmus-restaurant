@@ -175,7 +175,7 @@ func _draw_board() -> void:
 
 func _finish_round() -> void:
 	playing = false
-	var success := caught >= REQUIRED_CATCHES - 1
+	var success := caught >= REQUIRED_CATCHES - 2
 	move_buttons.hide()
 	hint_label.hide()
 	var result := "Thành công!" if success else "Thất bại!"
