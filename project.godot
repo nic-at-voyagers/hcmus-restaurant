@@ -16,8 +16,8 @@ run/main_scene="uid://cf0li083l60at"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=1000
 boot_splash/stretch_mode=0
-boot_splash/image="uid://ba066ltlqn7w2"
-config/icon="res://addons/cogito/COGITO_icon.png"
+boot_splash/image="uid://b5tgvmcj83p7w"
+config/icon="uid://oqh8n6vuajmv"
 
 [autoload]
 
