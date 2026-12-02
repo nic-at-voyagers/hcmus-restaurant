@@ -7,3 +7,7 @@
 
 Để xem format của code hãy vào [HACKING.md](./HACKING.md)
 <img width="1390" height="782" alt="hcmus_restaurant_screenshot" src="https://github.com/user-attachments/assets/3a005176-622a-424b-9779-0bb2c0d61122" />
+<img width="1396" height="783" alt="hcmus_restaurant_screenshot2" src="https://github.com/user-attachments/assets/0ad1412c-f432-43f6-8575-4683dfd21f12" />
+<img width="1396" height="783" alt="hcmus_restaurant_screenshot3" src="https://github.com/user-attachments/assets/a4d45af5-0d91-4c93-ab64-338faa82a1f5" />
+
+
