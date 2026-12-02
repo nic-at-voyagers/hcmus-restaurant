@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3 uid="uid://bnqikxvww7jam"]
 
-[ext_resource type="Script" path="res://ui/random_events/random_event_npc.gd" id="1_npc"]
+[ext_resource type="Script" uid="uid://d3bh5h3sqhy86" path="res://ui/random_events/random_event_npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" uid="uid://jutspyxaow1x" path="res://assets/3Dscene/flat_images/gordon_ramsay.png" id="2_gqed4"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_ao"]
 albedo_color = Color(0.3, 0.36, 0.27, 1)
@@ -18,10 +19,6 @@ material = SubResource("Mat_da")
 radius = 0.22
 height = 0.44
 
-[sub_resource type="BoxMesh" id="Mesh_mui"]
-material = SubResource("Mat_da")
-size = Vector3(0.06, 0.07, 0.08)
-
 [sub_resource type="StandardMaterial3D" id="Mat_toc"]
 albedo_color = Color(0.93, 0.78, 0.4, 1)
 
@@ -31,11 +28,22 @@ radius = 0.235
 height = 0.235
 is_hemisphere = true
 
+[sub_resource type="BoxMesh" id="Mesh_mui"]
+material = SubResource("Mat_da")
+size = Vector3(0.06, 0.07, 0.08)
+
 [sub_resource type="CapsuleShape3D" id="Shape_va_cham"]
 radius = 0.35
 height = 1.85
 
-[node name="GordonNpc" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fd0n"]
+albedo_texture = ExtResource("2_gqed4")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="GordonNpc" type="Node3D" unique_id=935759288]
 script = ExtResource("1_npc")
 event_id = &"gordon"
 ten_hien_thi = "Khách lạ mặt"
@@ -58,37 +66,37 @@ loi_noi_theo_lua_chon = {
 "c": "Quán này làm ăn kiểu gì vậy?"
 }
 
-[node name="Model" type="Node3D" parent="."]
+[node name="Model" type="Node3D" parent="." unique_id=1472766182]
 
-[node name="Than" type="MeshInstance3D" parent="Model"]
+[node name="Than" type="MeshInstance3D" parent="Model" unique_id=1933834243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 mesh = SubResource("Mesh_than")
 
-[node name="Dau" type="MeshInstance3D" parent="Model"]
+[node name="Dau" type="MeshInstance3D" parent="Model" unique_id=1851183902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
 mesh = SubResource("Mesh_dau")
 
-[node name="Toc" type="MeshInstance3D" parent="Model"]
+[node name="Toc" type="MeshInstance3D" parent="Model" unique_id=412248457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.01)
 mesh = SubResource("Mesh_toc")
 
-[node name="Mui" type="MeshInstance3D" parent="Model"]
+[node name="Mui" type="MeshInstance3D" parent="Model" unique_id=973203125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.22)
 mesh = SubResource("Mesh_mui")
 
-[node name="Hitbox" type="StaticBody3D" parent="."]
+[node name="Hitbox" type="StaticBody3D" parent="." unique_id=1541449358]
 collision_layer = 128
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=160152300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
 shape = SubResource("Shape_va_cham")
 
-[node name="HeadPoint" type="Marker3D" parent="."]
+[node name="HeadPoint" type="Marker3D" parent="." unique_id=2136897794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
 
-[node name="NameLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+[node name="NameLabel" type="Label3D" parent="." unique_id=2130522914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 pixel_size = 0.004
 billboard = 1
 modulate = Color(1, 0.96, 0.88, 1)
@@ -97,7 +105,7 @@ text = "Khách lạ mặt"
 font_size = 44
 outline_size = 14
 
-[node name="Marker" type="Label3D" parent="."]
+[node name="Marker" type="Label3D" parent="." unique_id=1363687269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0)
 pixel_size = 0.004
 billboard = 1
@@ -107,13 +115,12 @@ text = "!"
 font_size = 110
 outline_size = 22
 
-[node name="BongBong" type="Label3D" parent="."]
+[node name="BongBong" type="Label3D" parent="." unique_id=1675224933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 visible = false
 pixel_size = 0.004
 billboard = 1
 double_sided = false
-modulate = Color(1, 1, 1, 1)
 outline_modulate = Color(0.19, 0.15, 0.14, 1)
 text = "..."
 font_size = 40
@@ -121,7 +128,12 @@ outline_size = 14
 autowrap_mode = 3
 width = 520.0
 
-[node name="NavAgent" type="NavigationAgent3D" parent="."]
+[node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=1996970816]
 path_desired_distance = 0.5
 target_desired_distance = 0.6
 radius = 0.25
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1375021773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5512214, -0.012753248)
+material_override = SubResource("StandardMaterial3D_6fd0n")
+mesh = SubResource("BoxMesh_etcra")
