@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt61qcw2tu1ev"
 path.s3tc="res://.godot/imported/qr_momo.png-d6da0ec0986d41e0de782e93e4327792.s3tc.ctex"
+path.etc2="res://.godot/imported/qr_momo.png-d6da0ec0986d41e0de782e93e4327792.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/qr_momo.png"
-dest_files=["res://.godot/imported/qr_momo.png-d6da0ec0986d41e0de782e93e4327792.s3tc.ctex"]
+dest_files=["res://.godot/imported/qr_momo.png-d6da0ec0986d41e0de782e93e4327792.s3tc.ctex", "res://.godot/imported/qr_momo.png-d6da0ec0986d41e0de782e93e4327792.etc2.ctex"]
 
 [params]
 

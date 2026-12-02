@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bckhcy8tqh3as"
 path.s3tc="res://.godot/imported/vacuum_flask_0.png-4b440de782101125a86cfabee1d3782b.s3tc.ctex"
+path.etc2="res://.godot/imported/vacuum_flask_0.png-4b440de782101125a86cfabee1d3782b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/water_flask/vacuum_flask_0.png"
-dest_files=["res://.godot/imported/vacuum_flask_0.png-4b440de782101125a86cfabee1d3782b.s3tc.ctex"]
+dest_files=["res://.godot/imported/vacuum_flask_0.png-4b440de782101125a86cfabee1d3782b.s3tc.ctex", "res://.godot/imported/vacuum_flask_0.png-4b440de782101125a86cfabee1d3782b.etc2.ctex"]
 
 [params]
 

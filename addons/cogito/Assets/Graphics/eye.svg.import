@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0k4xgt8gfii0"
 path.s3tc="res://.godot/imported/eye.svg-f5c8f789851ae5d0a6f541c3709793e5.s3tc.ctex"
+path.etc2="res://.godot/imported/eye.svg-f5c8f789851ae5d0a6f541c3709793e5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/cogito/Assets/Graphics/eye.svg"
-dest_files=["res://.godot/imported/eye.svg-f5c8f789851ae5d0a6f541c3709793e5.s3tc.ctex"]
+dest_files=["res://.godot/imported/eye.svg-f5c8f789851ae5d0a6f541c3709793e5.s3tc.ctex", "res://.godot/imported/eye.svg-f5c8f789851ae5d0a6f541c3709793e5.etc2.ctex"]
 
 [params]
 

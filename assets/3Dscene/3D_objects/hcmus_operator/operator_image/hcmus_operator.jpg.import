@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://eucbwasat1m3"
 path.s3tc="res://.godot/imported/hcmus_operator.jpg-7e9df0df4925ecadf2dc5811d717e39f.s3tc.ctex"
+path.etc2="res://.godot/imported/hcmus_operator.jpg-7e9df0df4925ecadf2dc5811d717e39f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/hcmus_operator/operator_image/hcmus_operator.jpg"
-dest_files=["res://.godot/imported/hcmus_operator.jpg-7e9df0df4925ecadf2dc5811d717e39f.s3tc.ctex"]
+dest_files=["res://.godot/imported/hcmus_operator.jpg-7e9df0df4925ecadf2dc5811d717e39f.s3tc.ctex", "res://.godot/imported/hcmus_operator.jpg-7e9df0df4925ecadf2dc5811d717e39f.etc2.ctex"]
 
 [params]
 

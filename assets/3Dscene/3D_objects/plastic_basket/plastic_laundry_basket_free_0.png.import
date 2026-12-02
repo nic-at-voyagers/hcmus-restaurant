@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmfmuwiqn48q8"
 path.s3tc="res://.godot/imported/plastic_laundry_basket_free_0.png-0fe233f482aa5ce37a485abfe4f71018.s3tc.ctex"
+path.etc2="res://.godot/imported/plastic_laundry_basket_free_0.png-0fe233f482aa5ce37a485abfe4f71018.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/plastic_basket/plastic_laundry_basket_free_0.png"
-dest_files=["res://.godot/imported/plastic_laundry_basket_free_0.png-0fe233f482aa5ce37a485abfe4f71018.s3tc.ctex"]
+dest_files=["res://.godot/imported/plastic_laundry_basket_free_0.png-0fe233f482aa5ce37a485abfe4f71018.s3tc.ctex", "res://.godot/imported/plastic_laundry_basket_free_0.png-0fe233f482aa5ce37a485abfe4f71018.etc2.ctex"]
 
 [params]
 

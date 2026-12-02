@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs7j54oo1plm0"
 path.s3tc="res://.godot/imported/receipt_2.png-057f28ea18a21b303bd172b390e87429.s3tc.ctex"
+path.etc2="res://.godot/imported/receipt_2.png-057f28ea18a21b303bd172b390e87429.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/receipt/receipt_2.png"
-dest_files=["res://.godot/imported/receipt_2.png-057f28ea18a21b303bd172b390e87429.s3tc.ctex"]
+dest_files=["res://.godot/imported/receipt_2.png-057f28ea18a21b303bd172b390e87429.s3tc.ctex", "res://.godot/imported/receipt_2.png-057f28ea18a21b303bd172b390e87429.etc2.ctex"]
 
 [params]
 
