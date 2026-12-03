@@ -49,5 +49,5 @@ layer = 5
 script = ExtResource("11_4x0tm")
 lan_dau_toi_thieu = 60.0
 lan_dau_toi_da = 60.0
-khoang_toi_thieu = 120.0
-khoang_toi_da = 150.0
+khoang_toi_thieu = 135.0
+khoang_toi_da = 165.0
