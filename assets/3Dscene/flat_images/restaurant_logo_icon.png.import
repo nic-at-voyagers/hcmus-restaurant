@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgpxmalnp8pdi"
-path="res://.godot/imported/CNPC_stateprocessor.jpg-6cd29a7ac9b1c9722605f02e1b47ab7e.ctex"
+uid="uid://oqh8n6vuajmv"
+path="res://.godot/imported/restaurant_logo_icon.png-56747aaaa3243917dc2e6278d1dd0d25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/img/CNPC_stateprocessor.jpg"
-dest_files=["res://.godot/imported/CNPC_stateprocessor.jpg-6cd29a7ac9b1c9722605f02e1b47ab7e.ctex"]
+source_file="res://assets/3Dscene/flat_images/restaurant_logo_icon.png"
+dest_files=["res://.godot/imported/restaurant_logo_icon.png-56747aaaa3243917dc2e6278d1dd0d25.ctex"]
 
 [params]
 

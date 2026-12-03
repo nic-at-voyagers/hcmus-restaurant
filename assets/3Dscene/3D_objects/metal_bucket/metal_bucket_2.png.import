@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://sssduecudkr6"
 path.s3tc="res://.godot/imported/metal_bucket_2.png-2e57480a41e7ad66610c1368d34bce3a.s3tc.ctex"
+path.etc2="res://.godot/imported/metal_bucket_2.png-2e57480a41e7ad66610c1368d34bce3a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/metal_bucket/metal_bucket_2.png"
-dest_files=["res://.godot/imported/metal_bucket_2.png-2e57480a41e7ad66610c1368d34bce3a.s3tc.ctex"]
+dest_files=["res://.godot/imported/metal_bucket_2.png-2e57480a41e7ad66610c1368d34bce3a.s3tc.ctex", "res://.godot/imported/metal_bucket_2.png-2e57480a41e7ad66610c1368d34bce3a.etc2.ctex"]
 
 [params]
 

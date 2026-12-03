@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdgtaamropb4p"
 path.s3tc="res://.godot/imported/steamed_egg_loaf_1.png-bf773a17013e4d6577b1b68f5c241b19.s3tc.ctex"
+path.etc2="res://.godot/imported/steamed_egg_loaf_1.png-bf773a17013e4d6577b1b68f5c241b19.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/steamed_egg_loaf_1.png"
-dest_files=["res://.godot/imported/steamed_egg_loaf_1.png-bf773a17013e4d6577b1b68f5c241b19.s3tc.ctex"]
+dest_files=["res://.godot/imported/steamed_egg_loaf_1.png-bf773a17013e4d6577b1b68f5c241b19.s3tc.ctex", "res://.godot/imported/steamed_egg_loaf_1.png-bf773a17013e4d6577b1b68f5c241b19.etc2.ctex"]
 
 [params]
 

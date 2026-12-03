@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccl4t8u6cfocp"
-path="res://.godot/imported/statediagram.png-be793ecccf7bcd0814ec2ccbc0e25c0a.ctex"
+uid="uid://o1iyoserh2fr"
+path="res://.godot/imported/hcmus.jpeg-fbdc03cfcc6e212df01b45ffa8394daa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/img/statediagram.png"
-dest_files=["res://.godot/imported/statediagram.png-be793ecccf7bcd0814ec2ccbc0e25c0a.ctex"]
+source_file="res://docs/img/hcmus.jpeg"
+dest_files=["res://.godot/imported/hcmus.jpeg-fbdc03cfcc6e212df01b45ffa8394daa.ctex"]
 
 [params]
 

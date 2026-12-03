@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://d2rwounxb60c1"]
 
-[ext_resource type="Material" uid="uid://dggdqssqr30tf" path="res://assets/Tiles139_1K-JPG/Tiles139_1K-JPG.tres" id="1_m6j7u"]
-[ext_resource type="Texture2D" uid="uid://wmof6kvyl7hr" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_Color.jpg" id="2_ebop2"]
-[ext_resource type="Texture2D" uid="uid://dk5utmo3dogle" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_AmbientOcclusion.jpg" id="3_cdmn5"]
-[ext_resource type="PackedScene" uid="uid://bk4w8jyxwlx07" path="res://assets/red_clock/low_poly_clock.glb" id="3_yckg0"]
-[ext_resource type="Texture2D" uid="uid://c8fqoy10hb2vf" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_Displacement.jpg" id="4_c17g2"]
-[ext_resource type="Texture2D" uid="uid://dsingmprk5u8f" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_NormalGL.jpg" id="5_dqrme"]
-[ext_resource type="Texture2D" uid="uid://dfaeou1s3iefi" path="res://assets/Bricks085_1K-JPG/Bricks085_1K-JPG_Roughness.jpg" id="6_sbyf1"]
+[ext_resource type="Material" uid="uid://dggdqssqr30tf" path="res://assets/3Dscene/ambientCG/Tiles139_1K-JPG/Tiles139_1K-JPG.tres" id="1_m6j7u"]
+[ext_resource type="Texture2D" uid="uid://wmof6kvyl7hr" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Color.jpg" id="2_ebop2"]
+[ext_resource type="Texture2D" uid="uid://dk5utmo3dogle" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_AmbientOcclusion.jpg" id="3_cdmn5"]
+[ext_resource type="PackedScene" uid="uid://bk4w8jyxwlx07" path="res://assets/3Dscene/3D_objects/red_clock/low_poly_clock.glb" id="3_yckg0"]
+[ext_resource type="Texture2D" uid="uid://c8fqoy10hb2vf" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Displacement.jpg" id="4_c17g2"]
+[ext_resource type="Texture2D" uid="uid://dsingmprk5u8f" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_NormalGL.jpg" id="5_dqrme"]
+[ext_resource type="Texture2D" uid="uid://dfaeou1s3iefi" path="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Roughness.jpg" id="6_sbyf1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_etcra"]
 
@@ -103,4 +103,4 @@ billboard = 1
 text = "PHÒNG CHỜ"
 
 [node name="Sketchfab_Scene" parent="." unique_id=486112792 instance=ExtResource("3_yckg0")]
-transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, -36.184895)

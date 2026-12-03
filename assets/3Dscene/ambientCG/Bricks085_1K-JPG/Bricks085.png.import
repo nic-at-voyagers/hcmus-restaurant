@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://knkugsvvih13"
 path.s3tc="res://.godot/imported/Bricks085.png-fa5fcf9b1dad27b9926b2eef89c2fc81.s3tc.ctex"
+path.etc2="res://.godot/imported/Bricks085.png-fa5fcf9b1dad27b9926b2eef89c2fc81.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085.png"
-dest_files=["res://.godot/imported/Bricks085.png-fa5fcf9b1dad27b9926b2eef89c2fc81.s3tc.ctex"]
+dest_files=["res://.godot/imported/Bricks085.png-fa5fcf9b1dad27b9926b2eef89c2fc81.s3tc.ctex", "res://.godot/imported/Bricks085.png-fa5fcf9b1dad27b9926b2eef89c2fc81.etc2.ctex"]
 
 [params]
 

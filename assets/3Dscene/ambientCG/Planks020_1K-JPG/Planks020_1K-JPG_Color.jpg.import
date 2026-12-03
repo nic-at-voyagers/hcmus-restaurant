@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dw8mgvk17f400"
 path.s3tc="res://.godot/imported/Planks020_1K-JPG_Color.jpg-4d748bd450fe66eaca159348d50f3e9d.s3tc.ctex"
+path.etc2="res://.godot/imported/Planks020_1K-JPG_Color.jpg-4d748bd450fe66eaca159348d50f3e9d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Planks020_1K-JPG/Planks020_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/Planks020_1K-JPG_Color.jpg-4d748bd450fe66eaca159348d50f3e9d.s3tc.ctex"]
+dest_files=["res://.godot/imported/Planks020_1K-JPG_Color.jpg-4d748bd450fe66eaca159348d50f3e9d.s3tc.ctex", "res://.godot/imported/Planks020_1K-JPG_Color.jpg-4d748bd450fe66eaca159348d50f3e9d.etc2.ctex"]
 
 [params]
 

@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6mm8ftfsyn2"
-path="res://.godot/imported/COGITO_assetstore_202504_02.jpg-865a9cd3c31582273da055a4ff8c9f3a.ctex"
+uid="uid://clps7dmt2pmrh"
+path.s3tc="res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.s3tc.ctex"
+path.etc2="res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://docs/img/COGITO_assetstore_202504_02.jpg"
-dest_files=["res://.godot/imported/COGITO_assetstore_202504_02.jpg-865a9cd3c31582273da055a4ff8c9f3a.ctex"]
+source_file="res://assets/3Dscene/flat_images/obama.png"
+dest_files=["res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.s3tc.ctex", "res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

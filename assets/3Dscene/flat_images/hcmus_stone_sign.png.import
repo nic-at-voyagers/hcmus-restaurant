@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkurnx6fo7p4w"
 path.s3tc="res://.godot/imported/hcmus_stone_sign.png-4d7f873b63819998d406029ba1729a0e.s3tc.ctex"
+path.etc2="res://.godot/imported/hcmus_stone_sign.png-4d7f873b63819998d406029ba1729a0e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/hcmus_stone_sign.png"
-dest_files=["res://.godot/imported/hcmus_stone_sign.png-4d7f873b63819998d406029ba1729a0e.s3tc.ctex"]
+dest_files=["res://.godot/imported/hcmus_stone_sign.png-4d7f873b63819998d406029ba1729a0e.s3tc.ctex", "res://.godot/imported/hcmus_stone_sign.png-4d7f873b63819998d406029ba1729a0e.etc2.ctex"]
 
 [params]
 

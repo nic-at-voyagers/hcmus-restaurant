@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vplhuv23712a"
-path="res://.godot/imported/COGITO_assetstore_202504_00.jpg-a64f296ced849290bb88f4debc00d83f.ctex"
+uid="uid://8b8a4im4uvnb"
+path="res://.godot/imported/hcmus_restaurant_screenshot4.png-b8243ba1dfe858f4a85a1e82045edfef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/img/COGITO_assetstore_202504_00.jpg"
-dest_files=["res://.godot/imported/COGITO_assetstore_202504_00.jpg-a64f296ced849290bb88f4debc00d83f.ctex"]
+source_file="res://docs/img/hcmus_restaurant_screenshot4.png"
+dest_files=["res://.godot/imported/hcmus_restaurant_screenshot4.png-b8243ba1dfe858f4a85a1e82045edfef.ctex"]
 
 [params]
 

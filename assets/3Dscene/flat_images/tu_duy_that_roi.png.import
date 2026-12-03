@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4m2876h0g7ak"
 path.s3tc="res://.godot/imported/tu_duy_that_roi.png-48a2cda3208d20d6a6adab0c2d6a4a1b.s3tc.ctex"
+path.etc2="res://.godot/imported/tu_duy_that_roi.png-48a2cda3208d20d6a6adab0c2d6a4a1b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/tu_duy_that_roi.png"
-dest_files=["res://.godot/imported/tu_duy_that_roi.png-48a2cda3208d20d6a6adab0c2d6a4a1b.s3tc.ctex"]
+dest_files=["res://.godot/imported/tu_duy_that_roi.png-48a2cda3208d20d6a6adab0c2d6a4a1b.s3tc.ctex", "res://.godot/imported/tu_duy_that_roi.png-48a2cda3208d20d6a6adab0c2d6a4a1b.etc2.ctex"]
 
 [params]
 

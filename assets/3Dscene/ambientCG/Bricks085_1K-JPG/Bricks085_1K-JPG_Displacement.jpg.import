@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8fqoy10hb2vf"
 path.s3tc="res://.godot/imported/Bricks085_1K-JPG_Displacement.jpg-192963a2362b61f55a5a2cb51a1c7560.s3tc.ctex"
+path.etc2="res://.godot/imported/Bricks085_1K-JPG_Displacement.jpg-192963a2362b61f55a5a2cb51a1c7560.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Bricks085_1K-JPG/Bricks085_1K-JPG_Displacement.jpg"
-dest_files=["res://.godot/imported/Bricks085_1K-JPG_Displacement.jpg-192963a2362b61f55a5a2cb51a1c7560.s3tc.ctex"]
+dest_files=["res://.godot/imported/Bricks085_1K-JPG_Displacement.jpg-192963a2362b61f55a5a2cb51a1c7560.s3tc.ctex", "res://.godot/imported/Bricks085_1K-JPG_Displacement.jpg-192963a2362b61f55a5a2cb51a1c7560.etc2.ctex"]
 
 [params]
 

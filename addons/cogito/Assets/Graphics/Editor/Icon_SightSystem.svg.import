@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://buf7mpn1jl1gb"
 path.s3tc="res://.godot/imported/Icon_SightSystem.svg-b7d511d6b5cc01b75d924c1ea854251c.s3tc.ctex"
+path.etc2="res://.godot/imported/Icon_SightSystem.svg-b7d511d6b5cc01b75d924c1ea854251c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/cogito/Assets/Graphics/Editor/Icon_SightSystem.svg"
-dest_files=["res://.godot/imported/Icon_SightSystem.svg-b7d511d6b5cc01b75d924c1ea854251c.s3tc.ctex"]
+dest_files=["res://.godot/imported/Icon_SightSystem.svg-b7d511d6b5cc01b75d924c1ea854251c.s3tc.ctex", "res://.godot/imported/Icon_SightSystem.svg-b7d511d6b5cc01b75d924c1ea854251c.etc2.ctex"]
 
 [params]
 
