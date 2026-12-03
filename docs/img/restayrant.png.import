@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3bxjw8otfh20"
-path="res://.godot/imported/CNPC_statediagram.jpg-07ba4dad833dd2abb2fead1b5a9c1a51.ctex"
+uid="uid://dsjg8dovwxflm"
+path="res://.godot/imported/restayrant.png-fe1558b64ec2ca114000f8c8960feeac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/img/CNPC_statediagram.jpg"
-dest_files=["res://.godot/imported/CNPC_statediagram.jpg-07ba4dad833dd2abb2fead1b5a9c1a51.ctex"]
+source_file="res://docs/img/restayrant.png"
+dest_files=["res://.godot/imported/restayrant.png-fe1558b64ec2ca114000f8c8960feeac.ctex"]
 
 [params]
 

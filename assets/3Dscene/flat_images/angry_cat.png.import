@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn4a3bdslqsmv"
-path="res://.godot/imported/cog_faq_ExportTxt.JPG-32e137428d10cc5e2ed11565bb672d3d.ctex"
+uid="uid://dfidmkjdga4wn"
+path.s3tc="res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.s3tc.ctex"
+path.etc2="res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://docs/img/cog_faq_ExportTxt.JPG"
-dest_files=["res://.godot/imported/cog_faq_ExportTxt.JPG-32e137428d10cc5e2ed11565bb672d3d.ctex"]
+source_file="res://assets/3Dscene/flat_images/angry_cat.png"
+dest_files=["res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.s3tc.ctex", "res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -3749,7 +3749,7 @@ mesh = SubResource("BoxMesh_hcart")
 transform = Transform3D(72.08378, 0, -1.4380017e-14, 0, 0.30707115, 0, 2.2737368e-13, 0, 4.5588655, -15.62298, 0, -31.223726)
 
 [node name="Hcmus_operator" parent="Nonplayable_area" unique_id=310449502 instance=ExtResource("70_u4m4m")]
-transform = Transform3D(-6.0639677e-10, 0, 0.013872746, 0, 3.2565737, 0, -0.21935283, 0, -9.588222e-09, -0.5330132, -16.84324, 4.36522)
+transform = Transform3D(-1.197692e-08, 0, 0.015999999, 0, 4.074, 0, -0.274, 0, -6.993823e-10, -0.5330132, -20.568056, 4.36522)
 
 [node name="Door" type="MeshInstance3D" parent="Nonplayable_area" unique_id=862318140]
 transform = Transform3D(0.013872746, 0, 4.3758768e-17, 0, 3.2565742, 0, -6.91904e-16, 0, 0.21935283, 0.3718496, 4.1253047, 4.4479527)
@@ -3844,19 +3844,19 @@ material_override = ExtResource("73_y8sov")
 mesh = SubResource("BoxMesh_j0rsk")
 
 [node name="Hcmus_wall6" parent="." unique_id=1606760951 instance=ExtResource("143_dnjfa")]
-transform = Transform3D(-1.1030935e-06, 0, -0.5464972, 0, 0.99999976, 0, 25.235838, 0, -2.3888154e-08, -19.87678, 0.5775985, -47.80639)
+transform = Transform3D(-1.1030935e-06, 0, -0.5464972, 0, 0.99999976, 0, 25.235838, 0, -2.3888154e-08, -19.87678, 0.5775985, -57.423355)
 
 [node name="Hcmus_wall8" parent="." unique_id=269163850 instance=ExtResource("143_dnjfa")]
-transform = Transform3D(-25.235838, 0, 4.7776307e-08, 0, 0.99999976, 0, -2.2061868e-06, 0, -0.5464972, -22.811115, 0.5775985, -37.614697)
+transform = Transform3D(-25.235838, 0, 4.7776307e-08, 0, 0.99999976, 0, -2.2061868e-06, 0, -0.5464972, -22.811115, 0.5775985, -47.231663)
 
 [node name="Hcmus_wall9" parent="." unique_id=2005810530 instance=ExtResource("143_dnjfa")]
-transform = Transform3D(-25.235838, 0, 4.7776307e-08, 0, 0.99999976, 0, -2.2061868e-06, 0, -0.5464972, -35.90381, 0.5775985, -37.614697)
+transform = Transform3D(-25.235838, 0, 4.7776307e-08, 0, 0.99999976, 0, -2.2061868e-06, 0, -0.5464972, -35.90381, 0.5775985, -47.231663)
 
 [node name="Hcmus_wall10" parent="." unique_id=49236499 instance=ExtResource("143_dnjfa")]
 transform = Transform3D(-25.235838, 0, 4.7776307e-08, 0, 0.99999976, 0, -2.2061868e-06, 0, -0.5464972, -48.996082, 0.5775985, -37.614697)
 
 [node name="Hcmus_wall7" parent="." unique_id=238330092 instance=ExtResource("143_dnjfa")]
-transform = Transform3D(-1.1030935e-06, 0, -0.5464972, 0, 0.99999976, 0, 25.235838, 0, -2.3888154e-08, -19.87678, 0.5775985, -61.25572)
+transform = Transform3D(-1.1030935e-06, 0, -0.5464972, 0, 0.99999976, 0, 25.235838, 0, -2.3888154e-08, -19.87678, 0.5775985, -70.87268)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479032694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85793096, 2.1232445, -3.678423)

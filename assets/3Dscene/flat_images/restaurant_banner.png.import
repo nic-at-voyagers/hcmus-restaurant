@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5ma3yoo4m6pt"
 path.s3tc="res://.godot/imported/restaurant_banner.png-6a6632bca13a76de32dabdafd12bcaea.s3tc.ctex"
+path.etc2="res://.godot/imported/restaurant_banner.png-6a6632bca13a76de32dabdafd12bcaea.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/restaurant_banner.png"
-dest_files=["res://.godot/imported/restaurant_banner.png-6a6632bca13a76de32dabdafd12bcaea.s3tc.ctex"]
+dest_files=["res://.godot/imported/restaurant_banner.png-6a6632bca13a76de32dabdafd12bcaea.s3tc.ctex", "res://.godot/imported/restaurant_banner.png-6a6632bca13a76de32dabdafd12bcaea.etc2.ctex"]
 
 [params]
 

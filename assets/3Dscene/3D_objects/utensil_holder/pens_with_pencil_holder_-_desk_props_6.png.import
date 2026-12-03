@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://badhnhqbk8rqv"
 path.s3tc="res://.godot/imported/pens_with_pencil_holder_-_desk_props_6.png-81ad572f699f1977d3dd0b976358be69.s3tc.ctex"
+path.etc2="res://.godot/imported/pens_with_pencil_holder_-_desk_props_6.png-81ad572f699f1977d3dd0b976358be69.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/utensil_holder/pens_with_pencil_holder_-_desk_props_6.png"
-dest_files=["res://.godot/imported/pens_with_pencil_holder_-_desk_props_6.png-81ad572f699f1977d3dd0b976358be69.s3tc.ctex"]
+dest_files=["res://.godot/imported/pens_with_pencil_holder_-_desk_props_6.png-81ad572f699f1977d3dd0b976358be69.s3tc.ctex", "res://.godot/imported/pens_with_pencil_holder_-_desk_props_6.png-81ad572f699f1977d3dd0b976358be69.etc2.ctex"]
 
 [params]
 

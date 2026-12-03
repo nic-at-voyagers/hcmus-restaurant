@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwipebws4fkyr"
 path.s3tc="res://.godot/imported/fish_sauce.png-4facb758f5c4e6067ca04886b35bb3c4.s3tc.ctex"
+path.etc2="res://.godot/imported/fish_sauce.png-4facb758f5c4e6067ca04886b35bb3c4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/fish_sauce.png"
-dest_files=["res://.godot/imported/fish_sauce.png-4facb758f5c4e6067ca04886b35bb3c4.s3tc.ctex"]
+dest_files=["res://.godot/imported/fish_sauce.png-4facb758f5c4e6067ca04886b35bb3c4.s3tc.ctex", "res://.godot/imported/fish_sauce.png-4facb758f5c4e6067ca04886b35bb3c4.etc2.ctex"]
 
 [params]
 

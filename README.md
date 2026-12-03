@@ -1,7 +1,10 @@
-# Seminar CNTT: Restàyrant
+<div align="center">
+<img src="docs/img/restayrant.png"/>
 
-Đây là phần description cho dự án. (làm sau)
+# Seminar Nhập môn Công nghệ thông tin
+### Game nhà hàng co-op 4 người - Restàyrant
+ [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+![Releases](https://img.shields.io/github/release/nic-at-voyagers/hcmus-restaurant.svg)
+![Godot Engine](https://img.shields.io/badge/Godot_Engine-478cbf?style=for-the-badge&logo=godotengine&logoColor=%23ffffff)
+</div>
 
-Để xem cách hợp tác trên GitHub hãy vào [CONTRIBUTING.md](./CONTRIBUTING.md)
-
-Để xem format của code hãy vào [HACKING.md](./HACKING.md)
