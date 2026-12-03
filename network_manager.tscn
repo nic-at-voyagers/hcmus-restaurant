@@ -47,5 +47,7 @@ layer = 5
 
 [node name="RandomEvents" type="Node" parent="." unique_id=1432337342]
 script = ExtResource("11_4x0tm")
-lan_dau_toi_thieu = 5.0
-lan_dau_toi_da = 8.0
+lan_dau_toi_thieu = 60.0
+lan_dau_toi_da = 60.0
+khoang_toi_thieu = 120.0
+khoang_toi_da = 150.0
