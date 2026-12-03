@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkpmaxb6abv6j"
 path.s3tc="res://.godot/imported/Metal063_1K-JPG_NormalGL.jpg-c648f6f35257c06c10cf9d18ac1f16b2.s3tc.ctex"
-path.etc2="res://.godot/imported/Metal063_1K-JPG_NormalGL.jpg-c648f6f35257c06c10cf9d18ac1f16b2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Metal063_1K-JPG/Metal063_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/Metal063_1K-JPG_NormalGL.jpg-c648f6f35257c06c10cf9d18ac1f16b2.s3tc.ctex", "res://.godot/imported/Metal063_1K-JPG_NormalGL.jpg-c648f6f35257c06c10cf9d18ac1f16b2.etc2.ctex"]
+dest_files=["res://.godot/imported/Metal063_1K-JPG_NormalGL.jpg-c648f6f35257c06c10cf9d18ac1f16b2.s3tc.ctex"]
 
 [params]
 

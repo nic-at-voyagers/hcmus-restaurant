@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://13hk5dxufufc"
 path.s3tc="res://.godot/imported/cc0_-_plastic_wash_basin_1.png-c1a913d95649ac4d0bc2f3ab06ba6084.s3tc.ctex"
-path.etc2="res://.godot/imported/cc0_-_plastic_wash_basin_1.png-c1a913d95649ac4d0bc2f3ab06ba6084.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/Plastic_basin/cc0_-_plastic_wash_basin_1.png"
-dest_files=["res://.godot/imported/cc0_-_plastic_wash_basin_1.png-c1a913d95649ac4d0bc2f3ab06ba6084.s3tc.ctex", "res://.godot/imported/cc0_-_plastic_wash_basin_1.png-c1a913d95649ac4d0bc2f3ab06ba6084.etc2.ctex"]
+dest_files=["res://.godot/imported/cc0_-_plastic_wash_basin_1.png-c1a913d95649ac4d0bc2f3ab06ba6084.s3tc.ctex"]
 
 [params]
 

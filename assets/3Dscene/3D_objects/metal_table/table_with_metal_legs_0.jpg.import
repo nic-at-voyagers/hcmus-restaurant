@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1qr8u343too0"
 path.s3tc="res://.godot/imported/table_with_metal_legs_0.jpg-a0c2176c82e38b62e4568370707dae2a.s3tc.ctex"
-path.etc2="res://.godot/imported/table_with_metal_legs_0.jpg-a0c2176c82e38b62e4568370707dae2a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/metal_table/table_with_metal_legs_0.jpg"
-dest_files=["res://.godot/imported/table_with_metal_legs_0.jpg-a0c2176c82e38b62e4568370707dae2a.s3tc.ctex", "res://.godot/imported/table_with_metal_legs_0.jpg-a0c2176c82e38b62e4568370707dae2a.etc2.ctex"]
+dest_files=["res://.godot/imported/table_with_metal_legs_0.jpg-a0c2176c82e38b62e4568370707dae2a.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://co4l8fk5mvy0h"
 path.s3tc="res://.godot/imported/okroshka___in_a_pot_2.png-c3de3d27be25df172fdf563121e88bd4.s3tc.ctex"
-path.etc2="res://.godot/imported/okroshka___in_a_pot_2.png-c3de3d27be25df172fdf563121e88bd4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/soup_boiler/okroshka___in_a_pot_2.png"
-dest_files=["res://.godot/imported/okroshka___in_a_pot_2.png-c3de3d27be25df172fdf563121e88bd4.s3tc.ctex", "res://.godot/imported/okroshka___in_a_pot_2.png-c3de3d27be25df172fdf563121e88bd4.etc2.ctex"]
+dest_files=["res://.godot/imported/okroshka___in_a_pot_2.png-c3de3d27be25df172fdf563121e88bd4.s3tc.ctex"]
 
 [params]
 

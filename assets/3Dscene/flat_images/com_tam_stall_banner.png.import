@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6k20v6h3ncop"
 path.s3tc="res://.godot/imported/com_tam_stall_banner.png-0f6de7631fece996c0917e0272a0ae49.s3tc.ctex"
-path.etc2="res://.godot/imported/com_tam_stall_banner.png-0f6de7631fece996c0917e0272a0ae49.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/com_tam_stall_banner.png"
-dest_files=["res://.godot/imported/com_tam_stall_banner.png-0f6de7631fece996c0917e0272a0ae49.s3tc.ctex", "res://.godot/imported/com_tam_stall_banner.png-0f6de7631fece996c0917e0272a0ae49.etc2.ctex"]
+dest_files=["res://.godot/imported/com_tam_stall_banner.png-0f6de7631fece996c0917e0272a0ae49.s3tc.ctex"]
 
 [params]
 

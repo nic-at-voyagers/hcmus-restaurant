@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://lsxh0tlg3o8h"
 path.s3tc="res://.godot/imported/bai_tich_phan_do_lam_het_khong_em.png-e74d768c1d5d6b3225ea866a0b40f09d.s3tc.ctex"
-path.etc2="res://.godot/imported/bai_tich_phan_do_lam_het_khong_em.png-e74d768c1d5d6b3225ea866a0b40f09d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/bai_tich_phan_do_lam_het_khong_em.png"
-dest_files=["res://.godot/imported/bai_tich_phan_do_lam_het_khong_em.png-e74d768c1d5d6b3225ea866a0b40f09d.s3tc.ctex", "res://.godot/imported/bai_tich_phan_do_lam_het_khong_em.png-e74d768c1d5d6b3225ea866a0b40f09d.etc2.ctex"]
+dest_files=["res://.godot/imported/bai_tich_phan_do_lam_het_khong_em.png-e74d768c1d5d6b3225ea866a0b40f09d.s3tc.ctex"]
 
 [params]
 

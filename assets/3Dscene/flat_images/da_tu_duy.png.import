@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvhb0cnpwt1al"
 path.s3tc="res://.godot/imported/da_tu_duy.png-743b20f22cd08b848fddc5e159cc02a3.s3tc.ctex"
-path.etc2="res://.godot/imported/da_tu_duy.png-743b20f22cd08b848fddc5e159cc02a3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/da_tu_duy.png"
-dest_files=["res://.godot/imported/da_tu_duy.png-743b20f22cd08b848fddc5e159cc02a3.s3tc.ctex", "res://.godot/imported/da_tu_duy.png-743b20f22cd08b848fddc5e159cc02a3.etc2.ctex"]
+dest_files=["res://.godot/imported/da_tu_duy.png-743b20f22cd08b848fddc5e159cc02a3.s3tc.ctex"]
 
 [params]
 

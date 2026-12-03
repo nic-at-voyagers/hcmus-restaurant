@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0oqge4q5f68o"
 path.s3tc="res://.godot/imported/plastic_set_-_pluta_table_set_0.jpg-3804132d834b61fd6119c1f4f6906cb6.s3tc.ctex"
-path.etc2="res://.godot/imported/plastic_set_-_pluta_table_set_0.jpg-3804132d834b61fd6119c1f4f6906cb6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/plastic_table_chair/plastic_set_-_pluta_table_set_0.jpg"
-dest_files=["res://.godot/imported/plastic_set_-_pluta_table_set_0.jpg-3804132d834b61fd6119c1f4f6906cb6.s3tc.ctex", "res://.godot/imported/plastic_set_-_pluta_table_set_0.jpg-3804132d834b61fd6119c1f4f6906cb6.etc2.ctex"]
+dest_files=["res://.godot/imported/plastic_set_-_pluta_table_set_0.jpg-3804132d834b61fd6119c1f4f6906cb6.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://toawqued4s3t"
 path.s3tc="res://.godot/imported/paint_brush_2.png-156851f6c3c484d01dfd31a1f76742a8.s3tc.ctex"
-path.etc2="res://.godot/imported/paint_brush_2.png-156851f6c3c484d01dfd31a1f76742a8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/paint_brush/paint_brush_2.png"
-dest_files=["res://.godot/imported/paint_brush_2.png-156851f6c3c484d01dfd31a1f76742a8.s3tc.ctex", "res://.godot/imported/paint_brush_2.png-156851f6c3c484d01dfd31a1f76742a8.etc2.ctex"]
+dest_files=["res://.godot/imported/paint_brush_2.png-156851f6c3c484d01dfd31a1f76742a8.s3tc.ctex"]
 
 [params]
 

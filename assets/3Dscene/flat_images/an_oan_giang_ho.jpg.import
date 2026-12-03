@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://w7edv8whk8l4"
 path.s3tc="res://.godot/imported/an_oan_giang_ho.jpg-ba407efdc3693fdcbf379e2c176de307.s3tc.ctex"
-path.etc2="res://.godot/imported/an_oan_giang_ho.jpg-ba407efdc3693fdcbf379e2c176de307.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/an_oan_giang_ho.jpg"
-dest_files=["res://.godot/imported/an_oan_giang_ho.jpg-ba407efdc3693fdcbf379e2c176de307.s3tc.ctex", "res://.godot/imported/an_oan_giang_ho.jpg-ba407efdc3693fdcbf379e2c176de307.etc2.ctex"]
+dest_files=["res://.godot/imported/an_oan_giang_ho.jpg-ba407efdc3693fdcbf379e2c176de307.s3tc.ctex"]
 
 [params]
 

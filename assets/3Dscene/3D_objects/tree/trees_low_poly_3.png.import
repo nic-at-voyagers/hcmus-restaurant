@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlgh8qabo0pvr"
 path.s3tc="res://.godot/imported/trees_low_poly_3.png-550d861010ef6f3ccb9fd969659d37ad.s3tc.ctex"
-path.etc2="res://.godot/imported/trees_low_poly_3.png-550d861010ef6f3ccb9fd969659d37ad.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/tree/trees_low_poly_3.png"
-dest_files=["res://.godot/imported/trees_low_poly_3.png-550d861010ef6f3ccb9fd969659d37ad.s3tc.ctex", "res://.godot/imported/trees_low_poly_3.png-550d861010ef6f3ccb9fd969659d37ad.etc2.ctex"]
+dest_files=["res://.godot/imported/trees_low_poly_3.png-550d861010ef6f3ccb9fd969659d37ad.s3tc.ctex"]
 
 [params]
 

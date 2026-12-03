@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://blkkn6uu2s4i3"
 path.s3tc="res://.godot/imported/sir_winston_tea_0.jpg-aec3765cbac00e04997932c1b55b6a23.s3tc.ctex"
-path.etc2="res://.godot/imported/sir_winston_tea_0.jpg-aec3765cbac00e04997932c1b55b6a23.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/tea_box/sir_winston_tea_0.jpg"
-dest_files=["res://.godot/imported/sir_winston_tea_0.jpg-aec3765cbac00e04997932c1b55b6a23.s3tc.ctex", "res://.godot/imported/sir_winston_tea_0.jpg-aec3765cbac00e04997932c1b55b6a23.etc2.ctex"]
+dest_files=["res://.godot/imported/sir_winston_tea_0.jpg-aec3765cbac00e04997932c1b55b6a23.s3tc.ctex"]
 
 [params]
 

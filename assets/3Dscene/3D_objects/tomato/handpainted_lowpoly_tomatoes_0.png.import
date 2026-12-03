@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo2qeiprljvdd"
 path.s3tc="res://.godot/imported/handpainted_lowpoly_tomatoes_0.png-cf0615181118975e581c893a9aaeb98d.s3tc.ctex"
-path.etc2="res://.godot/imported/handpainted_lowpoly_tomatoes_0.png-cf0615181118975e581c893a9aaeb98d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/tomato/handpainted_lowpoly_tomatoes_0.png"
-dest_files=["res://.godot/imported/handpainted_lowpoly_tomatoes_0.png-cf0615181118975e581c893a9aaeb98d.s3tc.ctex", "res://.godot/imported/handpainted_lowpoly_tomatoes_0.png-cf0615181118975e581c893a9aaeb98d.etc2.ctex"]
+dest_files=["res://.godot/imported/handpainted_lowpoly_tomatoes_0.png-cf0615181118975e581c893a9aaeb98d.s3tc.ctex"]
 
 [params]
 

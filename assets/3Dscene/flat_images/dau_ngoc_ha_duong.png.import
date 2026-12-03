@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxktcu787kxqe"
 path.s3tc="res://.godot/imported/dau_ngoc_ha_duong.png-5fc4082d15ea7b782be3a16341b1d93e.s3tc.ctex"
-path.etc2="res://.godot/imported/dau_ngoc_ha_duong.png-5fc4082d15ea7b782be3a16341b1d93e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/dau_ngoc_ha_duong.png"
-dest_files=["res://.godot/imported/dau_ngoc_ha_duong.png-5fc4082d15ea7b782be3a16341b1d93e.s3tc.ctex", "res://.godot/imported/dau_ngoc_ha_duong.png-5fc4082d15ea7b782be3a16341b1d93e.etc2.ctex"]
+dest_files=["res://.godot/imported/dau_ngoc_ha_duong.png-5fc4082d15ea7b782be3a16341b1d93e.s3tc.ctex"]
 
 [params]
 

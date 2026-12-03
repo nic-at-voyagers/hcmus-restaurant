@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcnged7v1qdvu"
 path.s3tc="res://.godot/imported/vietnamese_plastic_chair_1.png-23cdd21d852666974359e085134d3ab9.s3tc.ctex"
-path.etc2="res://.godot/imported/vietnamese_plastic_chair_1.png-23cdd21d852666974359e085134d3ab9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/blue_plastic_chair/vietnamese_plastic_chair_1.png"
-dest_files=["res://.godot/imported/vietnamese_plastic_chair_1.png-23cdd21d852666974359e085134d3ab9.s3tc.ctex", "res://.godot/imported/vietnamese_plastic_chair_1.png-23cdd21d852666974359e085134d3ab9.etc2.ctex"]
+dest_files=["res://.godot/imported/vietnamese_plastic_chair_1.png-23cdd21d852666974359e085134d3ab9.s3tc.ctex"]
 
 [params]
 

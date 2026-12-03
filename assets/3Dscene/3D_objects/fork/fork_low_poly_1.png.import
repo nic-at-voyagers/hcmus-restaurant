@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://w15d24a46qdo"
 path.s3tc="res://.godot/imported/fork_low_poly_1.png-e7cd337af2e97ea733661f297138873d.s3tc.ctex"
-path.etc2="res://.godot/imported/fork_low_poly_1.png-e7cd337af2e97ea733661f297138873d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/fork/fork_low_poly_1.png"
-dest_files=["res://.godot/imported/fork_low_poly_1.png-e7cd337af2e97ea733661f297138873d.s3tc.ctex", "res://.godot/imported/fork_low_poly_1.png-e7cd337af2e97ea733661f297138873d.etc2.ctex"]
+dest_files=["res://.godot/imported/fork_low_poly_1.png-e7cd337af2e97ea733661f297138873d.s3tc.ctex"]
 
 [params]
 

@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvnviiau4iq3c"
 path.s3tc="res://.godot/imported/pho_stall_banner.png-13d4342427f67a0094d4422d21a1600e.s3tc.ctex"
-path.etc2="res://.godot/imported/pho_stall_banner.png-13d4342427f67a0094d4422d21a1600e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/pho_stall_banner.png"
-dest_files=["res://.godot/imported/pho_stall_banner.png-13d4342427f67a0094d4422d21a1600e.s3tc.ctex", "res://.godot/imported/pho_stall_banner.png-13d4342427f67a0094d4422d21a1600e.etc2.ctex"]
+dest_files=["res://.godot/imported/pho_stall_banner.png-13d4342427f67a0094d4422d21a1600e.s3tc.ctex"]
 
 [params]
 

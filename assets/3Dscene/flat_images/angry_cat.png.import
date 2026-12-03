@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfidmkjdga4wn"
 path.s3tc="res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.s3tc.ctex"
-path.etc2="res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/angry_cat.png"
-dest_files=["res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.s3tc.ctex", "res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.etc2.ctex"]
+dest_files=["res://.godot/imported/angry_cat.png-80ceb73dd78bf6cafd459a62a4ff2d35.s3tc.ctex"]
 
 [params]
 

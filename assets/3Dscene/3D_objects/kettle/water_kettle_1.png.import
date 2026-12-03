@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c20rfx8yl27ou"
 path.s3tc="res://.godot/imported/water_kettle_1.png-2cc51c9b6e3a35559d68c0ee4453770f.s3tc.ctex"
-path.etc2="res://.godot/imported/water_kettle_1.png-2cc51c9b6e3a35559d68c0ee4453770f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/kettle/water_kettle_1.png"
-dest_files=["res://.godot/imported/water_kettle_1.png-2cc51c9b6e3a35559d68c0ee4453770f.s3tc.ctex", "res://.godot/imported/water_kettle_1.png-2cc51c9b6e3a35559d68c0ee4453770f.etc2.ctex"]
+dest_files=["res://.godot/imported/water_kettle_1.png-2cc51c9b6e3a35559d68c0ee4453770f.s3tc.ctex"]
 
 [params]
 

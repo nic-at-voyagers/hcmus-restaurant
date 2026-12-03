@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjg60ve22fnty"
 path.bptc="res://.godot/imported/DaySkyHDRI070B_2K_HDR.exr-c1ce2e26a870c49ce356402989f64584.bptc.ctex"
-path.astc="res://.godot/imported/DaySkyHDRI070B_2K_HDR.exr-c1ce2e26a870c49ce356402989f64584.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/DaySkyHDRI070B_2K/DaySkyHDRI070B_2K_HDR.exr"
-dest_files=["res://.godot/imported/DaySkyHDRI070B_2K_HDR.exr-c1ce2e26a870c49ce356402989f64584.bptc.ctex", "res://.godot/imported/DaySkyHDRI070B_2K_HDR.exr-c1ce2e26a870c49ce356402989f64584.astc.ctex"]
+dest_files=["res://.godot/imported/DaySkyHDRI070B_2K_HDR.exr-c1ce2e26a870c49ce356402989f64584.bptc.ctex"]
 
 [params]
 

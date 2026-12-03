@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://coi4hunw6foew"
 path.s3tc="res://.godot/imported/cooked_beef.png-2eab35753ba2ddad1df4c7684e61687c.s3tc.ctex"
-path.etc2="res://.godot/imported/cooked_beef.png-2eab35753ba2ddad1df4c7684e61687c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/cooked_beef.png"
-dest_files=["res://.godot/imported/cooked_beef.png-2eab35753ba2ddad1df4c7684e61687c.s3tc.ctex", "res://.godot/imported/cooked_beef.png-2eab35753ba2ddad1df4c7684e61687c.etc2.ctex"]
+dest_files=["res://.godot/imported/cooked_beef.png-2eab35753ba2ddad1df4c7684e61687c.s3tc.ctex"]
 
 [params]
 
