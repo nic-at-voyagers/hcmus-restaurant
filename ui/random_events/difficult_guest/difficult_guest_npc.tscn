@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxad3qb7rrqbw"]
 
 [ext_resource type="Script" uid="uid://d3bh5h3sqhy86" path="res://ui/random_events/random_event_npc.gd" id="1_npc"]
-[ext_resource type="Texture2D" uid="uid://dfidmkjdga4wn" path="res://assets/3Dscene/flat_images/angry_cat.png" id="2_swlhj"]
+[ext_resource type="PackedScene" uid="uid://0k28du25q4vi" path="res://ui/random_events/difficult_guest/difficult_guess_npc_detailed.tscn" id="2_swlhj"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_ao"]
 albedo_color = Color(0.6, 0.16, 0.16, 1)
@@ -36,13 +36,6 @@ size = Vector3(0.06, 0.07, 0.08)
 radius = 0.35
 height = 1.85
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rdint"]
-albedo_texture = ExtResource("2_swlhj")
-uv1_scale = Vector3(3, 2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
-size = Vector3(0.5, 0.5, 0.5)
-
 [node name="DifficultGuestNpc" type="Node3D" unique_id=246577321]
 script = ExtResource("1_npc")
 event_id = &"difficult_guest"
@@ -66,6 +59,7 @@ loi_noi_theo_lua_chon = {
 }
 
 [node name="Model" type="Node3D" parent="." unique_id=76483562]
+visible = false
 
 [node name="Than" type="MeshInstance3D" parent="Model" unique_id=478309526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
@@ -132,7 +126,4 @@ path_desired_distance = 0.5
 target_desired_distance = 0.6
 radius = 0.25
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=168349356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5474763, -0.030366302)
-material_override = SubResource("StandardMaterial3D_rdint")
-mesh = SubResource("BoxMesh_etcra")
+[node name="Character" parent="." unique_id=770835734 instance=ExtResource("2_swlhj")]

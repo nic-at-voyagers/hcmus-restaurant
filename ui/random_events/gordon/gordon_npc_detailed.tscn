@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cxjnjl1bed1ea"]
+
+[ext_resource type="PackedScene" uid="uid://c1nwn1nrjiraf" path="res://khach_npc_model.glb" id="1_5vn11"]
+[ext_resource type="Texture2D" uid="uid://jutspyxaow1x" path="res://assets/3Dscene/flat_images/gordon_ramsay.png" id="2_6rpho"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lp8n8"]
+albedo_texture = ExtResource("2_6rpho")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gmhf0"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[node name="Character" unique_id=770835734 instance=ExtResource("1_5vn11")]
+
+[node name="Skeleton3D" parent="." index="0" unique_id=2023716025]
+bones/0/position = Vector3(0, 0.55, 0.04)
+bones/1/rotation = Quaternion(-0.034899496, 0, 0, 0.99939084)
+bones/4/rotation = Quaternion(-0.043619387, 0, 0, 0.99904823)
+bones/5/rotation = Quaternion(0.23985222, 0.031577144, -0.126649, 0.9619947)
+bones/6/rotation = Quaternion(0.40673664, 0, 0, 0.9135454)
+bones/8/rotation = Quaternion(0.23985222, -0.031577144, 0.126649, 0.9619947)
+bones/9/rotation = Quaternion(0.40673664, 0, 0, 0.9135454)
+bones/11/rotation = Quaternion(0.7071068, 0, 0, 0.7071068)
+bones/12/rotation = Quaternion(-0.7071068, 0, 0, 0.7071068)
+bones/14/rotation = Quaternion(0.7071068, 0, 0, 0.7071068)
+bones/15/rotation = Quaternion(-0.7071068, 0, 0, 0.7071068)
+bones/17/rotation = Quaternion(0.38268343, 0, 0, 0.9238795)
+bones/18/rotation = Quaternion(0.38268343, 0, 0, 0.9238795)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton3D" index="1" unique_id=226097631]
+transform = Transform3D(1, 0, 0, 0, 0.9876884, 0.15643448, 0, -0.15643448, 0.9876884, 0, 1.3371676, -0.031107597)
+bone_name = "Head"
+bone_idx = 4
+
+[node name="Head" type="MeshInstance3D" parent="Skeleton3D/BoneAttachment3D" index="0" unique_id=2043454120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08631432, 0.013670832)
+material_override = SubResource("StandardMaterial3D_lp8n8")
+mesh = SubResource("BoxMesh_gmhf0")

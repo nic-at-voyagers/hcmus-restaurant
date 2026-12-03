@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdfl1p8jafnck"]
 
 [ext_resource type="Script" uid="uid://d3bh5h3sqhy86" path="res://ui/random_events/random_event_npc.gd" id="1_npc"]
-[ext_resource type="Texture2D" uid="uid://dwth1lhud4bbj" path="res://assets/3Dscene/flat_images/tiktok.png" id="2_na553"]
+[ext_resource type="PackedScene" uid="uid://ckxqo63dymboj" path="res://ui/random_events/reviewer/reviewer_npc_detailed.tscn" id="2_na553"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_ao"]
 albedo_color = Color(0.88, 0.3, 0.58, 1)
@@ -36,13 +36,6 @@ size = Vector3(0.06, 0.07, 0.08)
 radius = 0.35
 height = 1.85
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62t63"]
-albedo_texture = ExtResource("2_na553")
-uv1_scale = Vector3(3, 2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_etcra"]
-size = Vector3(0.5, 0.5, 0.5)
-
 [node name="ReviewerNpc" type="Node3D" unique_id=1145072294]
 script = ExtResource("1_npc")
 event_id = &"reviewer"
@@ -74,6 +67,7 @@ loi_noi_theo_lua_chon = {
 }
 
 [node name="Model" type="Node3D" parent="." unique_id=307066849]
+visible = false
 
 [node name="Than" type="MeshInstance3D" parent="Model" unique_id=521664084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
@@ -140,7 +134,4 @@ path_desired_distance = 0.5
 target_desired_distance = 0.6
 radius = 0.25
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=1608560146]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5341592, -0.023371458)
-material_override = SubResource("StandardMaterial3D_62t63")
-mesh = SubResource("BoxMesh_etcra")
+[node name="Character" parent="." unique_id=770835734 instance=ExtResource("2_na553")]
