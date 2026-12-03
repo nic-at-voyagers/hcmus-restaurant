@@ -3,9 +3,9 @@ extends Node3D
 # TramBuoc (Area3D + tram_buoc.gd) nằm bên trong node này và có thể đặt ở vị trí khác nhau.
 # - Phải làm đúng thứ tự: bước 1 -> 2 -> 3. Trạm của bước chưa tới sẽ chỉ hiện gợi ý.
 # - Thành công -> sang bước sau. Thất bại -> làm lại bước đó. ESC -> thoát, giữ tiến độ.
-# - Xong bước cuối -> món vào tay người vừa nấu (player.cam_mon), quay về bước 1.
-# - Tiến độ và "ai đang nấu" do SERVER giữ: người khác có thể làm tiếp bước sau.
-#   Mỗi lúc chỉ một người được nấu món này.
+# - Xong bước cuối -> món vào tay người vừa nấu (player.cam_mon), người đó quay về bước 1.
+# - MỖI NGƯỜI CHƠI CÓ TIẾN ĐỘ RIÊNG, và nhiều người được nấu cùng lúc ở cùng một trạm.
+#   Server giữ tiến độ của từng người (theo peer id) và chỉ gửi tiến độ về đúng máy của người đó.
 #
 # Cấu trúc:
 #   BepPho (Node3D, script này)
@@ -22,9 +22,12 @@ const NHOM_NGUOI_CHOI_LOCAL := "nguoi_choi_local"
 
 var cac_tram: Array = []        # các TramBuoc, sắp theo thu_tu
 
-# --- Trạng thái đồng bộ (server quyết định, gửi xuống mọi máy) ---
+# --- Chỉ dùng trên SERVER: tiến độ riêng của từng người chơi ---
+var _tien_do: Dictionary = {}   # peer id -> bước hiện tại của người đó (0 = bước 1)
+var _dang_nau: Dictionary = {}  # peer id -> bước người đó đang mở minigame
+
+# --- Trên mọi máy: tiến độ của người chơi Ở MÁY NÀY (server gửi riêng về) ---
 var buoc_hien_tai: int = 0
-var nguoi_dang_dung: int = 0    # peer id đang nấu, 0 = trống
 
 # --- Chỉ dùng trên máy đang mở minigame ---
 var _lop_ui: CanvasLayer
@@ -50,10 +53,8 @@ func goi_y_cho_tram(tram: Node, nguoi_choi: Node) -> String:
 	var i := cac_tram.find(tram)
 	if i == -1 or cac_tram.is_empty():
 		return ""
-	if nguoi_dang_dung != 0 and nguoi_dang_dung != multiplayer.get_unique_id():
-		return "%s: có người đang nấu" % mon
 	if i != buoc_hien_tai:
-		return "%s - %s (bước %d/%d)\nĐang ở bước %d: %s" % [
+		return "%s - %s (bước %d/%d)\nBạn đang ở bước %d: %s" % [
 			mon, tram.ten_buoc, i + 1, cac_tram.size(),
 			buoc_hien_tai + 1, cac_tram[buoc_hien_tai].ten_buoc]
 	if _la_buoc_cuoi(i) and nguoi_choi.get("mon_dang_cam") != "":
@@ -82,14 +83,13 @@ func _xin_dung(buoc: int) -> void:
 	if not multiplayer.is_server():
 		return
 	var nguoi_gui := _nguoi_gui()
-	if nguoi_dang_dung != 0 and nguoi_dang_dung != nguoi_gui:
-		_tra_loi_xin_dung.rpc_id(nguoi_gui, false, buoc, "Có người đang nấu %s" % mon)
-		return
-	if buoc != buoc_hien_tai:
+	var buoc_cua_nguoi: int = _tien_do.get(nguoi_gui, 0)
+	if buoc != buoc_cua_nguoi:
+		_dong_bo.rpc_id(nguoi_gui, buoc_cua_nguoi)  # máy đó bị lệch -> gửi lại tiến độ đúng
 		_tra_loi_xin_dung.rpc_id(nguoi_gui, false, buoc, "Chưa tới bước này")
 		return
-	nguoi_dang_dung = nguoi_gui
-	_dong_bo.rpc(buoc_hien_tai, nguoi_dang_dung)
+	# Không khoá trạm: ai cũng được nấu, kể cả khi người khác đang nấu cùng trạm
+	_dang_nau[nguoi_gui] = buoc
 	_tra_loi_xin_dung.rpc_id(nguoi_gui, true, buoc, "")
 
 
@@ -99,30 +99,34 @@ func _bao_ket_qua(thanh_cong: bool, huy: bool) -> void:
 	if not multiplayer.is_server():
 		return
 	var nguoi_gui := _nguoi_gui()
-	if nguoi_gui != nguoi_dang_dung:
+	if not _dang_nau.has(nguoi_gui):
+		return  # không mở minigame qua server, hoặc ván đã bị reset giữa chừng
+	var buoc: int = _dang_nau[nguoi_gui]
+	_dang_nau.erase(nguoi_gui)
+	if buoc != _tien_do.get(nguoi_gui, 0):
 		return
-	nguoi_dang_dung = 0
 	if thanh_cong and not huy:
-		buoc_hien_tai += 1
-		if buoc_hien_tai >= cac_tram.size():
-			buoc_hien_tai = 0
+		buoc += 1
+		if buoc >= cac_tram.size():
+			buoc = 0
 			_nhan_mon.rpc_id(nguoi_gui, mon)
-	_dong_bo.rpc(buoc_hien_tai, nguoi_dang_dung)
+		_tien_do[nguoi_gui] = buoc
+	_dong_bo.rpc_id(nguoi_gui, _tien_do.get(nguoi_gui, 0))
 
 
-# GameManager gọi khi bắt đầu / chơi lại ván
+# GameManager gọi khi bắt đầu / chơi lại ván: mọi người về bước 1
 func server_reset() -> void:
 	if not multiplayer.is_server():
 		return
-	buoc_hien_tai = 0
-	nguoi_dang_dung = 0
-	_dong_bo.rpc(buoc_hien_tai, nguoi_dang_dung)
+	_tien_do.clear()
+	_dang_nau.clear()
+	_dong_bo.rpc(0)
 
 
 func _on_peer_disconnected(id: int) -> void:
-	if multiplayer.is_server() and id == nguoi_dang_dung:
-		nguoi_dang_dung = 0
-		_dong_bo.rpc(buoc_hien_tai, nguoi_dang_dung)
+	if multiplayer.is_server():
+		_tien_do.erase(id)
+		_dang_nau.erase(id)
 
 
 func _nguoi_gui() -> int:
@@ -131,10 +135,10 @@ func _nguoi_gui() -> int:
 
 
 # ================= Server -> máy khách =================
+# Gửi riêng cho từng người (rpc_id), riêng server_reset gửi cho tất cả
 @rpc("authority", "call_local", "reliable")
-func _dong_bo(buoc: int, nguoi: int) -> void:
+func _dong_bo(buoc: int) -> void:
 	buoc_hien_tai = buoc
-	nguoi_dang_dung = nguoi
 
 
 @rpc("authority", "call_local", "reliable")

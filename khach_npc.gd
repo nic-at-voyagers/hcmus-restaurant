@@ -20,8 +20,18 @@ const CAC_MODEL: Array[PackedScene] = [
 ## (tab Replication: tích Spawn, Replicate = Never)
 @export var kieu_model := -1:
 	set(gia_tri):
+		if gia_tri == kieu_model:
+			return  # Replicate lỡ để Always/On Change thì không đổi model lại liên tục
 		kieu_model = gia_tri
-		_doi_model()
+		if is_inside_tree():
+			# Client nhận giá trị lúc khách ĐANG được thêm vào scene: lúc đó Godot cấm thêm/xoá node con,
+			# nên phải đợi hết khung hình rồi mới đổi
+			_doi_model.call_deferred()
+		else:
+			_doi_model()  # server: gán trước add_child, đổi ngay được
+
+var _model_dang_dung: int = -1   # chỉ số model đã thực sự được thay vào
+var _anim_hien_tai: String = ""  # để phát lại animation đang chạy sau khi đổi model
 
 signal da_goi_mon(npc: Node, order: Dictionary)   # order cùng định dạng với order_board.gd
 signal da_nhan_mon(npc: Node, dung_mon: bool)      # phát cho cả giao đúng và giao sai
@@ -571,16 +581,27 @@ func chon_model_ngau_nhien() -> void:
 	kieu_model = randi() % CAC_MODEL.size()
 
 
-# Thay node model trong scene bằng CAC_MODEL[kieu_model].
-# Chạy trong setter của kieu_model, tức là trước _ready(), nên biến @onready "anim" sẽ tìm thấy
-# AnimationPlayer của model mới. Các model dùng chung bộ xương và tên animation.
+# Thay node model trong scene bằng CAC_MODEL[kieu_model]. Các model dùng chung bộ xương và tên animation.
+# - Server: chạy trước add_child (trước _ready), biến @onready "anim" tự lấy AnimationPlayer của model mới.
+# - Client: chạy deferred sau _ready, nên phải tìm lại AnimationPlayer và phát lại animation đang chạy.
 func _doi_model() -> void:
-	if kieu_model < 0 or kieu_model >= CAC_MODEL.size():
+	if kieu_model < 0 or kieu_model >= CAC_MODEL.size() or kieu_model == _model_dang_dung:
 		return
+	if not is_inside_tree() and get_parent() != null:
+		return  # đang bị gỡ khỏi scene, bỏ qua
 	var cu := _tim_node_model()
 	if cu == null:
 		push_warning("Khách %s: không tìm thấy node model để đổi (ten_node_model = \"%s\")" % [name, ten_node_model])
 		return
+	# Ghi lại animation đang chạy của model cũ TRƯỚC khi xoá nó
+	var vi_tri_anim := 0.0
+	var anim_da_chay_xong := false
+	if is_instance_valid(anim):
+		if anim.is_playing():
+			vi_tri_anim = anim.current_animation_position
+		elif anim.assigned_animation != "":
+			anim_da_chay_xong = true  # vd: đã ngồi xong, đang giữ khung cuối
+
 	var moi: Node3D = CAC_MODEL[kieu_model].instantiate()
 	moi.name = cu.name          # giữ nguyên tên để các đường dẫn tới model vẫn đúng
 	moi.transform = cu.transform
@@ -590,10 +611,17 @@ func _doi_model() -> void:
 	cu.free()                   # free ngay (không queue_free) để không bị trùng tên
 	cha.add_child(moi)
 	cha.move_child(moi, vi_tri)
-	# Nếu bị đổi sau khi đã _ready (không nên xảy ra) thì cập nhật lại AnimationPlayer
+	_model_dang_dung = kieu_model
+
+	# Đã qua _ready (client): biến anim đang trỏ vào AnimationPlayer của model cũ vừa bị xoá -> lấy lại
 	if is_node_ready():
-		anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
+		anim = moi.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		_cai_dat_lap_animation()
+		var ten := _anim_hien_tai if _anim_hien_tai != "" else anim_dung_yen
+		_phat_animation_local(ten)
+		if is_instance_valid(anim) and anim.has_animation(ten):
+			var do_dai := anim.get_animation(ten).length
+			anim.seek(do_dai if anim_da_chay_xong else minf(vi_tri_anim, do_dai), true)
 
 
 func _tim_node_model() -> Node3D:
@@ -609,7 +637,7 @@ func _tim_node_model() -> Node3D:
 # ---------------- Animation ----------------
 # Animation idle và walk cần lặp lại
 func _cai_dat_lap_animation() -> void:
-	if anim == null:
+	if not is_instance_valid(anim):
 		return
 	for ten in [anim_dung_yen, anim_di_bo]:
 		if anim.has_animation(ten):
@@ -621,13 +649,15 @@ func _cai_dat_lap_animation() -> void:
 
 
 func _do_dai_animation(ten: String) -> float:
-	if anim == null or not anim.has_animation(ten):
+	if not is_instance_valid(anim) or not anim.has_animation(ten):
 		return 0.0
 	return anim.get_animation(ten).length / maxf(anim.speed_scale, 0.01)
 
 
 func _phat_animation_local(ten: String) -> void:
-	if anim == null or ten == "" or not anim.has_animation(ten):
+	if ten != "":
+		_anim_hien_tai = ten
+	if not is_instance_valid(anim) or ten == "" or not anim.has_animation(ten):
 		return
 	anim.play(ten)
 

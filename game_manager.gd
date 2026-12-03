@@ -71,6 +71,11 @@ func _process(delta: float) -> void:
 func _het_gio() -> void:
 	set_process(false)
 	khach_spawner.dung(true)  # dừng spawn và xoá khách
+	# Dừng sự kiện bất ngờ để popup không hiện trên màn hình tổng kết
+	# (chơi lại thì network.start_game() gọi RandomEvents.bat_dau() như cũ)
+	var su_kien := network.get_node_or_null("RandomEvents")
+	if su_kien:
+		su_kien.dung()
 	_xoa_het_order()
 	_ket_thuc_van.rpc(GameScore.total_score)
 
@@ -92,6 +97,11 @@ func _bat_dau_van_moi_may(tong_giay: int) -> void:
 	hud.set_crosshair_visible(true)
 	order_board.show()
 	pause_menu.set_process_unhandled_key_input(true)
+
+	# Ván mới: bỏ món còn cầm từ ván trước
+	var nguoi_choi := _nguoi_choi_local()
+	if nguoi_choi and nguoi_choi.mon_dang_cam != "":
+		nguoi_choi.bo_mon()
 
 
 @rpc("authority", "call_local", "reliable")
