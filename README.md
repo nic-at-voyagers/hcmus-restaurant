@@ -27,7 +27,7 @@
 
 ## Download
 __Cách 1:__
-|[Windows x86_64](https://github.com/nic-at-voyagers/hcmus-restaurant/releases/download/v1.0.1/restayrant.exe) | [Linux](https://github.com/nic-at-voyagers/hcmus-restaurant/releases/download/v1.0.1/restayant.x86_64)|
+|[Windows x86_64](https://github.com/nic-at-voyagers/hcmus-restaurant/releases/download/latest/restayrant.exe) | [Linux](https://github.com/nic-at-voyagers/hcmus-restaurant/releases/download/latest/restayant.x86_64)|
 |-|-|
 
 __Cách 2:__
