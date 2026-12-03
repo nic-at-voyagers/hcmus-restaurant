@@ -48,6 +48,16 @@ export/convert_text_resources_to_binary=false
 
 enabled=PackedStringArray("res://addons/godot-neovim/plugin.cfg", "res://addons/godot_state_charts/plugin.cfg", "res://addons/input_helper/plugin.cfg", "res://addons/quick_audio/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://addons/cogito/Components/": "green",
+"res://addons/cogito/DemoScenes/": "orange",
+"res://addons/cogito/Localization/": "purple",
+"res://addons/cogito/PackedScenes/": "blue",
+"res://addons/cogito/Scripts/": "gray"
+}
+
 [filesystem]
 
 import/blender/enabled=false
