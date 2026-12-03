@@ -8,3 +8,8 @@
 ![Godot Engine](https://img.shields.io/badge/Godot_Engine-478cbf?style=for-the-badge&logo=godotengine&logoColor=%23ffffff)
 </div>
 
+
+
+<img src="docs/img/hcmus.jpeg"/>
+<img src="docs/img/restayrant-1.png"/>
+<img src="docs/img/restayrant-2.png"/>
