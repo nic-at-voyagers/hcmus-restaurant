@@ -4,6 +4,24 @@ extends CharacterBody3D
 # còn bong bóng thoại, animation, điểm số và âm thanh nhận qua RPC.
 
 const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
+const CAC_MODEL: Array[PackedScene] = [
+	preload("res://khach_npc_model.glb"),
+	preload("res://khach_ao_trang_quan_den.glb"),
+	preload("res://khach_ao_do_quan_den.glb"),
+	preload("res://khach_ao_den_quan_xanh_den.glb"),
+	preload("res://khach_npc_model_base.glb")
+]
+
+## Tên node model trong khach_npc.tscn. Không tìm thấy tên này thì tự lấy node con đầu tiên có AnimationPlayer
+@export var ten_node_model := "Model"
+
+## Chỉ số trong CAC_MODEL (-1 = giữ model có sẵn trong scene).
+## Server gán qua chon_model_ngau_nhien() trước khi add_child; MultiplayerSynchronizer gửi sang client lúc spawn
+## (tab Replication: tích Spawn, Replicate = Never)
+@export var kieu_model := -1:
+	set(gia_tri):
+		kieu_model = gia_tri
+		_doi_model()
 
 signal da_goi_mon(npc: Node, order: Dictionary)   # order cùng định dạng với order_board.gd
 signal da_nhan_mon(npc: Node, dung_mon: bool)      # phát cho cả giao đúng và giao sai
@@ -543,6 +561,49 @@ func _tim_bong_bong() -> Label3D:
 func _debug(noi_dung: String) -> void:
 	if in_debug:
 		print("[Khách %s] %s" % [name, noi_dung])
+
+
+# ---------------- Model ngẫu nhiên (bộ quần áo) ----------------
+# khach_spawner.gd gọi hàm này trên server, TRƯỚC khi add_child
+func chon_model_ngau_nhien() -> void:
+	if CAC_MODEL.is_empty():
+		return
+	kieu_model = randi() % CAC_MODEL.size()
+
+
+# Thay node model trong scene bằng CAC_MODEL[kieu_model].
+# Chạy trong setter của kieu_model, tức là trước _ready(), nên biến @onready "anim" sẽ tìm thấy
+# AnimationPlayer của model mới. Các model dùng chung bộ xương và tên animation.
+func _doi_model() -> void:
+	if kieu_model < 0 or kieu_model >= CAC_MODEL.size():
+		return
+	var cu := _tim_node_model()
+	if cu == null:
+		push_warning("Khách %s: không tìm thấy node model để đổi (ten_node_model = \"%s\")" % [name, ten_node_model])
+		return
+	var moi: Node3D = CAC_MODEL[kieu_model].instantiate()
+	moi.name = cu.name          # giữ nguyên tên để các đường dẫn tới model vẫn đúng
+	moi.transform = cu.transform
+	var cha := cu.get_parent()
+	var vi_tri := cu.get_index()
+	cha.remove_child(cu)
+	cu.free()                   # free ngay (không queue_free) để không bị trùng tên
+	cha.add_child(moi)
+	cha.move_child(moi, vi_tri)
+	# Nếu bị đổi sau khi đã _ready (không nên xảy ra) thì cập nhật lại AnimationPlayer
+	if is_node_ready():
+		anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
+		_cai_dat_lap_animation()
+
+
+func _tim_node_model() -> Node3D:
+	var theo_ten := get_node_or_null(ten_node_model) as Node3D
+	if theo_ten:
+		return theo_ten
+	for con in get_children():
+		if con is Node3D and con.find_child("AnimationPlayer", true, false) != null:
+			return con
+	return null
 
 
 # ---------------- Animation ----------------

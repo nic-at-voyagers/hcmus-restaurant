@@ -28,6 +28,8 @@ const THOI_GIAN_ROI_DI_TOI_DA := 25.0
 @export var hud_path := NodePath("../HUD")
 ## OrderBoard để thêm/xoá thẻ khi khách sự kiện gọi món (ví dụ Khách khó tính chọn A/B).
 @export var order_board_path := NodePath("../OrderBoard")
+## Màn hình kết thúc ván: khi nó hiện lên thì tự dọn sự kiện (dung()) trên máy đó.
+@export var finish_game_path := NodePath("../Overlay/FinishGame")
 @export_group("Thời gian (giây)")
 @export var lan_dau_toi_thieu := 45.0
 @export var lan_dau_toi_da := 75.0
@@ -70,11 +72,34 @@ var _tween_camera: Tween
 func _ready() -> void:
 	_tao_giao_dien()
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	var finish := get_node_or_null(finish_game_path) as CanvasItem
+	if finish != null:
+		finish.visibility_changed.connect(_on_finish_game_visibility_changed.bind(finish))
+	else:
+		push_warning("RandomEvents: không tìm thấy FinishGame, hãy gọi dung() khi kết thúc ván")
+
+
+# Host -> mọi máy: dọn nhân vật sự kiện còn sót của ván trước (chơi lại), popup, hẹn giờ.
+@rpc("authority", "call_local", "reliable")
+func _don_dep_moi_may() -> void:
+	dung()
+
+
+# Hết ván (màn hình FinishGame hiện ra trên máy này): xoá nhân vật sự kiện, đóng popup, dừng hẹn giờ.
+func _on_finish_game_visibility_changed(finish: CanvasItem) -> void:
+	if finish.visible:
+		dung()
 
 ## Server gọi khi bắt đầu ván (network_manager.start_game).
 func bat_dau() -> void:
 	if not multiplayer.is_server():
 		return
+	# "Chơi lại" (menu tạm dừng / màn hình kết thúc) đều đi qua start_game() -> bat_dau():
+	# dọn sự kiện của ván trước trên mọi máy rồi mới bật hẹn giờ cho ván mới.
+	if _dang_ket_noi():
+		_don_dep_moi_may.rpc()
+	else:
+		dung()
 	_dang_chay = true
 	_hen_gio = randf_range(lan_dau_toi_thieu, lan_dau_toi_da)
 	_noi_tin_hieu_order_board()
@@ -86,6 +111,9 @@ func bat_dau() -> void:
 ## Gọi trên MỌI máy khi rời phòng hoặc hết ván: dọn nhân vật, đóng popup, trả camera.
 func dung() -> void:
 	_dang_chay = false
+	# Hết ván / chơi lại / rời phòng: không đụng tới dang_choi của người đang mở popup,
+	# để game_manager (khoá khi hết ván) và start_game (bat_dau_choi khi chơi lại) quyết định.
+	_player_bi_khoa = null
 	_dong_popup(false)
 	for uid in _npcs.keys():
 		_xoa_npc(uid)

@@ -8,7 +8,7 @@ extends Node
 const GameplaySfx = preload("res://ui/gameplay_sfx.gd")
 const NHOM_NGUOI_CHOI_LOCAL := "nguoi_choi_local"  # player.gd tự vào group này trên máy của mình
 
-@export var thoi_gian_van: int = 600  # giây (15 phút)
+@export var thoi_gian_van: int = 600  # giây (10 phút)
 
 @onready var network: Node = get_parent()
 @onready var hud: CanvasLayer = $"../HUD"
@@ -28,8 +28,10 @@ func _ready() -> void:
 	khach_spawner.order_board = order_board
 
 	_an_giao_dien_van()
-	# ESC chỉ mở menu tạm dừng khi đang trong ván (không mở ở menu chính / phòng chờ)
-	pause_menu.set_process_unhandled_key_input(false)
+	# ESC chỉ mở menu tạm dừng khi đang trong ván (không mở ở menu chính / phòng chờ).
+	# Gọi trễ: GameManager _ready trước PauseMenu, mà khi PauseMenu sẵn sàng Godot tự bật lại
+	# _unhandled_key_input (script có hàm này) -> tắt ngay bây giờ sẽ bị ghi đè.
+	pause_menu.set_process_unhandled_key_input.call_deferred(false)
 
 	pause_menu.pause_state_changed.connect(_on_pause_state_changed)
 	pause_menu.pause_state_changed.connect(hud._on_pause_menu_pause_state_changed)
