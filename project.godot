@@ -24,12 +24,6 @@ config/icon="uid://oqh8n6vuajmv"
 DebugLine="*uid://dnuvf830j1lrn"
 GameScore="*uid://dbfe32phumr74"
 BackgroundMusic="*uid://cpiitklilyh3"
-CogitoGlobals="*uid://d0q71mnw6am11"
-CogitoGameConfig="*uid://cxtlt4g0h4i3e"
-CogitoSceneManager="*uid://dwd61hyssfy55"
-CogitoQuestManager="*uid://c33l80dv3c6c5"
-MenuTemplateManager="*uid://dru131jwwih1y"
-InputRouter="*uid://byboexsy6hrjq"
 InputHelper="*uid://cholww48njaeh"
 Audio="*uid://cujwm7u5pvogl"
 
@@ -52,17 +46,7 @@ export/convert_text_resources_to_binary=false
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/cogito/plugin.cfg", "res://addons/godot-neovim/plugin.cfg", "res://addons/godot_state_charts/plugin.cfg", "res://addons/input_helper/plugin.cfg", "res://addons/quick_audio/plugin.cfg")
-
-[file_customization]
-
-folder_colors={
-"res://addons/cogito/Components/": "green",
-"res://addons/cogito/DemoScenes/": "orange",
-"res://addons/cogito/Localization/": "purple",
-"res://addons/cogito/PackedScenes/": "blue",
-"res://addons/cogito/Scripts/": "gray"
-}
+enabled=PackedStringArray("res://addons/godot-neovim/plugin.cfg", "res://addons/godot_state_charts/plugin.cfg", "res://addons/input_helper/plugin.cfg", "res://addons/quick_audio/plugin.cfg")
 
 [filesystem]
 
@@ -71,7 +55,6 @@ import/blender/enabled=false
 [gui]
 
 theme/default_theme_scale=2.0
-theme/custom="uid://by44nnjeu6u4n"
 
 [importer_defaults]
 
