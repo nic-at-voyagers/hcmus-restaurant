@@ -8,8 +8,49 @@
 ![Godot Engine](https://img.shields.io/badge/Godot_Engine-478cbf?style=for-the-badge&logo=godotengine&logoColor=%23ffffff)
 </div>
 
+Đây là một game co-op 4 người qua mạng LAN, lấy cảm hứng từ Bánh mì Bách Khoa và Phở Anh Hai. Mục tiêu của game là phục vụ khách hàng, lấy điểm cao nhất, và đối phó với những tình huống bất ngờ.
+
+<table>
+  <tr>
+    <th colspan="2">Showcase</th>
+  </tr>
+  <tr>
+    <td><img src="docs/img/hcmus.jpeg"/></td>
+    <td><img src="docs/img/restayrant-1.png"/></td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/restayrant-2.png"/></td>
+    <td><img src="docs/img/hcmus_restaurant_screenshot4.png"/></td>
+  </tr>
+</table>
 
 
-<img src="docs/img/hcmus.jpeg"/>
-<img src="docs/img/restayrant-1.png"/>
-<img src="docs/img/restayrant-2.png"/>
+## Download
+__Cách 1:__
+|[Windows x86_64]() | [Linux]()|
+|-|-|
+
+__Cách 2:__
+```
+git clone https://nic-at-voyagers/hcmus-restaurant.git
+cd hcmus-restaurant
+```
+
+Vào Godot, sau đó Export theo nền tảng của mình
+
+## Công cụ phát triển
+- Game, bối cảnh 3D: Godot
+- Code: GDscript
+- Quản lý phiên bản: Git + GitHub
+
+## Giấy phép
+
+[GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html), để tránh việc mã nguồn của phần mềm bị đánh cắp hoặc sử dụng vì mục đích sai trái.
+
+## Thành viên
+- Trần Đăng Khoa
+- Nguyễn Hoàng Nam
+- Lưu Khánh Vy
+- Lê Nguyễn Hoàng Nam
+- Dương Gia Thuận
+- Bùi Lâm Sơn
