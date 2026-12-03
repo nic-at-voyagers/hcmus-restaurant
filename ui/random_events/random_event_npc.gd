@@ -1,6 +1,7 @@
-extends Node3D
+extends CharacterBody3D
 ## Nhân vật của một sự kiện bất ngờ. random_event_manager.gd sinh nó trên mọi máy cùng tên node.
-## Server điều khiển di chuyển, các máy khác nội suy theo vị trí server gửi về.
+## Server điều khiển di chuyển (CharacterBody3D + move_and_slide, có trọng lực và va chạm tường,
+## tìm đường bằng NavigationServer3D giống khach_npc.gd); các máy khác nội suy theo vị trí server gửi về.
 
 ## Server: order sau sự kiện đã kết thúc (giao đủ, giao sai, hết giờ, bị từ chối) -> manager cho khách rời đi.
 signal xong_don_hang(npc: Node)
@@ -17,6 +18,15 @@ enum TrangThai { CHO, DANG_XU_LY, XONG, DOI_MON }
 const NHOM_GHE := "ghe_ngoi"         # phải trùng với ghe.gd, khach_npc.gd và khach_spawner.gd
 const META_DANG_DUNG := "dang_dung"  # phải trùng với ghe.gd, khach_npc.gd và khach_spawner.gd
 const THOI_GIAN_DI_TOI_DA := 25.0    # giây, đi mãi chưa tới ghế (kẹt) thì cho ngồi luôn
+const TRONG_LUC := 9.8
+# ---- Đường đi (giống khach_npc.gd) ----
+const KHOANG_CACH_TOI_DIEM := 0.3        # mét, tới gần điểm này (mặt phẳng ngang) là coi như đã qua
+const THOI_GIAN_TINH_LAI_DUONG := 2.0    # giây, tính lại đường định kỳ
+const THOI_GIAN_CHO_DUONG := 0.5         # giây, chờ trước khi thử tính lại khi chưa có đường
+const THOI_GIAN_KIEM_TRA_KET := 0.8      # giây, chu kỳ kiểm tra bị kẹt
+const QUANG_DUONG_TOI_THIEU := 0.15      # mét, đi được ít hơn mức này trong một chu kỳ là bị kẹt
+const THOI_GIAN_LACH := 0.4              # giây, thời gian lách ra khỏi chỗ kẹt
+const KHOANG_CACH_NGOI_KHI_KET := 1.5    # mét, kẹt nhiều lần mà cách ghế ít hơn mức này thì ngồi luôn
 const MON_PHU := "Trà đá"            # giống khach_npc.gd
 
 ## Hitbox nằm ở layer 8 (lop_tuong_tac của player.gd). RayCast của player trúng Hitbox,
@@ -25,11 +35,16 @@ const MON_PHU := "Trà đá"            # giống khach_npc.gd
 @export var event_id: StringName
 @export var ten_hien_thi := ""
 @export var toc_do := 2.0
+@export var gia_toc := 10.0         # m/s², giống khach_npc.gd
+@export var toc_do_xoay := 8.0
 ## Cách Marker ghế bao nhiêu mét (mặt phẳng ngang) thì ngồi xuống, giống khach_npc.gd.
 @export var khoang_cach_ngoi := 0.7
 ## Gắn model thật vào đây (ví dụ model của khách) để thay hình nhân tạm.
 ## AnimationPlayer ở bất kỳ đâu bên trong model (kể cả trong .glb) sẽ được tự tìm.
 @export var model_scene: PackedScene
+## Xoay model_scene quanh trục Y (độ). Model khách (khach_npc_model_base) vốn nhìn về -Z,
+## trùng hướng đi của nhân vật nên để 0. Model nào nhìn về +Z thì đặt 180.
+@export var xoay_model_do: float = 0.0
 
 @export_group("Gọi món sau sự kiện")
 ## Khác rỗng: khách vào quán như khách thường và gọi món này trước (ví dụ Gordon gọi "Phở bò").
@@ -100,6 +115,18 @@ var _dang_di := false
 var _dang_dung_len := false
 var anim: AnimationPlayer
 var _thoi_gian_di := 0.0
+var _duong_di := PackedVector3Array()
+var _chi_so_diem := 0
+var _co_duong := false
+var _dem_cho_duong := 0.0
+var _dem_tinh_lai_duong := 0.0
+var _dem_ket := 0.0
+var _vi_tri_moc := Vector3.ZERO
+var _so_lan_ket := 0
+var _dem_lach := 0.0
+var _huong_lach := Vector3.ZERO
+var _layer_goc := 1
+var _mask_goc := 1
 var _vi_tri_mang := Vector3.ZERO
 var _goc_mang := 0.0
 var _co_vi_tri_mang := false
@@ -108,18 +135,28 @@ var _co_vi_tri_mang := false
 @onready var _ten: Label3D = $NameLabel
 @onready var _dau_hieu: Label3D = $Marker
 @onready var _diem_nhin: Marker3D = $HeadPoint
-@onready var _agent: NavigationAgent3D = $NavAgent
 @onready var bong_bong: Label3D = get_node_or_null("BongBong") as Label3D
 
 func _ready() -> void:
+	_layer_goc = collision_layer
+	_mask_goc = collision_mask
 	if ten_hien_thi != "":
 		_ten.text = ten_hien_thi
+	var model: Node = null
 	if model_scene != null:
+		# Ẩn hình nhân tạm: chỉ ẩn node hiển thị (Node3D); AnimationPlayer... không có hide()
 		for con in _model.get_children():
-			con.hide()
-		_model.add_child(model_scene.instantiate())
-	# Tìm sau khi đã gắn model_scene, vì AnimationPlayer thường nằm trong model
-	anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if con is Node3D:
+				(con as Node3D).hide()
+		model = model_scene.instantiate()
+		if model is Node3D:
+			(model as Node3D).rotation_degrees.y = xoay_model_do
+		_model.add_child(model)
+	# Tìm sau khi đã gắn model_scene; ưu tiên AnimationPlayer của model vừa gắn (model đặt sẵn đã bị ẩn)
+	if model != null:
+		anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if anim == null:
+		anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
 	_cai_dat_lap_animation()
 	_phat_animation_local(anim_dung_yen)
 	if goi_mon_truoc_su_kien != "":
@@ -219,7 +256,11 @@ func di_toi(dich: Vector3) -> void:
 	_dich = dich
 	_dang_di = true
 	_thoi_gian_di = 0.0
-	_agent.target_position = dich
+	_so_lan_ket = 0
+	_dem_ket = 0.0
+	_dem_lach = 0.0
+	_vi_tri_moc = global_position
+	_tinh_duong()
 	_phat_animation.rpc(anim_di_bo)
 
 ## Rời quán: đang ngồi thì phát animation đứng dậy, đợi xong mới trả ghế và đi (giống khach_npc.gd).
@@ -237,11 +278,18 @@ func roi_di(dich: Vector3) -> void:
 				return
 		_dang_dung_len = false
 	tra_ghe()  # trả ghế khi đã đứng dậy để khách thường dùng được
+	# Bật lại va chạm khi đã đứng dậy (giống khach_npc.gd)
+	collision_layer = _layer_goc
+	collision_mask = _mask_goc
 	di_toi(dich)
 
 func _ngoi_xuong() -> void:
 	_dang_di = false
 	dang_ngoi = true
+	velocity = Vector3.ZERO
+	# Tắt va chạm khi ngồi để không cản người chơi (giống khach_npc.gd)
+	collision_layer = 0
+	collision_mask = 0
 	# Giống khach_npc.gd: đặt đúng chỗ ngồi và quay mặt theo hướng -Z của ghế (nhìn vào bàn)
 	global_position = ghe.vi_tri_ngoi() if ghe.has_method("vi_tri_ngoi") else ghe.global_position
 	rotation.y = ghe.global_rotation.y
@@ -297,39 +345,125 @@ func _physics_process(delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, _goc_mang, t)
 
 func _di_chuyen(delta: float) -> void:
-	# Đứng yên khi đang nói chuyện với người chơi.
-	if not _dang_di or trang_thai == TrangThai.DANG_XU_LY:
+	# Đang ngồi / đang đứng dậy: đứng yên tại ghế (va chạm đã tắt nên không áp trọng lực)
+	if dang_ngoi or _dang_dung_len:
+		velocity = Vector3.ZERO
 		return
-	_thoi_gian_di += delta
-	var dang_toi_ghe := is_instance_valid(ghe) and not dang_roi_di
-	if dang_toi_ghe:
-		var cach_ghe := Vector2(ghe.global_position.x - global_position.x, ghe.global_position.z - global_position.z).length()
-		# Ghế thường nằm trong lỗ navmesh nên không đứng đúng Marker được: tới gần là ngồi.
-		if cach_ghe < khoang_cach_ngoi or _thoi_gian_di >= THOI_GIAN_DI_TOI_DA:
-			_ngoi_xuong()
-			return
-	var tiep := _dich
-	var ban_do := _agent.get_navigation_map()
-	if ban_do.is_valid() and NavigationServer3D.map_get_iteration_id(ban_do) > 0:
-		if _agent.is_navigation_finished():
-			if dang_toi_ghe:
-				_ngoi_xuong()
-			else:
-				_dung_lai()
-			return
-		tiep = _agent.get_next_path_position()
-	var phang := tiep - global_position
-	phang.y = 0.0
-	if phang.length_squared() > 0.0001:
-		rotation.y = atan2(-phang.x, -phang.z)
-	global_position = global_position.move_toward(tiep, toc_do * delta)
-	var con_lai := _dich - global_position
-	con_lai.y = 0.0
-	if con_lai.length() <= 0.35:
+	velocity.y = 0.0 if is_on_floor() else velocity.y - TRONG_LUC * delta
+	var mong_muon := Vector3.ZERO
+	# Đứng yên (chỉ chịu trọng lực) khi đang nói chuyện với người chơi
+	if _dang_di and trang_thai != TrangThai.DANG_XU_LY:
+		_thoi_gian_di += delta
+		var dang_toi_ghe := is_instance_valid(ghe) and not dang_roi_di
 		if dang_toi_ghe:
+			var cach_ghe := _khoang_cach_ngang(ghe.global_position)
+			# Ghế thường nằm trong lỗ navmesh nên không đứng đúng Marker được: tới gần là ngồi
+			if cach_ghe < khoang_cach_ngoi or _thoi_gian_di >= THOI_GIAN_DI_TOI_DA \
+					or (_so_lan_ket >= 2 and cach_ghe < KHOANG_CACH_NGOI_KHI_KET):
+				_ngoi_xuong()
+				return
+		elif _thoi_gian_di >= THOI_GIAN_DI_TOI_DA:
+			_dung_lai()
+		if _dang_di:
+			mong_muon = _huong_mong_muon(delta)
+			if dang_ngoi:
+				return  # vừa tới ghế và ngồi xuống trong _huong_mong_muon
+	var ngang := Vector3(velocity.x, 0.0, velocity.z).move_toward(mong_muon, gia_toc * delta)
+	velocity.x = ngang.x
+	velocity.z = ngang.z
+	if ngang.length() > 0.1:
+		rotation.y = lerp_angle(rotation.y, atan2(-ngang.x, -ngang.z), toc_do_xoay * delta)
+	move_and_slide()
+	if mong_muon != Vector3.ZERO and _dem_lach <= 0.0:
+		_kiem_tra_ket(delta)
+	else:
+		_dem_ket = 0.0
+		_vi_tri_moc = global_position
+
+
+# Vận tốc mong muốn theo đường đi; tới nơi thì ngồi xuống / đứng lại
+func _huong_mong_muon(delta: float) -> Vector3:
+	if _dem_lach > 0.0:
+		# Đang lách ra khỏi chỗ kẹt, lách xong thì tính lại đường
+		_dem_lach -= delta
+		if _dem_lach <= 0.0:
+			_tinh_duong()
+		return _huong_lach * toc_do * 0.7
+	if not _co_duong:
+		# Chưa có đường: đứng yên rồi thử lại (không đi thẳng để khỏi xuyên tường)
+		_dem_cho_duong -= delta
+		if _dem_cho_duong <= 0.0:
+			_so_lan_ket += 1
+			_tinh_duong()
+		return Vector3.ZERO
+	_dem_tinh_lai_duong += delta
+	if _dem_tinh_lai_duong >= THOI_GIAN_TINH_LAI_DUONG:
+		_tinh_duong()
+	while _chi_so_diem < _duong_di.size() and _khoang_cach_ngang(_duong_di[_chi_so_diem]) < KHOANG_CACH_TOI_DIEM:
+		_chi_so_diem += 1
+	if _chi_so_diem >= _duong_di.size() or _khoang_cach_ngang(_dich) < 0.35:
+		if is_instance_valid(ghe) and not dang_roi_di:
 			_ngoi_xuong()
 		else:
 			_dung_lai()
+		return Vector3.ZERO
+	var huong := _duong_di[_chi_so_diem] - global_position
+	huong.y = 0.0
+	return huong.normalized() * toc_do if huong.length() > 0.001 else Vector3.ZERO
+
+
+func _tinh_duong() -> void:
+	_dem_tinh_lai_duong = 0.0
+	_chi_so_diem = 0
+	var ban_do := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_iteration_id(ban_do) == 0:
+		_duong_di = PackedVector3Array()
+	else:
+		_duong_di = NavigationServer3D.map_get_path(ban_do, global_position, _dich, true)
+	_co_duong = not _duong_di.is_empty()
+	if not _co_duong:
+		_dem_cho_duong = THOI_GIAN_CHO_DUONG
+
+
+func _khoang_cach_ngang(diem: Vector3) -> float:
+	return Vector2(diem.x - global_position.x, diem.z - global_position.z).length()
+
+
+# Mỗi chu kỳ kiểm tra có nhích được không; không nhích được thì lách sang bên rồi tính lại đường
+func _kiem_tra_ket(delta: float) -> void:
+	_dem_ket += delta
+	if _dem_ket < THOI_GIAN_KIEM_TRA_KET:
+		return
+	var da_di := _khoang_cach_ngang(_vi_tri_moc)
+	_dem_ket = 0.0
+	_vi_tri_moc = global_position
+	if da_di >= QUANG_DUONG_TOI_THIEU:
+		return
+	_so_lan_ket += 1
+	_huong_lach = _tim_huong_lach()
+	_dem_lach = THOI_GIAN_LACH
+
+
+# Hướng lách: lùi khỏi vật cản một chút và trượt dọc theo nó về phía đích (giống khach_npc.gd)
+func _tim_huong_lach() -> Vector3:
+	var toi_dich := _dich - global_position
+	toi_dich.y = 0.0
+	var phap_tuyen := Vector3.ZERO
+	for i in get_slide_collision_count():
+		var n := get_slide_collision(i).get_normal()
+		n.y = 0.0
+		if n.length() > phap_tuyen.length():
+			phap_tuyen = n
+	if phap_tuyen.length() < 0.01:
+		var ben := toi_dich.cross(Vector3.UP)
+		if ben.length() < 0.01:
+			return Vector3.ZERO
+		return ben.normalized() * (1.0 if randf() < 0.5 else -1.0)
+	phap_tuyen = phap_tuyen.normalized()
+	var tiep_tuyen := phap_tuyen.cross(Vector3.UP)
+	if tiep_tuyen.dot(toi_dich) < 0.0:
+		tiep_tuyen = -tiep_tuyen
+	return (phap_tuyen * 0.6 + tiep_tuyen).normalized()
 
 
 # ---------------- Gọi món sau sự kiện (server) ----------------

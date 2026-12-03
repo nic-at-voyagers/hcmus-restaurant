@@ -3,6 +3,7 @@ extends Node
 # - Vào game: spawn 1 khách ngay lập tức.
 # - Khoảng cách giữa các khách bắt đầu ở 45 giây và giảm đều xuống 20 giây sau 15 phút, sau đó giữ 20 giây.
 # - Hết ghế trống (không còn Marker nào trong group ghe_ngoi chưa có người) thì bỏ qua lượt spawn đó.
+# - Mỗi khách được chọn ngẫu nhiên 1 model (bộ quần áo) qua khach_npc.chon_model_ngau_nhien().
 #
 # Gắn vào một Node trong scene nhà hàng (ví dụ "KhachSpawner"), rồi gán các biến export trong Inspector.
 # Bắt đầu: $KhachSpawner.bat_dau()   (gọi trong start_game() của script network, trên server)
@@ -97,6 +98,10 @@ func _spawn_khach() -> void:
 	# thì vị trí đã đúng (tránh khách hiện ở gốc toạ độ 1 khung hình rồi mới nhảy tới cửa)
 	npc.position = npc_container.to_local(diem_spawn.global_position)
 	npc.rotation.y = diem_spawn.global_rotation.y - npc_container.global_rotation.y
+	# Chọn ngẫu nhiên bộ quần áo TRƯỚC khi add_child: kieu_model được MultiplayerSynchronizer
+	# gửi kèm lúc spawn, nên mọi máy đều thấy cùng một model cho khách này
+	if npc.has_method("chon_model_ngau_nhien"):
+		npc.chon_model_ngau_nhien()
 	npc_container.add_child(npc, true)
 
 	npc.da_goi_mon.connect(_on_khach_goi_mon)

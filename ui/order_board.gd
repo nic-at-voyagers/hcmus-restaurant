@@ -16,18 +16,33 @@ var orders: Dictionary = {}
 var cards: Dictionary = {}
 var next_order_number: int = 1
 
-@onready var order_list: HBoxContainer = $OrderList
+## Khoảng cách (px) giữa ô Điểm và thẻ order đầu tiên, và giữa các thẻ.
+@export var khoang_cach_duoi_diem: float = 40
+@export var khoang_cach_the: int = 30
+## Ô Điểm trong HUD để đặt cột thẻ ngay bên dưới.
+@export var hud_path := NodePath("../HUD")
+
+# Cột dọc chứa thẻ (tạo bằng code thay cho hàng ngang $OrderList trong scene).
+# Trong VBoxContainer mỗi thẻ cao theo nội dung riêng: thẻ có nút "Từ chối" không kéo các thẻ khác dài ra.
+var order_list: VBoxContainer
+var _o_diem: Control
+var _rect_cu := Rect2()
+
 @onready var preview_timer: Timer = $PreviewTimer
 
 
 func _ready() -> void:
 	preview_timer.timeout.connect(_on_preview_timer_timeout)
-
-	if dung_du_lieu_mau:
-		_them_the({"id": -1, "order_number": 1, "dish": "Phở bò", "seconds": 30, "accepted": true, "countdown": true})
-		_them_the({"id": -2, "order_number": 2, "dish": "Trà đá", "seconds": 30, "accepted": true, "countdown": true})
-		_them_the({"id": -3, "order_number": 3, "dish": "Cơm tấm", "seconds": 30, "accepted": true, "countdown": true})
-
+	var hang_cu := get_node_or_null("OrderList") as Control
+	if hang_cu != null:
+		hang_cu.hide()
+	order_list = VBoxContainer.new()
+	order_list.name = "OrderColumn"
+	order_list.top_level = true            # đặt theo toạ độ màn hình, không phụ thuộc khung OrderBoard
+	order_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	order_list.add_theme_constant_override("separation", khoang_cach_the)
+	add_child(order_list)
+	_tim_o_diem.call_deferred()
 
 # ---------------- API cho SERVER gọi ----------------
 
@@ -136,6 +151,40 @@ func _on_deny_order(id: int) -> void:
 		yeu_cau_tu_choi_order(id)
 	else:
 		yeu_cau_tu_choi_order.rpc_id(1, id)
+
+
+# ---------------- Vị trí cột thẻ: ngay dưới ô Điểm ----------------
+
+func _tim_o_diem() -> void:
+	var hud := get_node_or_null(hud_path)
+	if hud == null:
+		return
+	var nhan := hud.get_node_or_null("%ScoreLabel") as Control
+	if nhan == null:
+		return
+	# Lấy khung bao quanh chữ "Điểm" (PanelContainer / Panel gần nhất), không có thì dùng chính nhãn
+	_o_diem = nhan
+	var cha := nhan.get_parent()
+	while cha is Control:
+		if cha is PanelContainer or cha is Panel:
+			_o_diem = cha
+			break
+		cha = cha.get_parent()
+
+
+func _process(_delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	var rect := Rect2(Vector2(16, 140), Vector2(360, 0))  # dự phòng khi không tìm thấy ô Điểm
+	if is_instance_valid(_o_diem):
+		var xf := _o_diem.get_global_transform_with_canvas()
+		rect = Rect2(xf.origin, _o_diem.size * xf.get_scale())
+	if rect == _rect_cu:
+		return
+	_rect_cu = rect
+	order_list.global_position = Vector2(rect.position.x, rect.end.y + khoang_cach_duoi_diem)
+	order_list.custom_minimum_size.x = rect.size.x
+	order_list.size.x = rect.size.x
 
 
 func _on_preview_timer_timeout() -> void:

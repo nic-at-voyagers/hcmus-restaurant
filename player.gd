@@ -21,6 +21,13 @@ const PHIM_BO_MON := KEY_Q
 @export_range(1, 32) var lop_tuong_tac: int = 8
 @export var in_debug_tuong_tac := false   # bật để in ra RayCast đang trúng vật gì
 
+@export_group("Chữ món đang cầm (góc dưới phải)")
+@export var cam_mon_cach_phai: float = 64.0    # px từ mép phải màn hình (càng lớn càng lùi vào trái)
+@export var cam_mon_cach_duoi: float = 84.0    # px từ đáy màn hình (càng lớn càng cao)
+@export var cam_mon_co_chu: int = 28
+@export var cam_mon_vien_chu: int = 8          # độ dày viền đen quanh chữ
+@export_group("")
+
 @onready var head: Node3D = $Head
 @onready var ray: RayCast3D = $Head/Camera3D/RayCast3D
 @onready var model: Node3D = $Model
@@ -43,6 +50,7 @@ var _nhan_goi_y: Label
 var _nhan_dang_cam: Label
 var _dem_thong_bao := 0.0
 var _vat_trung_truoc: Object = null      # chỉ dùng cho debug
+var _da_vao_van := false                 # đã vào bếp (bat_dau_choi): mới hiện chữ món đang cầm
 
 # ---- Trạng thái ván & đồng bộ animation ----
 # true = được đi lại (phòng chờ và trong ván). game_manager đặt false khi mở menu tạm dừng
@@ -95,6 +103,10 @@ func _ready():
 func bat_dau_choi() -> void:
 	dang_choi = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Chữ "Tay trống / Đang cầm..." chỉ hiện khi đã vào ván, không hiện ở phòng chờ
+	_da_vao_van = true
+	if _nhan_dang_cam:
+		_nhan_dang_cam.visible = true
 
 
 # Máy khác: phát animation theo giá trị nhận qua MultiplayerSynchronizer
@@ -374,13 +386,18 @@ func _setup_tuong_tac_ui() -> void:
 	_nhan_dang_cam.anchor_right = 1.0
 	_nhan_dang_cam.anchor_top = 1.0
 	_nhan_dang_cam.anchor_bottom = 1.0
-	_nhan_dang_cam.offset_left = -420
-	_nhan_dang_cam.offset_right = -24
-	_nhan_dang_cam.offset_top = -64
-	_nhan_dang_cam.offset_bottom = -24
-	_nhan_dang_cam.add_theme_font_size_override("font_size", 20)
-	_nhan_dang_cam.add_theme_constant_override("outline_size", 6)
+	# Khung rộng đủ cho dòng dài nhất ("Đang cầm: Phở bò + Trà đá   [Q] Bỏ"), cao ~1.6 lần cỡ chữ.
+	# Chữ căn phải nên khung rộng hơn chữ cũng không làm chữ lệch.
+	var cao_khung := cam_mon_co_chu * 1.6
+	_nhan_dang_cam.offset_right = -cam_mon_cach_phai
+	_nhan_dang_cam.offset_left = -cam_mon_cach_phai - cam_mon_co_chu * 22.0
+	_nhan_dang_cam.offset_bottom = -cam_mon_cach_duoi
+	_nhan_dang_cam.offset_top = -cam_mon_cach_duoi - cao_khung
+	_nhan_dang_cam.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_nhan_dang_cam.add_theme_font_size_override("font_size", cam_mon_co_chu)
+	_nhan_dang_cam.add_theme_constant_override("outline_size", cam_mon_vien_chu)
 	_nhan_dang_cam.add_theme_color_override("font_outline_color", Color.BLACK)
+	_nhan_dang_cam.visible = _da_vao_van  # ẩn ở phòng chờ; bat_dau_choi() bật lên khi vào bếp
 	layer.add_child(_nhan_dang_cam)
 	_cap_nhat_ui_cam_mon()
 

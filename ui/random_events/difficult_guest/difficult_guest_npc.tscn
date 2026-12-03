@@ -1,32 +1,11 @@
-[gd_scene format=3 uid="uid://bxad3qb7rrqbw"]
+[gd_scene format=3 uid="uid://dre7g4sj7m0nj"]
 
 [ext_resource type="Script" uid="uid://d3bh5h3sqhy86" path="res://ui/random_events/random_event_npc.gd" id="1_npc"]
-[ext_resource type="PackedScene" uid="uid://0k28du25q4vi" path="res://ui/random_events/difficult_guest/difficult_guess_npc_detailed.tscn" id="2_swlhj"]
+[ext_resource type="PackedScene" uid="uid://c7qq4cop2f0pv" path="res://khach_ao_do_quan_den.glb" id="2_swlhj"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_ao"]
-albedo_color = Color(0.6, 0.16, 0.16, 1)
-
-[sub_resource type="CapsuleMesh" id="Mesh_than"]
-material = SubResource("Mat_ao")
-radius = 0.3
-height = 1.3
-
-[sub_resource type="StandardMaterial3D" id="Mat_da"]
-albedo_color = Color(0.9, 0.72, 0.58, 1)
-
-[sub_resource type="SphereMesh" id="Mesh_dau"]
-material = SubResource("Mat_da")
-radius = 0.22
-height = 0.44
-
-[sub_resource type="StandardMaterial3D" id="Mat_toc"]
-albedo_color = Color(0.2, 0.16, 0.14, 1)
-
-[sub_resource type="SphereMesh" id="Mesh_toc"]
-material = SubResource("Mat_toc")
-radius = 0.235
-height = 0.235
-is_hemisphere = true
+[sub_resource type="CapsuleShape3D" id="Shape_than"]
+radius = 0.25
+height = 1.8
 
 [sub_resource type="BoxMesh" id="Mesh_mui"]
 material = SubResource("Mat_da")
@@ -36,7 +15,7 @@ size = Vector3(0.06, 0.07, 0.08)
 radius = 0.35
 height = 1.85
 
-[node name="DifficultGuestNpc" type="Node3D" unique_id=246577321]
+[node name="DifficultGuestNpc" type="CharacterBody3D" unique_id=541458725]
 script = ExtResource("1_npc")
 event_id = &"difficult_guest"
 ten_hien_thi = "Khách khó tính"
@@ -58,38 +37,23 @@ loi_noi_theo_lua_chon = {
 "c": "Phục vụ kiểu gì thế, tôi chả thèm ăn quán này nữa!"
 }
 
-[node name="Model" type="Node3D" parent="." unique_id=76483562]
-visible = false
+[node name="BodyShape" type="CollisionShape3D" parent="." unique_id=1425541215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_than")
 
-[node name="Than" type="MeshInstance3D" parent="Model" unique_id=478309526]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-mesh = SubResource("Mesh_than")
-
-[node name="Dau" type="MeshInstance3D" parent="Model" unique_id=1160073914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
-mesh = SubResource("Mesh_dau")
-
-[node name="Toc" type="MeshInstance3D" parent="Model" unique_id=1274922600]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.01)
-mesh = SubResource("Mesh_toc")
-
-[node name="Mui" type="MeshInstance3D" parent="Model" unique_id=277057241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.22)
-mesh = SubResource("Mesh_mui")
-
-[node name="Hitbox" type="StaticBody3D" parent="." unique_id=2095324951]
+[node name="Hitbox" type="StaticBody3D" parent="." unique_id=620891269]
 collision_layer = 128
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1438221835]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=505223462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
 shape = SubResource("Shape_va_cham")
 
-[node name="HeadPoint" type="Marker3D" parent="." unique_id=696714247]
+[node name="HeadPoint" type="Marker3D" parent="." unique_id=921791076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
 
-[node name="NameLabel" type="Label3D" parent="." unique_id=1447947809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+[node name="NameLabel" type="Label3D" parent="." unique_id=882769163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.085, 0)
 pixel_size = 0.004
 billboard = 1
 modulate = Color(1, 0.96, 0.88, 1)
@@ -98,7 +62,7 @@ text = "Khách khó tính"
 font_size = 44
 outline_size = 14
 
-[node name="Marker" type="Label3D" parent="." unique_id=1342372293]
+[node name="Marker" type="Label3D" parent="." unique_id=689758232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0)
 pixel_size = 0.004
 billboard = 1
@@ -108,7 +72,7 @@ text = "!"
 font_size = 110
 outline_size = 22
 
-[node name="BongBong" type="Label3D" parent="." unique_id=1603267986]
+[node name="BongBong" type="Label3D" parent="." unique_id=1954171945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 visible = false
 pixel_size = 0.004
@@ -121,9 +85,4 @@ outline_size = 14
 autowrap_mode = 3
 width = 520.0
 
-[node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=1673942556]
-path_desired_distance = 0.5
-target_desired_distance = 0.6
-radius = 0.25
-
-[node name="Character" parent="." unique_id=770835734 instance=ExtResource("2_swlhj")]
+[node name="Model" parent="." unique_id=1948333468 instance=ExtResource("2_swlhj")]
