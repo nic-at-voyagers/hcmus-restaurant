@@ -63,11 +63,13 @@ theme_override_font_sizes/font_size = 22
 text = "Người chơi: 1/4"
 
 [node name="RoomIPPanel" type="PanelContainer" parent="TopBar" unique_id=638782399]
+visible = false
 layout_mode = 2
 size_flags_vertical = 0
 
 [node name="RoomIPLabel" type="Label" parent="TopBar/RoomIPPanel" unique_id=1871491579]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 22
