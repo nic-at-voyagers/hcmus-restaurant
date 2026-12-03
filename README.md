@@ -27,7 +27,7 @@
 
 ## Download
 __Cách 1:__
-|[Windows x86_64]() | [Linux]()|
+|[Windows x86_64](https://github.com/nic-at-voyagers/hcmus-restaurant/releases/download/v1.0.1/restayrant.exe) | [Linux](https://github.com/nic-at-voyagers/hcmus-restaurant/releases/download/v1.0.1/restayant.x86_64)|
 |-|-|
 
 __Cách 2:__
@@ -48,7 +48,7 @@ Vào Godot, sau đó Export theo nền tảng của mình
 [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html), để tránh việc mã nguồn của phần mềm bị đánh cắp hoặc sử dụng vì mục đích sai trái.
 
 ## Thành viên
-- Trần Đăng Khoa
+- Trần Đăng Khoa - Trưởng nhóm
 - Nguyễn Hoàng Nam
 - Lưu Khánh Vy
 - Lê Nguyễn Hoàng Nam
