@@ -155,6 +155,7 @@
 [ext_resource type="Texture2D" uid="uid://cfl6q1dkg3d7r" path="res://assets/3Dscene/flat_images/cam_on_su_chia_se_cua_anh_chi.png" id="152_ngi4e"]
 [ext_resource type="Texture2D" uid="uid://c1gbd8b5elcq8" path="res://assets/3Dscene/flat_images/tu_duy_di.jpg" id="153_fsbum"]
 [ext_resource type="Texture2D" uid="uid://dvhb0cnpwt1al" path="res://assets/3Dscene/flat_images/da_tu_duy.png" id="154_bhx46"]
+[ext_resource type="Texture2D" uid="uid://bxktcu787kxqe" path="res://assets/3Dscene/flat_images/dau_ngoc_ha_duong.png" id="154_qlrkj"]
 [ext_resource type="Texture2D" uid="uid://c2kwseiiiqg41" path="res://assets/3Dscene/flat_images/tu_duy_that_chua.png" id="155_6trqe"]
 [ext_resource type="Texture2D" uid="uid://d4m2876h0g7ak" path="res://assets/3Dscene/flat_images/tu_duy_that_roi.png" id="156_ujjxp"]
 [ext_resource type="Texture2D" uid="uid://d3ff5rw2upmtm" path="res://assets/3Dscene/flat_images/chiu_thua.png" id="157_55846"]
@@ -1978,6 +1979,9 @@ albedo_texture = ExtResource("151_8fuog")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkekx"]
 albedo_texture = ExtResource("152_ngi4e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tkrgi"]
+albedo_texture = ExtResource("154_qlrkj")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qlrkj"]
 albedo_texture = ExtResource("153_fsbum")
@@ -4105,7 +4109,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.405242, 0, 8.1560135)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.465585, 0, 8.399808)
 
 [node name="Posters" type="Node3D" parent="." unique_id=2119866595]
-metadata/_edit_group_ = true
 
 [node name="an_oan_giang_ho" type="MeshInstance3D" parent="Posters" unique_id=922107335]
 transform = Transform3D(-1.0521475e-07, 1, -4.0299838e-08, 0, -4.371139e-08, -0.92195284, -2.407033, -4.371139e-08, 1.7615619e-15, -10.0728245, 4.5629535, 4.3816504)
@@ -4117,9 +4120,14 @@ transform = Transform3D(-1.05734685e-07, 1.466, -6.408089e-08, 0, -6.408089e-08,
 material_override = SubResource("StandardMaterial3D_ixhnq")
 mesh = SubResource("PlaneMesh_8b3oo")
 
-[node name="an_oan_giang_ho3" type="MeshInstance3D" parent="Posters" unique_id=923047361]
+[node name="cam_on_su_chia_se" type="MeshInstance3D" parent="Posters" unique_id=923047361]
 transform = Transform3D(-8.077697e-08, -1.4659998, 6.4080886e-08, 0, -6.4080886e-08, -1.4659998, 1.8479615, -6.40809e-08, 2.8010651e-15, 12.295214, 3.9774375, -4.395336)
 material_override = SubResource("StandardMaterial3D_kkekx")
+mesh = SubResource("PlaneMesh_8b3oo")
+
+[node name="dau_ngoc_ha_duong" type="MeshInstance3D" parent="Posters" unique_id=1420368353]
+transform = Transform3D(-8.077697e-08, -1.4659998, 6.4080886e-08, 0, -6.4080886e-08, -1.4659998, 1.8479615, -6.40809e-08, 2.8010651e-15, 12.295214, 3.0069914, -8.400204)
+material_override = SubResource("StandardMaterial3D_tkrgi")
 mesh = SubResource("PlaneMesh_8b3oo")
 
 [node name="tu_duy_di" type="MeshInstance3D" parent="Posters" unique_id=2132564552]
