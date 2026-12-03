@@ -48,7 +48,7 @@ Vào Godot, sau đó Export theo nền tảng của mình
 [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html), để tránh việc mã nguồn của phần mềm bị đánh cắp hoặc sử dụng vì mục đích sai trái.
 
 ## Thành viên
-- Trần Đăng Khoa
+- Trần Đăng Khoa - Trưởng nhóm
 - Nguyễn Hoàng Nam
 - Lưu Khánh Vy
 - Lê Nguyễn Hoàng Nam
