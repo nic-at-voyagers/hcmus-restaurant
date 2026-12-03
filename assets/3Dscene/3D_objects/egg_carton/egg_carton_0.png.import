@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://djttfpjcdce5b"
 path.s3tc="res://.godot/imported/egg_carton_0.png-155d72a184f7e618a88c703fed4a8312.s3tc.ctex"
-path.etc2="res://.godot/imported/egg_carton_0.png-155d72a184f7e618a88c703fed4a8312.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/egg_carton/egg_carton_0.png"
-dest_files=["res://.godot/imported/egg_carton_0.png-155d72a184f7e618a88c703fed4a8312.s3tc.ctex", "res://.godot/imported/egg_carton_0.png-155d72a184f7e618a88c703fed4a8312.etc2.ctex"]
+dest_files=["res://.godot/imported/egg_carton_0.png-155d72a184f7e618a88c703fed4a8312.s3tc.ctex"]
 
 [params]
 

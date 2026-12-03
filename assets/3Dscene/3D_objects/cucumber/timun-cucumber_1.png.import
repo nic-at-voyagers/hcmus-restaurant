@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cepnke8aw3ex8"
 path.s3tc="res://.godot/imported/timun-cucumber_1.png-92cc1603e51043261d6bb1cc0846d06a.s3tc.ctex"
-path.etc2="res://.godot/imported/timun-cucumber_1.png-92cc1603e51043261d6bb1cc0846d06a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/cucumber/timun-cucumber_1.png"
-dest_files=["res://.godot/imported/timun-cucumber_1.png-92cc1603e51043261d6bb1cc0846d06a.s3tc.ctex", "res://.godot/imported/timun-cucumber_1.png-92cc1603e51043261d6bb1cc0846d06a.etc2.ctex"]
+dest_files=["res://.godot/imported/timun-cucumber_1.png-92cc1603e51043261d6bb1cc0846d06a.s3tc.ctex"]
 
 [params]
 

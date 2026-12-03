@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1j7xjucn4ojy"
 path.s3tc="res://.godot/imported/Tiles139_1K-JPG_Roughness.jpg-33227ebf286dfdae98cf67f60a51b902.s3tc.ctex"
-path.etc2="res://.godot/imported/Tiles139_1K-JPG_Roughness.jpg-33227ebf286dfdae98cf67f60a51b902.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Tiles139_1K-JPG/Tiles139_1K-JPG_Roughness.jpg"
-dest_files=["res://.godot/imported/Tiles139_1K-JPG_Roughness.jpg-33227ebf286dfdae98cf67f60a51b902.s3tc.ctex", "res://.godot/imported/Tiles139_1K-JPG_Roughness.jpg-33227ebf286dfdae98cf67f60a51b902.etc2.ctex"]
+dest_files=["res://.godot/imported/Tiles139_1K-JPG_Roughness.jpg-33227ebf286dfdae98cf67f60a51b902.s3tc.ctex"]
 
 [params]
 

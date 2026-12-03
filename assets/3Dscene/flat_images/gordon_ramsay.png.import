@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://jutspyxaow1x"
 path.s3tc="res://.godot/imported/gordon_ramsay.png-a7211749d3de1b5d822796c5e783afb8.s3tc.ctex"
-path.etc2="res://.godot/imported/gordon_ramsay.png-a7211749d3de1b5d822796c5e783afb8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/gordon_ramsay.png"
-dest_files=["res://.godot/imported/gordon_ramsay.png-a7211749d3de1b5d822796c5e783afb8.s3tc.ctex", "res://.godot/imported/gordon_ramsay.png-a7211749d3de1b5d822796c5e783afb8.etc2.ctex"]
+dest_files=["res://.godot/imported/gordon_ramsay.png-a7211749d3de1b5d822796c5e783afb8.s3tc.ctex"]
 
 [params]
 

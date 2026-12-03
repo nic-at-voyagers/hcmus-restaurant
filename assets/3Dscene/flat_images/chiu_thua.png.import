@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3ff5rw2upmtm"
 path.s3tc="res://.godot/imported/chiu_thua.png-a692a4c79049bb81e69f8d5e6eaec0df.s3tc.ctex"
-path.etc2="res://.godot/imported/chiu_thua.png-a692a4c79049bb81e69f8d5e6eaec0df.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/chiu_thua.png"
-dest_files=["res://.godot/imported/chiu_thua.png-a692a4c79049bb81e69f8d5e6eaec0df.s3tc.ctex", "res://.godot/imported/chiu_thua.png-a692a4c79049bb81e69f8d5e6eaec0df.etc2.ctex"]
+dest_files=["res://.godot/imported/chiu_thua.png-a692a4c79049bb81e69f8d5e6eaec0df.s3tc.ctex"]
 
 [params]
 

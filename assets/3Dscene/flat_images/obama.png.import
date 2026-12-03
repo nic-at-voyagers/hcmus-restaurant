@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://clps7dmt2pmrh"
 path.s3tc="res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.s3tc.ctex"
-path.etc2="res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/obama.png"
-dest_files=["res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.s3tc.ctex", "res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.etc2.ctex"]
+dest_files=["res://.godot/imported/obama.png-5bed2fb5706a28925ec5ce5365856ecd.s3tc.ctex"]
 
 [params]
 

@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dru7ohfcrkujq"
 path.s3tc="res://.godot/imported/scallion_oil.png-74c50d5c5a91444c68ac4a83dfd87ab0.s3tc.ctex"
-path.etc2="res://.godot/imported/scallion_oil.png-74c50d5c5a91444c68ac4a83dfd87ab0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/scallion_oil.png"
-dest_files=["res://.godot/imported/scallion_oil.png-74c50d5c5a91444c68ac4a83dfd87ab0.s3tc.ctex", "res://.godot/imported/scallion_oil.png-74c50d5c5a91444c68ac4a83dfd87ab0.etc2.ctex"]
+dest_files=["res://.godot/imported/scallion_oil.png-74c50d5c5a91444c68ac4a83dfd87ab0.s3tc.ctex"]
 
 [params]
 

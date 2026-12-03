@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjtbx7nggameb"
 path.s3tc="res://.godot/imported/cooler_box_0.png-1ff3099f5a5c08dfe9b8955a74c18108.s3tc.ctex"
-path.etc2="res://.godot/imported/cooler_box_0.png-1ff3099f5a5c08dfe9b8955a74c18108.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/cooler_box/cooler_box_0.png"
-dest_files=["res://.godot/imported/cooler_box_0.png-1ff3099f5a5c08dfe9b8955a74c18108.s3tc.ctex", "res://.godot/imported/cooler_box_0.png-1ff3099f5a5c08dfe9b8955a74c18108.etc2.ctex"]
+dest_files=["res://.godot/imported/cooler_box_0.png-1ff3099f5a5c08dfe9b8955a74c18108.s3tc.ctex"]
 
 [params]
 

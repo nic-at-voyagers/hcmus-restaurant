@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm42pisrdoq8n"
 path.s3tc="res://.godot/imported/pork_chop_0.jpg-9e111a473a082c7f36e4cee0f06f6b9d.s3tc.ctex"
-path.etc2="res://.godot/imported/pork_chop_0.jpg-9e111a473a082c7f36e4cee0f06f6b9d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/pork_chop/pork_chop_0.jpg"
-dest_files=["res://.godot/imported/pork_chop_0.jpg-9e111a473a082c7f36e4cee0f06f6b9d.s3tc.ctex", "res://.godot/imported/pork_chop_0.jpg-9e111a473a082c7f36e4cee0f06f6b9d.etc2.ctex"]
+dest_files=["res://.godot/imported/pork_chop_0.jpg-9e111a473a082c7f36e4cee0f06f6b9d.s3tc.ctex"]
 
 [params]
 

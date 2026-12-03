@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbht1g2pwikh8"
 path.s3tc="res://.godot/imported/Gas_stove_4.png-e00419b1ed0e6f8023e97c29bb389e5f.s3tc.ctex"
-path.etc2="res://.godot/imported/Gas_stove_4.png-e00419b1ed0e6f8023e97c29bb389e5f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/gas_stove/Gas_stove_4.png"
-dest_files=["res://.godot/imported/Gas_stove_4.png-e00419b1ed0e6f8023e97c29bb389e5f.s3tc.ctex", "res://.godot/imported/Gas_stove_4.png-e00419b1ed0e6f8023e97c29bb389e5f.etc2.ctex"]
+dest_files=["res://.godot/imported/Gas_stove_4.png-e00419b1ed0e6f8023e97c29bb389e5f.s3tc.ctex"]
 
 [params]
 

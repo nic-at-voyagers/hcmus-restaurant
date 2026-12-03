@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg10xe40vmh8i"
 path.s3tc="res://.godot/imported/Concrete034_1K-JPG_Color.jpg-2d01198d8c63082046d5b0667331ada4.s3tc.ctex"
-path.etc2="res://.godot/imported/Concrete034_1K-JPG_Color.jpg-2d01198d8c63082046d5b0667331ada4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Concrete034_1K-JPG/Concrete034_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/Concrete034_1K-JPG_Color.jpg-2d01198d8c63082046d5b0667331ada4.s3tc.ctex", "res://.godot/imported/Concrete034_1K-JPG_Color.jpg-2d01198d8c63082046d5b0667331ada4.etc2.ctex"]
+dest_files=["res://.godot/imported/Concrete034_1K-JPG_Color.jpg-2d01198d8c63082046d5b0667331ada4.s3tc.ctex"]
 
 [params]
 

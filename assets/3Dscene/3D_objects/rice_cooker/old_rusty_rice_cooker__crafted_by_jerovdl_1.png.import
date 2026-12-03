@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://niy36xorbgy0"
 path.s3tc="res://.godot/imported/old_rusty_rice_cooker__crafted_by_jerovdl_1.png-8a5e7c39ba937c8e7a2d8b7faa50cc15.s3tc.ctex"
-path.etc2="res://.godot/imported/old_rusty_rice_cooker__crafted_by_jerovdl_1.png-8a5e7c39ba937c8e7a2d8b7faa50cc15.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/rice_cooker/old_rusty_rice_cooker__crafted_by_jerovdl_1.png"
-dest_files=["res://.godot/imported/old_rusty_rice_cooker__crafted_by_jerovdl_1.png-8a5e7c39ba937c8e7a2d8b7faa50cc15.s3tc.ctex", "res://.godot/imported/old_rusty_rice_cooker__crafted_by_jerovdl_1.png-8a5e7c39ba937c8e7a2d8b7faa50cc15.etc2.ctex"]
+dest_files=["res://.godot/imported/old_rusty_rice_cooker__crafted_by_jerovdl_1.png-8a5e7c39ba937c8e7a2d8b7faa50cc15.s3tc.ctex"]
 
 [params]
 

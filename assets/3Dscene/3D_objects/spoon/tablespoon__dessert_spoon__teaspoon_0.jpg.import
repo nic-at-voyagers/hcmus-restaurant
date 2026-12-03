@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csv3ino6sq3sa"
 path.s3tc="res://.godot/imported/tablespoon__dessert_spoon__teaspoon_0.jpg-26842c959204e2d144865e78333100d2.s3tc.ctex"
-path.etc2="res://.godot/imported/tablespoon__dessert_spoon__teaspoon_0.jpg-26842c959204e2d144865e78333100d2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/spoon/tablespoon__dessert_spoon__teaspoon_0.jpg"
-dest_files=["res://.godot/imported/tablespoon__dessert_spoon__teaspoon_0.jpg-26842c959204e2d144865e78333100d2.s3tc.ctex", "res://.godot/imported/tablespoon__dessert_spoon__teaspoon_0.jpg-26842c959204e2d144865e78333100d2.etc2.ctex"]
+dest_files=["res://.godot/imported/tablespoon__dessert_spoon__teaspoon_0.jpg-26842c959204e2d144865e78333100d2.s3tc.ctex"]
 
 [params]
 

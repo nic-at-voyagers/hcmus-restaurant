@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://blokj8d8m77il"
 path.s3tc="res://.godot/imported/receipt_printer_back.png-29d03292bc97586d4e3834f6f2d592d7.s3tc.ctex"
-path.etc2="res://.godot/imported/receipt_printer_back.png-29d03292bc97586d4e3834f6f2d592d7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/receipt_printer_back.png"
-dest_files=["res://.godot/imported/receipt_printer_back.png-29d03292bc97586d4e3834f6f2d592d7.s3tc.ctex", "res://.godot/imported/receipt_printer_back.png-29d03292bc97586d4e3834f6f2d592d7.etc2.ctex"]
+dest_files=["res://.godot/imported/receipt_printer_back.png-29d03292bc97586d4e3834f6f2d592d7.s3tc.ctex"]
 
 [params]
 

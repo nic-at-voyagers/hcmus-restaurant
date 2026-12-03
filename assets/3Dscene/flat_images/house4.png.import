@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://djj1o3nw34y6t"
 path.s3tc="res://.godot/imported/house4.png-5f12eea40002669c38ba54a5166c971e.s3tc.ctex"
-path.etc2="res://.godot/imported/house4.png-5f12eea40002669c38ba54a5166c971e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/house4.png"
-dest_files=["res://.godot/imported/house4.png-5f12eea40002669c38ba54a5166c971e.s3tc.ctex", "res://.godot/imported/house4.png-5f12eea40002669c38ba54a5166c971e.etc2.ctex"]
+dest_files=["res://.godot/imported/house4.png-5f12eea40002669c38ba54a5166c971e.s3tc.ctex"]
 
 [params]
 

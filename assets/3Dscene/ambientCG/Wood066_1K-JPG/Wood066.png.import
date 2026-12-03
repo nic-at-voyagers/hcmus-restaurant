@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfnix2fqbu45o"
 path.s3tc="res://.godot/imported/Wood066.png-54f255ffbc9235466edd10d479447f14.s3tc.ctex"
-path.etc2="res://.godot/imported/Wood066.png-54f255ffbc9235466edd10d479447f14.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Wood066_1K-JPG/Wood066.png"
-dest_files=["res://.godot/imported/Wood066.png-54f255ffbc9235466edd10d479447f14.s3tc.ctex", "res://.godot/imported/Wood066.png-54f255ffbc9235466edd10d479447f14.etc2.ctex"]
+dest_files=["res://.godot/imported/Wood066.png-54f255ffbc9235466edd10d479447f14.s3tc.ctex"]
 
 [params]
 

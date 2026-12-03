@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci2v0iv1wrjem"
 path.s3tc="res://.godot/imported/Plaster001_1K-JPG_Color.jpg-bc6bf27de71b7a5e1123ffcfebaa96b4.s3tc.ctex"
-path.etc2="res://.godot/imported/Plaster001_1K-JPG_Color.jpg-bc6bf27de71b7a5e1123ffcfebaa96b4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/ambientCG/Plaster001_1K-JPG/Plaster001_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/Plaster001_1K-JPG_Color.jpg-bc6bf27de71b7a5e1123ffcfebaa96b4.s3tc.ctex", "res://.godot/imported/Plaster001_1K-JPG_Color.jpg-bc6bf27de71b7a5e1123ffcfebaa96b4.etc2.ctex"]
+dest_files=["res://.godot/imported/Plaster001_1K-JPG_Color.jpg-bc6bf27de71b7a5e1123ffcfebaa96b4.s3tc.ctex"]
 
 [params]
 

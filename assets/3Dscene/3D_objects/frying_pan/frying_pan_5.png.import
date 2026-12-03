@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfj886nhxro3a"
 path.s3tc="res://.godot/imported/frying_pan_5.png-e63eb3e86c705bfde9da0ea2c4537fa5.s3tc.ctex"
-path.etc2="res://.godot/imported/frying_pan_5.png-e63eb3e86c705bfde9da0ea2c4537fa5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3Dscene/3D_objects/frying_pan/frying_pan_5.png"
-dest_files=["res://.godot/imported/frying_pan_5.png-e63eb3e86c705bfde9da0ea2c4537fa5.s3tc.ctex", "res://.godot/imported/frying_pan_5.png-e63eb3e86c705bfde9da0ea2c4537fa5.etc2.ctex"]
+dest_files=["res://.godot/imported/frying_pan_5.png-e63eb3e86c705bfde9da0ea2c4537fa5.s3tc.ctex"]
 
 [params]
 

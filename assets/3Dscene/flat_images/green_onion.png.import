@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b82xprsotl7vu"
 path.s3tc="res://.godot/imported/green_onion.png-68ef88757e191755a660857d51426696.s3tc.ctex"
-path.etc2="res://.godot/imported/green_onion.png-68ef88757e191755a660857d51426696.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/3Dscene/flat_images/green_onion.png"
-dest_files=["res://.godot/imported/green_onion.png-68ef88757e191755a660857d51426696.s3tc.ctex", "res://.godot/imported/green_onion.png-68ef88757e191755a660857d51426696.etc2.ctex"]
+dest_files=["res://.godot/imported/green_onion.png-68ef88757e191755a660857d51426696.s3tc.ctex"]
 
 [params]
 
